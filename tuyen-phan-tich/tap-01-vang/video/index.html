@@ -18,6 +18,7 @@ svg{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes out{to{opacity:0}}
 @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .in{animation:pop .45s cubic-bezier(.2,.8,.2,1) var(--at,0s) both;transform-box:fill-box;transform-origin:center}
 .io{animation:pop .45s cubic-bezier(.2,.8,.2,1) var(--at,0s) both,out .22s var(--ot,999s) forwards}
 .fd{animation:fade .5s var(--at,0s) both}
@@ -39,9 +40,9 @@ svg{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
 .scrim{position:absolute;inset:0;opacity:.62}
 .photo{position:absolute;border:10px solid #f4efe4;box-shadow:0 26px 70px #000c;background:#222 center/cover}
 .chap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
-.chap .k{font-size:44px;color:var(--amb);animation:fade .5s .15s both}
-.chap .t{font-size:96px;margin-top:18px;text-align:center;animation:pop .6s .4s both}
-.chap .ln{width:420px;height:4px;background:var(--amb);margin-top:34px;transform-origin:center;animation:growx .7s .65s both}
+.chap .k{font-size:44px;color:var(--amb);animation:fade .5s .75s both}
+.chap .t{font-size:96px;margin-top:18px;text-align:center;animation:pop .6s 1s both}
+.chap .ln{width:420px;height:4px;background:var(--amb);margin-top:34px;transform-origin:center;animation:growx .7s 1.25s both}
 .paper{background:#EDE3CD;color:#2a2520;box-shadow:0 34px 90px #000d}
 .paper::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");mix-blend-mode:multiply;pointer-events:none}
 </style>
@@ -236,6 +237,209 @@ S.s15=`<div class="wrap"><div class="scrim" style="background:linear-gradient(0d
 </div>`;
 
 S.end=`<div class="wrap chap"><div class="scrim" style="background:#000b"></div><div class="k cap" style="position:relative">Hết bản dựng thử</div><div class="t cap sh" style="position:relative;font-size:76px">Còn tiếp · Chương 3<br><span class="amb">Vết hằn đo được</span></div><div class="ln" style="position:relative"></div>
+  <div class="src" style="left:0;right:0;text-align:center">Cảnh quay: Mixkit · Ảnh vệ tinh: NASA Blue Marble · Giọng đọc: máy (VieNeu)</div></div>`;
+
+// ---------- chương 3 đến kết ----------
+const mapLayer=(k,col,at,ot,extra="")=>`<svg viewBox="0 0 1920 1080" class="fdo" style="--at:${at};--ot:${ot}">
+  <path d="${MAPS[k].near}" fill="none" stroke="#ffffff40" stroke-width="1.5"/>
+  <path d="${MAPS[k].target}" fill="${col}30" stroke="${col}" stroke-width="4" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px ${col})"/>${extra}</svg>`;
+const lower=(at,ot,html,fs=88)=>`<div class="abs io cap sh" style="--at:${at};--ot:${ot};left:120px;bottom:120px;font-size:${fs}px;line-height:1.35">${html}</div>`;
+const lowerIt=(at,ot,html,fs=62)=>`<div class="abs io it sh" style="--at:${at};--ot:${ot};left:120px;bottom:140px;font-size:${fs}px;line-height:1.35">${html}</div>`;
+const scrimB=`<div class="scrim" style="background:linear-gradient(0deg,#000d,#0002 60%)"></div>`;
+const chapCard=(k,t)=>`<div class="wrap chap"><div class="scrim" style="background:#000a"></div><div class="k cap" style="position:relative">${k}</div><div class="t cap sh" style="position:relative">${t}</div><div class="ln" style="position:relative"></div></div>`;
+S.c3=chapCard("Chương 3","Vết hằn đo được");
+S.c4=chapCard("Chương 4","Người mua vàng lớn nhất thế giới");
+S.c5=chapCard("Chương 5","Mặt kia của vàng");
+
+S.s16=`<div class="wrap">${scrimB}
+  ${lower(".4s","var(--b)",`Năm 2016<br>hai nhà kinh tế`,84)}
+  <div class="abs in paper" style="--at:var(--a);right:120px;top:120px;width:900px;height:640px;padding:60px 64px;transform:rotate(1.6deg);text-align:center">
+    <div style="font-size:26px;font-weight:700;letter-spacing:5px;border-bottom:3px solid #2a2520;padding-bottom:14px;position:relative;z-index:2">THE QUARTERLY JOURNAL OF ECONOMICS · 2016</div>
+    <div style="font-size:66px;font-weight:800;margin-top:70px;line-height:1.2;position:relative;z-index:2">Learning from<br><span style="background:#FFB52E;padding:0 12px">Inflation Experiences</span></div>
+    <div style="font-size:38px;font-weight:500;margin-top:60px;position:relative;z-index:2">Ulrike Malmendier · Stefan Nagel</div></div>
+  <div class="abs in cap" style="--at:var(--b);left:120px;bottom:120px;font-size:84px"><span class="hl">“Học từ trải nghiệm lạm phát”</span></div>
+</div>`;
+
+S.s17=`<div class="wrap">${scrimB}
+  ${lower(".4s","var(--a)",`Khảo sát người tiêu dùng Mỹ<br><span class="hl">qua hàng chục năm</span>`,78)}
+  ${lower("var(--a)","var(--b)",`Dự đoán giá cả tương lai:<br><span class="hlr">không nhìn số liệu chung</span>`,78)}
+  ${lower("var(--b)","999s",`Họ nhìn vào những gì<br><span class="hl">chính mình đã sống qua</span>`,84)}
+</div>`;
+
+(function(){
+  const X=i=>210+i*120, Y=v=>770-(v-4)*56;
+  const y40=[6,7,8.6,10.6,12,10.6,8.2], y60=[5.6,6.1,7.1,8.6,9.8,8.4,6.3];
+  const d=a=>a.map((v,i)=>(i?"L":"M")+X(i)+" "+Y(v)).join(" ");
+  S.s18=`<div class="wrap"><div class="scrim" style="background:linear-gradient(90deg,#000b,#0005 55%,#0002)"></div>
+  ${mapLayer("us","#FFB52E","0s","999s")}
+  <div class="abs glass" style="left:100px;top:150px;width:960px;height:700px"></div>
+  <div class="abs cap sh" style="left:140px;top:180px;font-size:38px">Kỳ vọng lạm phát ở Mỹ<div class="it mut" style="text-transform:none;font-size:25px;margin-top:4px">đầu thập niên 1980 · vẽ minh họa theo kết quả nghiên cứu</div></div>
+  <svg viewBox="0 0 1920 1080">
+    <line x1="190" x2="1000" y1="790" y2="790" stroke="#ffffff55" stroke-width="2"/>
+    <path d="${d(y60)}" pathLength="1" fill="none" stroke="#f4efe4" stroke-width="7" class="dr" style="--at:var(--b);--du:.9s"/>
+    <path d="${d(y40)}" pathLength="1" fill="none" stroke="#FFB52E" stroke-width="7" class="dr" style="--at:var(--a);--du:.9s;filter:drop-shadow(0 0 10px #FFB52E)"/>
+    <g class="in" style="--at:var(--c)"><path d="M${X(4)+26} ${Y(12)} V${Y(9.8)}" stroke="#FF4B3A" stroke-width="6"/><path d="M${X(4)+12} ${Y(12)} h28 M${X(4)+12} ${Y(9.8)} h28" stroke="#FF4B3A" stroke-width="6"/></g>
+  </svg>
+  <div class="abs in cap amb" style="--at:var(--a);left:${X(1)-60}px;top:${Y(8.6)-110}px;font-size:36px">Dưới 40 tuổi</div>
+  <div class="abs in cap" style="--at:var(--b);left:${X(5)+10}px;top:${Y(7.4)}px;font-size:36px">Trên 60 tuổi</div>
+  <div class="abs in cap" style="--at:var(--c);left:${X(4)+56}px;top:${Y(11.4)}px;font-size:40px"><span class="hlr">hơn 2 điểm %</span></div>
+  <div class="abs io cap sh" style="--at:var(--d);--ot:var(--e);left:1110px;top:400px;font-size:62px;line-height:1.3">Cùng một<br>nền kinh tế,<br>cùng một tờ báo</div>
+  <div class="abs in cap sh" style="--at:var(--e);left:1110px;top:360px;font-size:58px;line-height:1.4">Với người trẻ,<br>10 năm tồi tệ đó là<br><span class="hl">gần cả đời đi làm</span></div>
+  <div class="src">Nguồn: Malmendier &amp; Nagel (2016); NBER Reporter 2026 · Ảnh vệ tinh: NASA Blue Marble</div></div>`;
+})();
+
+S.s19=`<div class="wrap">${scrimB}
+  <div class="abs in cap sh" style="--at:.3s;left:120px;top:150px;font-size:100px">Vết hằn ấy <span class="hlr">phai rất chậm</span></div>
+  <div class="abs fd" style="--at:var(--a);left:120px;top:520px;width:1680px;height:26px;border-radius:13px;background:linear-gradient(90deg,#FF4B3A 0%,#FF4B3A 16%,#FF4B3Aaa 40%,#FF4B3A55 70%,#FF4B3A22 100%);transform-origin:left;animation:growx 1.6s var(--a) both"></div>
+  <div class="abs fd it sh" style="--at:var(--a);left:120px;top:570px;font-size:36px">cú sốc</div>
+  <div class="abs fd it sh" style="--at:calc(var(--a) + 1s);left:1040px;top:570px;font-size:36px">20 năm sau</div>
+  <div class="abs fd it sh" style="--at:calc(var(--a) + 1.4s);right:120px;top:570px;font-size:36px">30 năm sau</div>
+  <div class="abs in cap sh" style="--at:calc(var(--a) + 1.2s);left:120px;bottom:120px;font-size:68px;line-height:1.35">vẫn ảnh hưởng tới cách ta<br><span class="hl">nghĩ về đồng tiền</span></div>
+</div>`;
+
+S.s20=`<div class="wrap"><div class="scrim" style="background:linear-gradient(90deg,#000b,#0004 45%,#0000 60%)"></div>
+  ${mapLayer("vn","#FFB52E","0s","var(--a)")}${mapLayer("us","#f4efe4","var(--a)","var(--b)")}${mapLayer("vn","#FF4B3A","var(--b)","var(--c)")}
+  <div class="abs io cap sh" style="--at:.4s;--ot:var(--a);left:90px;top:330px;font-size:64px;line-height:1.35;width:560px">Đặt nghiên cứu<br>cạnh <span class="hl">buổi sáng 1985</span></div>
+  <div class="abs io sh" style="--at:var(--a);--ot:var(--b);left:90px;top:270px"><div class="it" style="font-size:44px">Người Mỹ · lạm phát</div><div class="cap" style="font-size:150px;line-height:1.1">mười mấy %</div><div class="cap" style="font-size:50px"><span class="hl">mang theo cả đời</span></div></div>
+  <div class="abs io sh" style="--at:var(--b);--ot:var(--c);left:90px;top:270px;width:600px"><div class="it" style="font-size:44px">Bố mẹ chúng ta</div><div class="cap redc" style="font-size:132px;line-height:1.1;white-space:nowrap">hơn 700%</div></div>
+  <div class="abs io cap sh" style="--at:var(--c);--ot:var(--d);left:120px;bottom:120px;font-size:84px;line-height:1.35">Cái tủ có vàng của mẹ<br><span class="hlr">không phải mê tín</span></div>
+  <div class="abs in cap sh" style="--at:var(--d);left:120px;bottom:120px;font-size:84px;line-height:1.35">Đó là một<br><span class="hl">phản xạ sinh tồn</span></div>
+</div>`;
+
+S.s21=`<div class="wrap"><div class="scrim" style="background:linear-gradient(0deg,#000c,#0003 55%,#0006)"></div>
+  ${mapLayer("eu","#FFB52E","var(--a)","var(--c)",`<g><circle cx="${MAPS.eu.pt.berlin[0]}" cy="${MAPS.eu.pt.berlin[1]}" r="9" fill="#fff"/><text x="${MAPS.eu.pt.berlin[0]+22}" y="${MAPS.eu.pt.berlin[1]+9}" font-family="BVP" font-weight="700" font-size="28" fill="#fff">Berlin</text></g>`)}
+  <div class="abs io cap sh" style="--at:.3s;--ot:var(--a);left:0;right:0;top:440px;text-align:center;font-size:110px">Không chỉ <span class="hl">người Việt</span></div>
+  <div class="abs io cap sh" style="--at:var(--a);--ot:var(--c);left:110px;top:150px;font-size:80px;line-height:1.3">Nước Đức · 1923<br><span class="hlr">siêu lạm phát</span></div>
+  <div class="abs io sh" style="--at:var(--b);--ot:var(--c);left:110px;bottom:110px"><div class="it" style="font-size:42px">Tháng 11/1923 · 1 đô la Mỹ đổi được</div><div class="cap redc" style="font-size:150px;line-height:1.1">4.200 tỷ mác</div></div>
+  <div class="abs io it sh" style="--at:var(--c);--ot:var(--e);left:120px;top:140px;font-size:54px">Một trăm năm sau · khảo sát năm 2024</div>
+  <div class="abs io cap sh" style="--at:var(--d);--ot:var(--e);left:120px;bottom:120px;font-size:92px;line-height:1.3">28 triệu người Đức<br>giữ hơn <span class="hl">5.000 tấn vàng</span></div>
+  <div class="abs in cap sh" style="--at:var(--e);left:120px;bottom:120px;font-size:80px;line-height:1.35">Lý do nêu nhiều nhất:<br><span class="hl">chống lạm phát</span></div>
+  <div class="src">Nguồn: khảo sát Reisebank 2024 (qua GoldBroker) · Ảnh vệ tinh: NASA Blue Marble</div></div>`;
+
+S.s22=`<div class="wrap">${scrimB}
+  <div class="abs in cap sh" style="--at:.3s;left:120px;top:160px;font-size:84px">Hai dân tộc · hai châu lục</div>
+  <div class="abs in cap sh" style="--at:var(--a);left:120px;bottom:250px;font-size:104px"><span class="hlr">cùng một vết sẹo</span></div>
+  <div class="abs in cap sh" style="--at:var(--b);left:120px;bottom:110px;font-size:104px"><span class="hl">cùng một cách chữa</span></div>
+</div>`;
+
+S.s23=`<div class="wrap">${scrimB}
+  ${lower(".4s","var(--a)",`Chuyện của người già,<br>của ký ức?`,84)}
+  ${lower("var(--a)","var(--b)",`Người gom vàng<br><span class="hl">hăng nhất thế giới</span>`,84)}
+  <div class="abs in cap sh" style="--at:var(--b);left:0;right:0;top:420px;text-align:center;font-size:130px"><span class="hl">Ngân hàng trung ương</span></div>
+</div>`;
+
+S.s24=`<div class="wrap"><div class="scrim" style="background:linear-gradient(0deg,#000c,#0002 55%,#0005)"></div>
+  ${mapLayer("ru","#FF4B3A","var(--a)","999s",`<g><circle cx="${MAPS.ru.pt.moscow[0]}" cy="${MAPS.ru.pt.moscow[1]}" r="9" fill="#fff"/><text x="${MAPS.ru.pt.moscow[0]+22}" y="${MAPS.ru.pt.moscow[1]+9}" font-family="BVP" font-weight="700" font-size="28" fill="#fff">Moskva</text></g>`)}
+  <div class="abs in cap sh" style="--at:.3s;left:110px;top:120px;font-size:84px">Tháng 2 · 2022</div>
+  <div class="abs in it sh" style="--at:var(--a);left:114px;top:240px;font-size:48px">phương Tây đóng băng dự trữ ngoại hối của Nga</div>
+  <div class="abs slam sh" style="--at:var(--b);left:110px;bottom:230px;display:flex;align-items:center;gap:36px">
+    <svg viewBox="0 0 120 150" style="position:static;width:130px;height:160px"><rect x="10" y="62" width="100" height="80" rx="12" fill="#FF4B3A"/><path d="M30 62 V42 a30 30 0 0 1 60 0 V62" fill="none" stroke="#FF4B3A" stroke-width="14"/><circle cx="60" cy="100" r="10" fill="#fff"/></svg>
+    <div class="cap redc" style="font-size:190px;line-height:1">300 tỷ USD</div></div>
+  <div class="abs in cap sh" style="--at:var(--c);left:120px;bottom:100px;font-size:62px">Tiền của một quốc gia, bị khóa <span class="hlr">sau một đêm</span></div>
+  <div class="src" style="left:auto;right:60px">Nguồn: Reuters · Ảnh vệ tinh: NASA Blue Marble</div></div>`;
+
+(function(){
+  const bar=(x,h,col,at,top,lab)=>`<div class="abs" style="left:${x}px;top:${860-h}px;width:190px;height:${h}px;background:${col};border-radius:8px 8px 0 0;transform-origin:bottom;animation:growy .6s ${at} both"></div>
+    <div class="abs in cap sh" style="--at:${at};left:${x-55}px;top:${860-h-80}px;width:300px;text-align:center;font-size:54px;color:${col}">${top}</div>
+    <div class="abs fd it sh" style="--at:${at};left:${x-55}px;top:880px;width:300px;text-align:center;font-size:30px">${lab}</div>`;
+  S.s25=`<div class="wrap"><div class="scrim" style="background:#000a"></div>
+  <div class="title cap sh">Ngân hàng trung ương mua ròng vàng<small>tấn mỗi năm · Hội đồng Vàng Thế giới</small></div>
+  <div class="abs" style="left:150px;top:860px;width:1620px;height:3px;background:#ffffff66"></div>
+  ${bar(260,260,"#f4efe4","var(--b)","473","trung bình 2010–2021")}
+  ${bar(600,560,"#FFB52E","var(--c)","&gt; 1.000","2022")}
+  ${bar(840,560,"#FFB52E","calc(var(--c) + .2s)","&gt; 1.000","2023")}
+  ${bar(1080,560,"#FFB52E","calc(var(--c) + .4s)","&gt; 1.000","2024")}
+  ${bar(1420,475,"#FF8A2B","var(--e)","863","2025 · giá cao kỷ lục")}
+  <div class="src">Nguồn: World Gold Council, Gold Demand Trends 2024–2025</div></div>`;
+})();
+
+S.s26=`<div class="wrap">${scrimB}
+  ${lower(".3s","var(--a)",`Nghe có quen không?`,100)}
+  ${lower("var(--a)","var(--b)",`Tài sản bằng giấy<br><span class="hlr">có thể bị vô hiệu hóa</span>`,88)}
+  ${lower("var(--b)","var(--c)",`Vàng trong hầm của mình<br><span class="hl">thì không</span>`,88)}
+  <div class="abs fd" style="--at:var(--c);left:958px;top:0;width:4px;height:1080px;background:#f4efe4"></div>
+  <div class="abs in cap" style="--at:var(--c);left:110px;top:90px;font-size:44px"><span class="hl" style="background:#f4efe4">Mẹ bạn · 1985</span></div>
+  <div class="abs in cap" style="--at:var(--c);right:110px;top:90px;font-size:44px"><span class="hl">Ngân hàng trung ương · 2022</span></div>
+  <div class="abs in cap" style="--at:calc(var(--c) + .5s);left:860px;top:440px;width:200px;height:200px;border-radius:50%;background:var(--amb);color:#17120a;font-size:150px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 70px #000c">=</div>
+  <div class="abs in cap sh" style="--at:calc(var(--c) + 1.4s);left:0;right:0;bottom:110px;text-align:center;font-size:70px">Cùng một logic · <span class="hl">chỉ khác quy mô</span></div>
+</div>`;
+
+S.s27=`<div class="wrap"><div class="scrim" style="background:linear-gradient(90deg,#000b,#0004 45%,#0002)"></div>
+  ${mapLayer("vn","#FFB52E","0s","var(--c)",`<g fill="none" stroke="#FFB52E" stroke-width="3" stroke-dasharray="6 6"><circle cx="${MAP.hoangSa[0]}" cy="${MAP.hoangSa[1]}" r="30"/><circle cx="${MAP.truongSa[0]}" cy="${MAP.truongSa[1]}" r="44"/></g><g font-family="BVP" font-size="24" font-style="italic" fill="#FFB52E" text-anchor="middle"><text x="${MAP.hoangSa[0]}" y="${MAP.hoangSa[1]-42}">Hoàng Sa</text><text x="${MAP.truongSa[0]}" y="${MAP.truongSa[1]+76}">Trường Sa</text></g>`)}
+  <div class="abs io cap sh" style="--at:.3s;--ot:var(--c);left:90px;top:150px;font-size:64px">Việt Nam · 2025</div>
+  <div class="abs io sh" style="--at:var(--a);--ot:var(--c);left:90px;top:270px;width:600px"><div class="cap amb" style="font-size:132px;line-height:1.05;white-space:nowrap">36,1 tấn</div><div class="it" style="font-size:38px">vàng miếng, vàng nhẫn người dân mua</div></div>
+  <div class="abs io cap sh" style="--at:var(--b);--ot:var(--c);left:90px;top:580px;font-size:50px;line-height:1.5;width:600px">Giảm, vì<br><span class="hlr">không có hàng để mua</span></div>
+  ${lower("var(--c)","var(--d)",`10/10/2025<br><span class="hl">bỏ độc quyền vàng miếng</span>`,84)}
+  <div class="abs in sh" style="--at:var(--d);left:120px;bottom:120px"><div class="it" style="font-size:46px">Vàng người dân đang giữ · ước tính</div><div class="cap amb" style="font-size:170px;line-height:1.1">400–500 tấn</div><div class="cap in" style="--at:var(--e);font-size:54px"><span class="hlr">không ai biết chính xác</span></div></div>
+  <div class="src" style="left:auto;right:60px">Nguồn: World Gold Council, Báo Chính phủ, CafeF</div></div>`;
+
+S.s28=`<div class="wrap">${scrimB}
+  ${lower(".4s","var(--a)",`Dừng ở đây thì thành<br><span class="hlr">quảng cáo tiệm vàng</span>`,84)}
+  ${lower("var(--a)","999s",`Giờ là<br><span class="hl">nửa còn lại</span>`,110)}
+</div>`;
+
+(function(){
+  const P=[[1970,36],[1973,100],[1974.9,185],[1976.6,105],[1978,200],[1979.5,400],[1980.05,850],[1980.3,500],[1980.7,670],[1981.5,420],[1982.4,310],[1983,480],[1985,300],[1987.9,490],[1990,390],[1993,340],[1996,400],[1999.6,255],[2001.2,260],[2003,370],[2005,450],[2006.4,700],[2007,650],[2008.05,880]];
+  const X=y=>220+(y-1970)/38.5*1480, Y=p=>900-p/1000*660;
+  const d=a=>a.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
+  S.s29=`<div class="wrap"><div class="scrim" style="background:#000a"></div>
+  <div class="title cap sh">Giá vàng thế giới 1970–2008<small>USD/ounce · đường giá vẽ minh họa theo các mốc lịch sử</small></div>
+  <svg viewBox="0 0 1920 1080">
+    ${[0,250,500,750,1000].map(v=>`<line x1="220" x2="1700" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff22" stroke-width="2"/><text x="196" y="${Y(v)+9}" text-anchor="end" font-size="26" fill="#d8d1c4" font-family="BVP" font-weight="500">${v}</text>`).join("")}
+    ${[1970,1980,1990,2000,2008].map(y=>`<text x="${X(y)}" y="950" text-anchor="middle" font-size="26" fill="#d8d1c4" font-family="BVP" font-weight="500">${y}</text>`).join("")}
+    <path d="${d(P.slice(0,7))}" pathLength="1" fill="none" stroke="#FFB52E" stroke-width="7" stroke-linejoin="round" class="dr" style="--du:calc(var(--a) - .4s);--at:.3s;filter:drop-shadow(0 0 12px #FFB52Ecc)"/>
+    <path d="${d(P.slice(6))}" pathLength="1" fill="none" stroke="#f4efe4" stroke-width="6" stroke-linejoin="round" class="dr" style="--du:calc(var(--c) - var(--b));--at:var(--b)"/>
+    <g class="in" style="--at:var(--c)"><path d="M${X(1980.05)} ${Y(850)} H${X(2008.05)}" stroke="#FF4B3A" stroke-width="5" stroke-dasharray="14 10"/><path d="M${X(1980.05)} ${Y(850)-18} v36 M${X(2008.05)} ${Y(850)-18} v36" stroke="#FF4B3A" stroke-width="6"/></g>
+  </svg>
+  <div class="abs in sh" style="--at:var(--a);left:${X(1980.05)-360}px;top:${Y(850)-60}px;width:330px;text-align:right"><div class="cap amb" style="font-size:96px">850</div><div class="it" style="font-size:30px">đỉnh tháng 1/1980</div></div>
+  <div class="abs slam cap" style="--at:var(--c);left:${X(1989)}px;top:${Y(850)-150}px;font-size:120px;transform-origin:center"><span class="hlr">28 năm</span></div>
+  <div class="abs in it sh" style="--at:var(--d);left:${X(1989)+10}px;top:${Y(850)+30}px;font-size:44px">chưa tính trượt giá</div>
+  <div class="src">Nguồn: Vietstock, VietNamNet</div></div>`;
+})();
+
+S.s30=`<div class="wrap">${scrimB}
+  ${lowerIt(".4s","var(--a)",`Người mua ở đỉnh 5.611 hồi tháng 1 đang hỏi:`)}
+  ${lower("var(--a)","var(--b)",`Lần này<br><span class="hl">mất bao lâu?</span>`,110)}
+  ${lower("var(--b)","999s",`Trung thực mà nói:<br><span class="hlr">không ai biết</span>`,100)}
+</div>`;
+
+S.s31=`<div class="wrap">${scrimB}
+  ${lower(".4s","var(--a)",`Điều lịch sử cho thấy`,90)}
+  ${lower("var(--a)","var(--b)",`Giữ giá trị qua<br><span class="hl">những cú sốc lớn</span>`,92)}
+  ${lower("var(--b)","var(--c)",`Nhưng có thể đứng im<br><span class="hlr">suốt hàng chục năm</span>`,92)}
+  <div class="abs in cap sh" style="--at:var(--c);left:120px;bottom:120px;font-size:110px;line-height:1.3">Vàng giống <span class="hl">bảo hiểm</span><div class="it" style="text-transform:none;font-size:56px;font-weight:500">hơn là một cỗ máy làm giàu</div></div>
+</div>`;
+
+S.s32=`<div class="wrap">${scrimB}
+  ${lowerIt(".4s","var(--a)",`Chính nghiên cứu ấy cũng cảnh báo điều ngược lại`)}
+  ${lower("var(--a)","var(--b)",`Ký ức<br><span class="hlr">không phải là dự báo</span>`,104)}
+  ${lower("var(--b)","var(--c)",`Bố mẹ: quá sợ lạm phát<br><span class="hl">vì từng thấy 774%</span>`,84)}
+  ${lower("var(--c)","var(--d)",`Người trẻ: tin vàng chỉ có lên<br><span class="hl">vì mấy năm vừa rồi</span>`,80)}
+  <div class="abs in cap sh" style="--at:var(--d);left:0;right:0;top:360px;text-align:center;font-size:84px;line-height:1.4">Một quãng đời<br><span class="hlr">không nói thay được</span> cả lịch sử</div>
+</div>`;
+
+S.s33=`<div class="wrap"><div class="scrim" style="background:linear-gradient(90deg,#000b,#0005 50%,#0002)"></div>
+  ${mapLayer("vn","#FFB52E","var(--a)","var(--b)")}
+  <div class="abs in cap sh" style="--at:.4s;left:90px;top:130px;font-size:70px;animation:pop .45s .4s both,out .22s var(--b) forwards">Giới hạn của<br>video này</div>
+  <div class="abs" style="left:90px;top:390px;display:flex;flex-direction:column;gap:22px;align-items:flex-start;width:620px">
+    <div class="tag glass io" style="--at:var(--a);--ot:var(--b);font-size:34px">Nghiên cứu làm trên dữ liệu Mỹ</div>
+    <div class="tag glass io" style="--at:calc(var(--a) + 2.2s);--ot:var(--b);font-size:34px;line-height:1.3">Chưa ai đo vết hằn 1985<br>lên người Việt</div></div>
+  <div class="abs in cap sh" style="--at:var(--b);left:0;right:0;top:400px;text-align:center;font-size:96px;line-height:1.4">Video này<br><span class="hl">không khuyên mua hay bán</span></div>
+</div>`;
+
+S.s34=`<div class="wrap">${scrimB}
+  ${lower(".4s","var(--a)",`Một <span class="hl">cách nhìn khác</span>`,100)}
+  ${lowerIt("var(--a)","var(--b)",`Lần tới thấy mẹ mở tủ, đếm lại mấy chỉ vàng<br>dù giá đang rơi…`,60)}
+  ${lower("var(--b)","var(--c)",`Mẹ không đầu tư.`,120)}
+  <div class="abs in cap sh" style="--at:var(--c);left:120px;bottom:110px;font-size:104px;line-height:1.3">Mẹ đang <span class="hl">mua bảo hiểm</span><div class="it" style="text-transform:none;font-size:50px;font-weight:500;margin-top:10px">cho một buổi sáng mà mẹ mong con mình không bao giờ phải thấy</div></div>
+</div>`;
+
+S.s35=`<div class="wrap"><div class="scrim" style="background:#0008"></div>
+  <div class="abs in cap sh" style="--at:.3s;left:0;right:0;top:300px;text-align:center;font-size:84px;line-height:1.35">Nhà bạn có ai giữ vàng không?<div class="it" style="text-transform:none;font-size:54px;font-weight:500;margin-top:14px">Người đó từng kể gì về hồi đổi tiền?</div></div>
+  <div class="abs in cap" style="--at:var(--a);left:0;right:0;top:640px;text-align:center;font-size:84px"><span class="hl">Kể mình nghe ở bình luận nhé</span></div>
+</div>`;
+
+S.end=`<div class="wrap chap"><div class="scrim" style="background:#000b"></div><div class="k cap" style="position:relative">Tập sau</div><div class="t cap sh" style="position:relative;font-size:80px;line-height:1.3">Vì sao lương tăng<br>mà vẫn <span class="amb">thấy nghèo đi?</span></div><div class="ln" style="position:relative"></div>
   <div class="src" style="left:0;right:0;text-align:center">Cảnh quay: Mixkit · Ảnh vệ tinh: NASA Blue Marble · Giọng đọc: máy (VieNeu)</div></div>`;
 
 // ---------- máy chạy ----------

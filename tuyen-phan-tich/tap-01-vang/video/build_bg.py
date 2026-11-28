@@ -51,12 +51,66 @@ SHOTS = [
  ("s15", "a", "d", "46980", 12, G(0.02, 0, 5, bw=True)),
  ("s15", "d", "b", "34611", 1, G(-0.02, .9, 0, slow=1.6)),
  ("s15", "b", None, "49291", 2, G(-0.04, 1.0, 3, slow=2.5)),
+ ("c3", None, None, "28422", 2, G(0.0, .8, 8)),
+ ("s16", None, None, "47735", 0, G(-0.02, .85, 2)),
+ ("s17", None, "a", "46979", 1, G(-0.04, .7, 2)),
+ ("s17", "a", "b", "45663", 1, G(-0.02, .85, 0)),
+ ("s17", "b", None, "28417", 0, G(0.02, .9, 0)),
+ ("s18", None, None, "MAP:us", 0, None),
+ ("s19", None, None, "28422", 6, G(0.0, .85, 0)),
+ ("s20", None, "a", "MAP:vn", 0, None),
+ ("s20", "a", "b", "MAP:us", 0, None),
+ ("s20", "b", "c", "MAP:vn", 0, None),
+ ("s20", "c", None, "51649", 0, G(0.0, .9, 0, slow=2.2)),
+ ("s21", None, "c", "MAP:eu", 0, None),
+ ("s21", "c", "e", "2862", 1, G(-0.04, .9, 2)),
+ ("s21", "e", None, "24604", 0, G(0.0, .8, 0, slow=2.2)),
+ ("s22", None, None, "34611", 0, G(-0.02, .95, 0, slow=1.6)),
+ ("c4", None, None, "2862", 3, G(-0.06, .9, 12)),
+ ("s23", None, "a", "11287", 6, G(-0.04, .8, 0, slow=1.3)),
+ ("s23", "a", "b", "47214", 1, G(-0.02, .8, 0)),
+ ("s23", "b", None, "24604", 1, G(0.0, .8, 1, slow=2.5)),
+ ("s24", None, None, "MAP:ru", 0, None),
+ ("s25", None, None, "2862", 0, G(-0.10, .8, 9)),
+ ("s26", None, "a", "30714", 2, G(-0.02, .85, 0)),
+ ("s26", "a", "b", "46980", 4, G(0.02, 0, 4, bw=True)),
+ ("s26", "b", "c", "2862", 5, G(-0.02, 1.0, 0)),
+ ("s26", "c", None, ("11287", "24604"), 0, None),
+ ("s27", None, "c", "MAP:vn", 0, None),
+ ("s27", "c", "d", "20201", 3, G(-0.04, .95, 2, slow=2.2)),
+ ("s27", "d", None, "34611", 2, G(-0.02, .95, 1, slow=1.6)),
+ ("c5", None, None, "30714", 5, G(-0.04, .8, 10)),
+ ("s28", None, None, "5225", 1, G(-0.02, .95, 0)),
+ ("s29", None, None, "2862", 7, G(-0.10, .7, 10)),
+ ("s30", None, "a", "45661", 0, G(-0.02, .85, 0)),
+ ("s30", "a", None, "46979", 6, G(-0.04, .5, 3)),
+ ("s31", None, "a", "44916", 6, G(-0.04, .95, 0)),
+ ("s31", "a", "b", "2862", 4, G(-0.02, 1.0, 0)),
+ ("s31", "b", "c", "46994", 2, G(-0.02, .85, 0)),
+ ("s31", "c", None, "24604", 2, G(0.0, .8, 0, slow=2.5)),
+ ("s32", None, "a", "28422", 10, G(0.0, .85, 0)),
+ ("s32", "a", "b", "28417", 2, G(0.02, .9, 0)),
+ ("s32", "b", "c", "11287", 9, G(-0.04, .8, 0, slow=1.3)),
+ ("s32", "c", "d", "47214", 5, G(-0.02, .8, 0)),
+ ("s32", "d", None, "49291", 0, G(-0.06, .9, 6, slow=2.5)),
+ ("s33", None, "a", "47735", 5, G(-0.02, .85, 3)),
+ ("s33", "a", "b", "MAP:vn", 0, None),
+ ("s33", "b", None, "26294", 2, G(0.0, .9, 2)),
+ ("s34", None, "a", "44916", 10, G(-0.04, .95, 0)),
+ ("s34", "a", "b", "51649", 2, G(0.0, .9, 0, slow=2.2)),
+ ("s34", "b", "c", "11287", 3, G(-0.04, .8, 0, slow=1.3)),
+ ("s34", "c", None, "34611", 0, G(-0.02, .95, 0, slow=1.8)),
+ ("s35", None, None, "20201", 4, G(-0.04, .95, 2, slow=2.2)),
  ("end", None, None, "49291", 3, G(-0.08, .9, 12, slow=2.5)),
 ]
 def run(a): subprocess.run(["ffmpeg", "-v", "error", "-y"] + a, check=True)
 os.makedirs("build/shots", exist_ok=True); os.makedirs("build/bg", exist_ok=True)
-# ảnh nền bản đồ: cắt vùng Đông Nam Á từ ảnh vệ tinh, khớp phép chiếu trong gen_map.mjs
-run(["-i", MAPIMG, "-vf", "crop=425:239:3058:722,scale=1920:1080:flags=lanczos,gblur=sigma=2.5,unsharp=7:7:0.8,eq=brightness=0.08:contrast=1.15:saturation=1.05:gamma=1.25,vignette=PI/7", "-frames:v", "1", "-q:v", "2", "build/mapbg.jpg"])
+# ảnh nền bản đồ: cắt từ ảnh vệ tinh theo maps.json, khớp phép chiếu trong gen_map.mjs
+MAPS = json.load(open("maps.json"))
+for k, m in MAPS.items():
+    h = m["latSpan"] / 180 * 2048; w = h * 16 / 9
+    x = (m["lon0"] + 180) / 360 * 4096; y = (90 - m["latTop"]) / 180 * 2048
+    run(["-i", MAPIMG, "-vf", f"crop={w:.0f}:{h:.0f}:{x:.0f}:{y:.0f},scale=1920:1080:flags=lanczos,gblur=sigma=2,unsharp=7:7:0.8,eq=brightness=0.08:contrast=1.15:saturation=1.05:gamma=1.25,vignette=PI/7", "-frames:v", "1", "-q:v", "2", f"build/mapbg_{k}.jpg"])
 sc = {s["id"]: s for s in TL["scenes"]}
 frame, lst = 0, []
 for i, (sid, m0, m1, clip, ss, flt) in enumerate(SHOTS):
@@ -68,8 +122,8 @@ for i, (sid, m0, m1, clip, ss, flt) in enumerate(SHOTS):
     if i == len(SHOTS) - 1: n += 2
     out = f"build/shots/{i:02d}.mp4"
     enc = ["-frames:v", str(n), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", "30", out]
-    if clip == "MAP":
-        run(["-loop", "1", "-i", "build/mapbg.jpg", "-vf", "fps=30"] + enc)
+    if isinstance(clip, str) and clip.startswith("MAP"):
+        run(["-loop", "1", "-i", "build/mapbg_%s.jpg" % (clip.split(":")[1] if ":" in clip else "vn"), "-vf", "fps=30"] + enc)
     elif isinstance(clip, tuple):
         half = "setpts=2*PTS,fps=30,scale=-2:1080,crop=960:1080"
         fc = (f"[0:v]{half},eq=contrast=1.06:saturation=.95:brightness=.05:gamma=1.2,{WARM}[l];"

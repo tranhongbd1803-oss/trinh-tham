@@ -84,7 +84,7 @@
 
 **`[HÌNH]`** *Hai cột: bên trái "người giữ tiền" mờ dần, bên phải "người giữ vàng" đứng nguyên.*
 
-> Trong cơn lốc đó, có một nhóm người gần như không mất gì: những ai giữ tài sản bằng vàng. Tờ tiền có thể bị đổi, bị mất giá. Một chỉ vàng thì vẫn là một chỉ vàng.
+> Trong cơn lốc đó, người ta nhận ra một điều. Tờ tiền có thể bị đổi, bị mất giá. Còn một chỉ vàng thì vẫn là một chỉ vàng.
 
 **`[MẶT]`**
 
@@ -207,15 +207,21 @@
 | 9 | Đầu thập niên 1980, người dưới 40 kỳ vọng lạm phát cao hơn người trên 60 hơn 2 điểm % | [NBER Reporter 2026](https://www.nber.org/reporter/2026number3/experiences-expectations-and-asset-prices) | Đã có nguồn |
 | 10 | Tháng 11/1923: 1 USD = 4.200 tỷ mác | Kiến thức lịch sử phổ thông | ⚠ Chưa tra lại nguồn trong đợt này, cần gắn nguồn trước khi dựng |
 | 11 | 27,8 triệu người Đức giữ 5.029 tấn vàng; lý do chính là chống lạm phát (Reisebank 2024) | [GoldBroker](https://goldbroker.com/news/germans-holding-record-amounts-of-gold-1520) | Đã có nguồn; mối liên hệ với ký ức 1923 là diễn giải, không phải kết luận của khảo sát |
-| 12 | Khoảng 300 tỷ USD dự trữ của Nga bị đóng băng năm 2022 | Kiến thức phổ thông | ⚠ Chưa tra lại nguồn trong đợt này |
-| 13 | Trung bình 473 tấn/năm giai đoạn 2010–2021; ba năm 2022–2024 đều trên 1.000 tấn | [Hội đồng Vàng Thế giới](https://gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/central-banks) cho con số 473 tấn | Con số "trên 1.000 tấn ba năm liền" ⚠ chưa tra lại trong đợt này |
+| 12 | Khoảng 300 tỷ USD dự trữ của Nga bị đóng băng năm 2022 | [Reuters](https://uk.investing.com/news/forex-news/factboxwhat-and-where-are-russias-300-billion-in-reserves-frozen-in-the-west-3282218) | Đã có nguồn |
+| 13 | Trung bình 473 tấn/năm giai đoạn 2010–2021; ba năm 2022–2024 đều trên 1.000 tấn | [Hội đồng Vàng Thế giới](https://gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/central-banks) cho con số 473 tấn | "Trên 1.000 tấn ba năm liền" đã có nguồn: [Kitco dẫn Hội đồng Vàng Thế giới](https://www.kitco.com/news/article/2025-02-05/central-banks-buy-more-1000-tonnes-gold-2024-third-year-row-world-gold) |
 | 14 | Ngân hàng trung ương mua 863 tấn năm 2025 (gồm cả ước tính phần không công bố) | [Hội đồng Vàng Thế giới](https://gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/central-banks) | Đã có nguồn |
 | 15 | Việt Nam 2025: 36,1 tấn vàng miếng, xu (giảm 14% từ 42,1 tấn) do thiếu nguồn cung | [Hội đồng Vàng Thế giới](https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/investment), [VOV](https://english.vov.vn/en/economy/world-gold-council-vietnam-hit-by-gold-supply-constraints-post1265423.vov) | Đã có nguồn |
 | 16 | Nghị định 232/2025 bỏ độc quyền vàng miếng, hiệu lực 10/10/2025 | [Báo Chính phủ](https://baochinhphu.vn/nghi-dinh-232-mo-loi-cho-thi-truong-doanh-nghiep-va-ngan-hang-san-sang-tang-cung-vang-102250909195448503.htm) | Đã có nguồn |
 | 17 | Ước tính 400–500 tấn vàng trong dân, không ai biết chính xác | [CafeF](https://cafef.vn/mo-kho-400-tan-500-tan-vang-trong-dan-ai-muon-thoat-vang-188261111151227286.chn), [Tuổi Trẻ](https://tuoitre.vn/viet-nam-con-khoang-500-tan-vang-trong-dan-1100497.htm) | Đã có nguồn; có ước tính khác cao hơn nhiều |
 | 18 | Vàng đỉnh 850 USD năm 1980, mất 28 năm mới về lại | [Vietstock](https://vietstock.vn/2026/07/vang-tung-mat-28-nam-moi-8216ve-bo8217-nguoi-du-dinh-5600-usdounce-se-cho-bao-lau-759-1473312.htm) | Đã có nguồn |
 
-Hai câu trong kịch bản là nhận định của người viết, không phải số liệu: "người giữ vàng gần như không mất gì" trong giai đoạn 1985–1986 và việc rao bán nhà bằng cây vàng. Cả hai đều là điều nhiều người từng trải kể lại, nhưng chưa gắn nguồn cụ thể; nên tìm một bài báo hoặc ảnh tin rao cũ để chiếu lên hình.
+Một câu trong kịch bản là nhận định của người viết, không phải số liệu: việc rao bán nhà bằng cây vàng. Đây là điều nhiều người từng trải kể lại, nhưng chưa gắn nguồn cụ thể; nên tìm một bài báo hoặc ảnh tin rao cũ để chiếu lên hình.
+
+## Khác biệt giữa kịch bản này và bản video đã dựng
+
+- Bản dựng chưa có người dẫn: toàn bộ lời là giọng đọc máy (VieNeu, giọng Quỳnh Anh, nhanh x1,15) trên cảnh minh họa.
+- Mỗi lần chuyển chương có quãng lặng khoảng 1 giây rồi giọng đọc tên chương.
+- Tên riêng nước ngoài và tên tạp chí được viết lại cho giọng máy đọc được; lời đọc thật nằm trong `video/build_audio.py`.
 
 ## Danh sách đoạn cần quay mặt
 
