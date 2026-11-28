@@ -226,7 +226,7 @@ def main():
 
     # 2) Cắt & ghép cảnh nền
     clips = danh_sach_clip(a.clips)
-    lich = len_lich_cat(clips, tong + 1, rng)
+    lich = len_lich_cat(clips, tong + 2, rng)
     print(f"• Ghép {len(lich)} đoạn từ {len(clips)} clip (seed={seed})")
     ds = tmp / "ds.txt"
     with open(ds, "w") as f:
@@ -244,11 +244,11 @@ def main():
         nen_nhac = lam_nen_nhac(a.nhac, tong, rng, a.muc_nhac, a.nhac_goc, tmp)
         cmd += ["-i", str(nen_nhac)]
         af = (f"[2:a]afade=t=in:d=3,afade=t=out:st={max(tong-5,0)}:d=5[n];"
-              f"[1:a]loudnorm=I=-16:TP=-1.5:LRA=11[g];"
+              f"[1:a]apad=pad_dur=5,loudnorm=I=-16:TP=-1.5:LRA=11,atrim=0:{tong + 0.6:.2f}[g];"
               f"[g][n]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
               f"alimiter=limit=0.84[a]")
     else:
-        af = "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11[a]"
+        af = f"[1:a]apad=pad_dur=5,loudnorm=I=-16:TP=-1.5:LRA=11,atrim=0:{tong + 0.6:.2f}[a]"
     vf = "[0:v]null[v]"
     if srt and Path(srt).exists() and not a.khong_phu_de:
         co = 16 if a.khung == "16x9" else 10
@@ -259,10 +259,12 @@ def main():
         srt_safe = str(Path(srt).resolve()).replace("\\", "/").replace(":", r"\:")
         vf = f"[0:v]subtitles='{srt_safe}':force_style='{style}'[v]"
     cmd += ["-filter_complex", f"{vf};{af}", "-map", "[v]", "-map", "[a]",
-            "-t", f"{tong:.2f}", "-c:v", "libx264", "-preset", "fast", "-crf", "25",
+            "-t", f"{tong + 0.6:.2f}", "-c:v", "libx264", "-preset", "fast", "-crf", "25",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(a.ra)]
     a.ra.parent.mkdir(parents=True, exist_ok=True)
     chay(cmd)
+    if not a.giong:
+        chay(["ffmpeg", "-y", "-v", "error", "-i", str(giong), "-c:a", "flac", str(a.ra.with_suffix(".giong.flac"))])
     if srt and Path(srt).exists():
         shutil.copy(srt, a.ra.with_suffix(".srt"))   # để upload phụ đề riêng lên YouTube
     (a.ra.with_suffix(".lich-cat.json")).write_text(
