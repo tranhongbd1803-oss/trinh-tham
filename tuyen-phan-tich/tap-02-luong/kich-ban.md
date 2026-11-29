@@ -35,3 +35,20 @@
 
 - Nối chuyện năm 1971 với khoảng cách giữa lương và giá tài sản ở Việt Nam là cách diễn giải; video có nói rõ đây không phải nguyên nhân duy nhất.
 - Hai biểu đồ đường ở Mỹ (năng suất và lương) chỉ nối điểm đầu và điểm cuối, có ghi trên hình.
+
+## Đối chiếu với trang gốc (29/11/2026)
+
+Đã mở trang nguồn và thấy đúng con số trên trang, có ảnh chụp trong `nguon/`:
+
+| Con số trong video | Câu trên trang gốc | Trang |
+|---|---|---|
+| Lương tối thiểu vùng 1 từ 5,31 lên 5,7 triệu đồng | "vùng 1 tăng từ 5.310.000 đồng lên 5.700.000 đồng" | VietnamPlus |
+| Thu nhập 9,2 triệu đồng/tháng, tăng 9,9% | "đạt 9,2 triệu đồng/tháng… tương ứng tăng 9,9% so với cùng kỳ" | VietnamPlus dẫn Cục Thống kê |
+| CPI 10 tháng tăng 4,57% | "CPI bình quân 10 tháng tăng 4,57%" | Thời báo Tài chính Việt Nam |
+| Giá căn hộ Hà Nội 86 triệu đồng/m², giảm 6% theo năm | "CBRE ghi nhận giá bán sơ cấp bình quân khoảng 86 triệu đồng/m2 thông thủy, giảm 9% theo quý và 6% theo năm" | Dân trí |
+| Tín dụng 2025 tăng 19,01% | "tăng trưởng tín dụng tính đến cuối năm 2025 lên khoảng 19,01%" | Thanh Niên |
+| Mỹ 1979–2024: năng suất +80,9%, lương +29,4% | "productivity in the U.S. soared by 80.9%, while hourly pay grew by just 29.4%" | NBC dẫn Economic Policy Institute |
+
+Thay đổi sau khi đối chiếu: bài nguồn về lương tối thiểu không ghi con số "bình quân 7,8%", nên lời đọc đổi sang mức cụ thể của vùng 1 (5,31 lên 5,7 triệu đồng) đúng như trên trang.
+
+Vẫn chưa đối chiếu được với trang gốc: giá căn hộ năm 2019, thu nhập năm 2019, các mốc lịch sử (Nixon 1971, Cantillon, Fisher 1928) và thí nghiệm năm 1997.

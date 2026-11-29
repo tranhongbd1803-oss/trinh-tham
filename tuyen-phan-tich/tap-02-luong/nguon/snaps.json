@@ -5,12 +5,12 @@
   "ten": "VietnamPlus dẫn Cục Thống kê",
   "host": "vietnamplus.vn",
   "head": "Thu nhập người lao động tăng 9,9%, thị trường việc làm 9 tháng tiếp tục phục hồi",
-  "w": 1000,
-  "h": 440,
+  "w": 760,
+  "h": 300,
   "rects": [
    {
-    "x": 293.1,
-    "y": 207.8,
+    "x": 287.1,
+    "y": 137.8,
     "w": 250.3,
     "h": 24
    }
@@ -22,12 +22,12 @@
   "ten": "VietnamPlus",
   "host": "vietnamplus.vn",
   "head": "Lương tối thiểu chính thức tăng từ đầu năm 2027, mức thấp nhất là 4,04 triệu đồng",
-  "w": 1000,
-  "h": 440,
+  "w": 760,
+  "h": 300,
   "rects": [
    {
-    "x": 53.2,
-    "y": 208.4,
+    "x": 47.2,
+    "y": 138.4,
     "w": 289.9,
     "h": 24
    }
@@ -39,12 +39,12 @@
   "ten": "Thời báo Tài chính Việt Nam",
   "host": "thoibaotaichinhvietnam.vn",
   "head": "XÃ HỘI",
-  "w": 1000,
-  "h": 440,
+  "w": 760,
+  "h": 300,
   "rects": [
    {
-    "x": 544.1,
-    "y": 197.5,
+    "x": 321.1,
+    "y": 127.5,
     "w": 117.5,
     "h": 45
    }
@@ -56,12 +56,12 @@
   "ten": "Dân trí",
   "host": "dantri.com.vn",
   "head": "Giá chung cư Hà Nội vượt 100 triệu đồng/m2, thanh khoản lao dốc",
-  "w": 1000,
-  "h": 440,
+  "w": 760,
+  "h": 300,
   "rects": [
    {
-    "x": 541.5,
-    "y": 210,
+    "x": 535.5,
+    "y": 140,
     "w": 105.1,
     "h": 20
    }
@@ -73,12 +73,12 @@
   "ten": "Thanh Niên",
   "host": "thanhnien.vn",
   "head": "Tăng trưởng tín dụng 2025 hơn 19%",
-  "w": 1000,
-  "h": 440,
+  "w": 760,
+  "h": 300,
   "rects": [
    {
-    "x": 101.7,
-    "y": 208,
+    "x": 95.7,
+    "y": 138,
     "w": 59.1,
     "h": 23
    }
@@ -90,12 +90,12 @@
   "ten": "NBC",
   "host": "nbcbayarea.com",
   "head": "MONEY REPORT",
-  "w": 1000,
-  "h": 440,
+  "w": 760,
+  "h": 300,
   "rects": [
    {
-    "x": 452.5,
-    "y": 210.3,
+    "x": 436.5,
+    "y": 140.3,
     "w": 45.6,
     "h": 20
    }
@@ -107,12 +107,12 @@
   "ten": "Dân trí dẫn CBRE",
   "host": "dantri.com.vn",
   "head": "Giá chung cư Hà Nội vượt 100 triệu đồng/m2, thanh khoản lao dốc",
-  "w": 1000,
-  "h": 440,
+  "w": 760,
+  "h": 300,
   "rects": [
    {
-    "x": 295.8,
-    "y": 209.8,
+    "x": 289.8,
+    "y": 139.8,
     "w": 106.1,
     "h": 20
    }

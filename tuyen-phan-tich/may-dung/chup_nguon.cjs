@@ -15,7 +15,7 @@ const only = process.argv[3];
   const ctx = await browser.newContext({ viewport: { width: 1100, height: 1400 }, deviceScaleFactor: 2, locale: 'vi-VN' });
   for (const s of list) {
     if (only && s.id !== only) continue;
-    if (!only && meta[s.id] && meta[s.id].url === s.url && meta[s.id].tim === s.tim && fs.existsSync(path.join(out, s.id + '.jpg'))) continue;
+    if (!only && meta[s.id] && meta[s.id].url === s.url && meta[s.id].tim === s.tim && meta[s.id].w === (s.rong || 760) && fs.existsSync(path.join(out, s.id + '.jpg'))) continue;
     const page = await ctx.newPage();
     try {
       const resp = await page.goto(s.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -43,8 +43,9 @@ const only = process.argv[3];
       }, s.tim);
       if (r.err) { console.log('LỖI', s.id, r.err, '|', r.title, '|', r.sample); await page.close(); continue; }
       const top = Math.min(...r.rects.map(b => b.y)), bot = Math.max(...r.rects.map(b => b.y + b.h));
-      const W = 1000, Hh = s.cao || 440;
-      const x = Math.max(0, Math.min(r.col.x - 30, 1100 - W));
+      const W = s.rong || 760, Hh = s.cao || 300;
+      const cx = (Math.min(...r.rects.map(b => b.x)) + Math.max(...r.rects.map(b => b.x + b.w))) / 2;
+      const x = Math.round(Math.max(Math.max(0, r.col.x - 24), Math.min(cx - W / 2, Math.max(r.col.x - 24, r.col.x + r.col.w + 24 - W))));
       const y = Math.max(0, Math.round((top + bot) / 2 - Hh / 2));
       await page.screenshot({ path: path.join(out, s.id + '.jpg'), quality: 88, fullPage: true, clip: { x, y, width: W, height: Hh } });
       meta[s.id] = { url: s.url, tim: s.tim, ten: s.ten, host: new URL(s.url).host.replace(/^www\./, ''), head: r.head, w: W, h: Hh, rects: r.rects.map(b => ({ x: +(b.x - x).toFixed(1), y: +(b.y - y).toFixed(1), w: +b.w.toFixed(1), h: +b.h.toFixed(1) })) };
