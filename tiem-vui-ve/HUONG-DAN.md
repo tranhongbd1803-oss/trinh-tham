@@ -28,3 +28,17 @@ Thêm bộ màu: sửa bảng `MAU` ở đầu file `khung.js` rồi chạy `nod
 - **Trên thẻ:** tiêu đề 2 dòng (tên món + lợi ích), mô tả 2–3 dòng. Giá, mã giảm, "bấm giỏ hàng" để ở chú thích TikTok.
 - **Giao kèm mỗi video:** chú thích TikTok (2–3 phương án, có câu nhắc bấm giỏ hàng) và bộ hashtag (3–4 thẻ rộng + 3–4 thẻ đúng món + 1–2 thẻ mùa vụ). Gửi dạng chữ ngay trong tin nhắn để chủ kênh sao chép trên điện thoại.
 - **Video không có giọng đọc** (chỉ hình + nhạc/âm thanh nguồn): để tốc độ bình thường, không tăng x1.15. Mức x1.15 chỉ áp dụng cho giọng đọc.
+
+## Cách viết lời thoại (chủ kênh chốt 29/11/2026, sau video dầu sáp ong đồ gỗ)
+
+Chủ kênh chê lời cũ "AI quá"; bản được duyệt là bản viết lại kiểu nói miệng. Từ nay làm như sau:
+- Chủ kênh thường gửi lời nháp (câu dài, nhiều vế). **Luôn viết lại** thành câu ngắn kiểu kể chuyện nhà mình, giữ nguyên ý và mọi con số/ưu đãi chủ kênh đưa, không thêm con số mới.
+- Mỗi câu 1 ý, 6–14 chữ; kể trải nghiệm ngôi "mình" ("Cứ tưởng… Ai ngờ…"), tránh câu quảng cáo dồn tính từ ("nhất định phải thử…").
+- Mở bằng "Trời ơi!" + câu móc của chủ kênh; kết bằng câu chốt chuẩn của kênh.
+- Giọng Trúc Ly là giọng Bắc: dùng từ kiểu Bắc ("gọi thợ", "sờ vào", "dùng"), tránh trộn từ Nam ("xài", "vô", "hết á").
+- Số đọc bằng chữ ("hai chai"), từ mượn viết tách âm ("véc ni") để máy đọc đúng.
+- Khi cả các video nguồn đều có người nói thì không ghép nhạc nền; chủ kênh tự chọn nhạc trong TikTok.
+- Gửi lời đã viết lại kèm video luôn, không cần hỏi duyệt lời trước.
+
+Lời mẫu đã duyệt (35 giây):
+> Trời ơi! Thật sự là dùng xong chai này mình mới thấy tiếc. Sao không biết nó sớm hơn, đỡ bao nhiêu tiền gọi thợ về sơn lại đồ gỗ! Bàn ghế, tủ thờ nhà mình bạc màu lâu năm rồi. Cứ tưởng phải đánh véc ni hay sơn lại mới cứu được. Ai ngờ xịt cái sáp ong dầu thông này lên, lau qua một lượt là bóng đẹp như mới luôn. […] Nhà nào có đồ gỗ thì kiểu gì cũng cần. Mua một chai dùng cả năm không hết. […] Bấm ngay vào giỏ hàng ở góc trái màn hình để đặt mua nha!
