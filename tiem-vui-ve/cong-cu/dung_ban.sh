@@ -15,7 +15,7 @@ ffmpeg -nostdin -v error -y -ss $ss -t $t -i $src/$v.mp4 -an -vf "scale=1080:192
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i ds.txt -c copy nen.mp4
 T=$(ffprobe -v error -show_entries format=duration -of csv=p=0 nen.mp4)
 E=$(python3 -c "print(round($V+0.45,2))"); C=$(python3 -c "print($T-4)"); F=$(python3 -c "print($T-1.2)")
-ffmpeg -nostdin -v error -y -i $nhac -vn -af "loudnorm=I=-14:TP=-1.5,volume='if(lt(t,$E),0.2,if(lt(t,$E+0.8),0.2+0.8*(t-$E)/0.8,1))':eval=frame,afade=t=out:st=$F:d=1.2" -ar 48000 -ac 2 nhac.wav
+if [ "$nhac" = none ]; then ffmpeg -nostdin -v error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t 1 nhac.wav; else ffmpeg -nostdin -v error -y -i $nhac -vn -af "loudnorm=I=-14:TP=-1.5,volume='if(lt(t,$E),0.2,if(lt(t,$E+0.8),0.2+0.8*(t-$E)/0.8,1))':eval=frame,afade=t=out:st=$F:d=1.2" -ar 48000 -ac 2 nhac.wav; fi
 ffmpeg -nostdin -v error -y -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i khung.png -i giong.wav -i nhac.wav -loop 1 -i $R/khung/nhan-cta.png \
  -filter_complex "[0:v][1:v]overlay=0:0:shortest=1[b];[b][2:v]overlay=0:0[c];[5:v]format=rgba,fade=t=in:st=$C:d=0.3:alpha=1[n];[c][n]overlay=0:0:enable='gte(t,$C)'[v];[3:a]adelay=250:all=1,pan=stereo|c0=c0|c1=c0,apad=whole_dur=$T[g];[4:a]apad=whole_dur=$T[m];[g][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9[a]" \
  -map "[v]" -map "[a]" -t $T -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -c:a aac -ar 44100 -b:a 192k -movflags +faststart $S/drive/$ten.mp4
