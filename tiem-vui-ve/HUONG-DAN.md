@@ -43,3 +43,4 @@ Chủ kênh chê lời cũ "AI quá"; bản được duyệt là bản viết l�
 
 Lời mẫu đã duyệt (35 giây):
 > Trời ơi! Thật sự là dùng xong chai này mình mới thấy tiếc. Sao không biết nó sớm hơn, đỡ bao nhiêu tiền gọi thợ về sơn lại đồ gỗ! Bàn ghế, tủ thờ nhà mình bạc màu lâu năm rồi. Cứ tưởng phải đánh véc ni hay sơn lại mới cứu được. Ai ngờ xịt cái sáp ong dầu thông này lên, lau qua một lượt là bóng đẹp như mới luôn. […] Nhà nào có đồ gỗ thì kiểu gì cũng cần. Mua một chai dùng cả năm không hết. […] Bấm ngay vào giỏ hàng ở góc trái màn hình để đặt mua nha!
+- Hook phải "đặc sắc", có vần/đối kiểu câu cửa miệng (chủ kênh gợi ý 29/11/2026): ví dụ đã duyệt hướng "Đám cưới phải có phong bì, năm mới phải có lì xì thì Tết mới vui!".

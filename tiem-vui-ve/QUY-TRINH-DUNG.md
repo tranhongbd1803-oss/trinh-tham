@@ -73,6 +73,7 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Dầu sáp ong dầu thông đánh bóng đồ gỗ | giọng Trúc Ly x1.15, lời chủ kênh đưa, không nhạc (cả 4 nguồn đều có người nói) | 35,6 s |
 | Khăn choàng len thổ cẩm | giọng Trúc Ly x1.15, khung đỏ Tết, không nhạc (chủ kênh tự thêm), ưu tiên cảnh quay sau lưng | 22,2 s |
 | Bao lì xì cánh tay đưa tiền | 2 câu thoại đầu (5 s) + nhạc Tết của video nguồn: nhỏ khi nói, to dần sau đó | 20,2 s |
+| Bao lì xì 3D | hook 2 câu (6,5 s) + nhạc Tết của video nguồn nhỏ rồi to | 22,2 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
@@ -85,3 +86,5 @@ Giọng chỉ nói 1–2 câu đầu, phần sau để nhạc. Nhạc lấy từ
 ffmpeg -i nguon.mp4 -vn -af "loudnorm=I=-14:TP=-1.5,volume='if(lt(t,E),0.2,if(lt(t,E+0.8),0.2+0.8*(t-E)/0.8,1))':eval=frame,afade=t=out:st=T-1.2:d=1.2" -ar 48000 -ac 2 nhac.wav
 ```
 Trộn với giọng bằng `amix=inputs=2:duration=first:normalize=0` (giọng `apad=whole_dur=T`). Nhãn CTA hiện 4 giây cuối. Nếu chủ kênh nói tự ghép nhạc thì bỏ nhạc, chỉ để giọng.
+
+Ghi chú: video nguồn hay có chữ mờ tên shop gốc (kiểu "Tiktok Shop …") đổi vị trí theo cảnh. Trước khi gửi, trích vài khung của từng đoạn, tăng tương phản (`eq=contrast=1.3`) để soi, rồi chỉnh `Y` cho chữ rơi ra ngoài cửa sổ cắt hoặc xuống dưới thẻ chữ (y ≥ 1220 của khung).
