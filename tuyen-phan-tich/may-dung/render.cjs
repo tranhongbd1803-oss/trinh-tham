@@ -13,9 +13,10 @@ const url = 'file://' + path.resolve('index.html');
     const n = +(process.argv[3] || 4); fs.mkdirSync('build/frames', { recursive: true });
     const p0 = await open(1); const { fps, duration } = await p0.evaluate(() => ({ fps: TL.fps, duration: TL.duration })); await p0.close();
     const total = Math.round(duration * fps);
+    const F0 = +(process.argv[4] || 0), F1 = +(process.argv[5] || total);   // tùy chọn: chỉ chụp lại khung F0..F1
     await Promise.all(Array.from({ length: n }, async (_, w) => {
       const p = await open(1);
-      for (let f = Math.floor(total * w / n); f < Math.floor(total * (w + 1) / n); f++) {
+      for (let f = F0 + Math.floor((F1 - F0) * w / n); f < F0 + Math.floor((F1 - F0) * (w + 1) / n); f++) {
         await p.evaluate(([t, f]) => seek(t, f), [(f + 0.5) / fps, f]);
         await p.screenshot({ path: `build/frames/f${String(f).padStart(6, '0')}.jpg`, quality: 92 });
       }

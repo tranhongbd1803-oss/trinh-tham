@@ -64,6 +64,13 @@ const H={
     return `<div class="abs" style="left:${left}px;top:${top}px;width:${m.w}px;transform:rotate(${rot}deg) scale(${k});transform-origin:top left"><div class="io" style="--at:${V(at)};--ot:${V(ot)};background:#fff;box-shadow:0 30px 90px #000d;border-radius:10px;overflow:hidden">
       <div style="background:#14110d;color:#f4efe4;padding:10px 18px;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="color:#FFB52E">${m.host}</span> &nbsp;·&nbsp; <span style="font-weight:500">${m.head}</span></div>
       <div style="position:relative;height:${m.h}px"><img src="nguon/${id}.jpg" style="width:${m.w}px;height:${m.h}px;display:block"><svg viewBox="0 0 ${m.w} ${m.h}" style="position:absolute;inset:0;width:${m.w}px;height:${m.h}px">${marks}</svg></div></div></div>`},
+  // lời kêu gọi cuối video: nút theo dõi/đăng ký + giới thiệu tập sau (hiện ở mốc a)
+  cta(next){return H.scrim("full")
+    +`<div class="abs in" style="--at:.3s;left:0;right:0;top:150px;text-align:center"><div class="cap sh" style="font-size:84px">Thấy có ích?</div>
+      <div style="display:inline-flex;gap:28px;margin-top:44px"><div class="cap" style="background:#FF2D20;color:#fff;font-size:60px;padding:20px 54px;border-radius:999px;box-shadow:0 16px 50px #000a">+ Theo dõi</div><div class="cap" style="background:#f4efe4;color:#17120a;font-size:60px;padding:20px 54px;border-radius:999px;box-shadow:0 16px 50px #000a">Đăng ký kênh</div></div>
+      <div class="it sh" style="font-size:46px;margin-top:34px">để không bỏ lỡ tập tiếp theo</div></div>`
+    +`<div class="abs in" style="--at:var(--a);left:0;right:0;bottom:110px;text-align:center"><div class="cap amb" style="font-size:40px">Tập sau</div><div class="cap sh" style="font-size:66px;line-height:1.3;margin-top:8px">${next}</div></div>`
+    +H.src("Cảnh quay: Mixkit · Ảnh vệ tinh: NASA Blue Marble · Giọng đọc: máy (VieNeu)")},
   // đường nhiễu giả lập giá: nối các mốc, thêm dao động nhỏ cố định
   jitter(P,amp,seed=7){const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647-.5};const o=[];
     for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]];const n=Math.max(2,Math.round((b[0]-a[0])*(P.dens||5)));
