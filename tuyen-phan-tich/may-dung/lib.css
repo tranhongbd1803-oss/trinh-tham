@@ -1,0 +1,42 @@
+/* Kiểu chữ và hiệu ứng dùng chung cho mọi tập */
+:root{--ink:#F6F2EA;--mut:#C9C2B6;--amb:#FFB52E;--red:#FF4B3A;--a:99s;--b:99s;--c:99s;--d:99s;--e:99s;--x:99s}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;color:var(--ink);font-family:"BVP",sans-serif}
+#bg{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.sc,.sc *{animation-fill-mode:both}
+.sc>.wrap{position:absolute;inset:0}
+svg{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:scale(1.5)}60%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes out{to{opacity:0}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.in{animation:pop .45s cubic-bezier(.2,.8,.2,1) var(--at,0s) both;transform-box:fill-box;transform-origin:center}
+.io{animation:pop .45s cubic-bezier(.2,.8,.2,1) var(--at,0s) both,out .22s var(--ot,999s) forwards}
+.fd{animation:fade .5s var(--at,0s) both}
+.fdo{animation:fade .5s var(--at,0s) both,out .22s var(--ot,999s) forwards}
+.slam{animation:slam .4s cubic-bezier(.2,.8,.3,1) var(--at,0s) both;transform-origin:left center}
+.dr{stroke-dasharray:1;animation:draw var(--du,1.2s) var(--at,0s) both ease-in-out}
+.abs{position:absolute}
+.cap{font-weight:900;text-transform:uppercase;letter-spacing:.5px;line-height:1.1}
+.it{font-style:italic;font-weight:500}
+.amb{color:var(--amb)}.redc{color:var(--red)}.mut{color:var(--mut)}
+.sh{text-shadow:0 2px 4px #000c,0 4px 18px #000b,0 10px 60px #000a}
+.hl{background:var(--amb);color:#17120a;padding:2px 18px 6px;border-radius:6px;text-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hlr{background:var(--red);color:#fff;padding:2px 18px 6px;border-radius:6px;text-shadow:none}
+.glass{background:rgba(16,13,10,.56);backdrop-filter:blur(26px) saturate(1.15);border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.tag{display:inline-block;padding:16px 30px;font-size:38px;font-weight:700}
+.src{position:absolute;left:60px;bottom:34px;font-size:22px;color:#e9e3d6cc;font-style:italic;font-weight:500;text-shadow:0 2px 6px #000;animation:fade .6s .6s both}
+.title{position:absolute;left:100px;top:64px;font-size:42px}
+.title small{display:block;font-size:25px;font-weight:500;color:var(--mut);text-transform:none;letter-spacing:0;margin-top:6px;font-style:italic}
+.scrim{position:absolute;inset:0;opacity:.62}
+.photo{position:absolute;border:10px solid #f4efe4;box-shadow:0 26px 70px #000c;background:#222 center/cover}
+.chap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
+.chap .k{font-size:44px;color:var(--amb);animation:fade .5s .75s both}
+.chap .t{font-size:96px;margin-top:18px;text-align:center;animation:pop .6s 1s both}
+.chap .ln{width:420px;height:4px;background:var(--amb);margin-top:34px;transform-origin:center;animation:growx .7s 1.25s both}
+.paper{background:#EDE3CD;color:#2a2520;box-shadow:0 34px 90px #000d}
+.paper::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");mix-blend-mode:multiply;pointer-events:none}

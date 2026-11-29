@@ -1,0 +1,6 @@
+{
+  "vn": {"lon0": 88.77, "latTop": 26.54, "latSpan": 21.0, "target": "Vietnam"},
+  "us": {"lon0": -125.5, "latTop": 52.0, "latSpan": 30.0, "target": "United States of America"},
+  "eu": {"lon0": -14.0, "latTop": 64.0, "latSpan": 30.0, "target": "Germany"},
+  "ru": {"lon0": 12.0, "latTop": 78.0, "latSpan": 42.0, "target": "Russia"}
+}
