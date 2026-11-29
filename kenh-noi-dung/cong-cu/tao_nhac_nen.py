@@ -9,6 +9,7 @@ nên không ai có thể nhận quyền (Content ID) trên YouTube.
 Kiểu:  am     — hợp âm trầm ấm chuyển chậm
        mo     — tiếng nền mở, lơ lửng, gần như đứng yên
        chuong — nền trầm + tiếng chuông nhỏ thưa (kiểu đàn đá / chuông gió)
+       kich   — giọng thứ, có nhịp trầm như tim đập, cho truyện căng thẳng
 """
 import argparse
 import subprocess
@@ -60,6 +61,8 @@ def chuong(freq, rng):
 KIEU = {
     "am": dict(hop_am=[["D2", "A2", "F#3", "E4"], ["B1", "F#2", "D3", "A3"], ["G1", "D3", "B3", "A3"], ["A1", "E3", "C#4", "B3"]], nhip=18, sang=0.22),
     "mo": dict(hop_am=[["C2", "G2", "D3", "G3"], ["C2", "G2", "E3", "A3"], ["A1", "E2", "C3", "G3"], ["F1", "C3", "G3", "A3"]], nhip=24, sang=0.12),
+    "kich": dict(hop_am=[["A1", "E2", "C3", "E3"], ["F1", "C2", "A2", "C3"], ["D2", "A2", "F3", "A3"], ["E1", "B2", "G#3", "B3"]], nhip=14, sang=0.28,
+                 thang=["A3", "C4", "E4", "A4", "B3", "D4"], nhip_tim=True),
     "chuong": dict(hop_am=[["A1", "E2", "A2", "E3"], ["F1", "C2", "A2", "E3"], ["C2", "G2", "C3", "E3"], ["G1", "D2", "B2", "D3"]], nhip=20, sang=0.1,
                    thang=["A4", "C5", "D5", "E5", "G5", "A5", "E4", "G4"]),
 }
@@ -86,6 +89,13 @@ def tao(kieu, phut, seed):
             a = int(t * SR)
             mix[a:a + len(c)] += c
             t += rng.uniform(4.5, 11)
+    if k.get("nhip_tim"):                                    # nhịp trầm như tim đập, 1 giây một nhịp đôi
+        t = np.arange(int(0.5 * SR)) / SR
+        thump = (np.sin(2 * np.pi * 52 * t) * np.exp(-t * 9))[:, None] * 0.55
+        for b in np.arange(0.0, tong - 1, 1.2):
+            for lech, to in ((0.0, 1.0), (0.32, 0.6)):
+                a = int((b + lech) * SR)
+                mix[a:a + len(thump)] += thump * to
     mix[:len(mix) - N] += mix[N:]                            # đuôi vòng về đầu
     mix = mix[:N]
     return mix / np.max(np.abs(mix)) * 0.7

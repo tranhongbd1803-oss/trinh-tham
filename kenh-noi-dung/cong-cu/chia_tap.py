@@ -22,6 +22,7 @@ ap.add_argument("--ra-thu-muc", type=Path, required=True)
 ap.add_argument("--ma", required=True)
 ap.add_argument("--seed", type=int, default=100)
 ap.add_argument("--tang-toc", type=float, default=1.0)
+ap.add_argument("--muc-nhac", type=float, default=-30)
 a = ap.parse_args()
 
 raw = a.kich_ban.read_text(encoding="utf-8")
@@ -42,7 +43,7 @@ for i, t in enumerate(tap, 1):
            "--kich-ban", tam, "--phan", "ngan", "--clips", str(a.clips), "--khung", "9x16",
            "--seed", str(a.seed + i), "--tang-toc", str(a.tang_toc), "--ra", str(ra)]
     if a.nhac:
-        cmd += ["--nhac", *map(str, a.nhac)]
+        cmd += ["--nhac", *map(str, a.nhac), "--muc-nhac", str(a.muc_nhac)]
     print(f"— Tập {i}/{n}: {len(t.split())} chữ")
     subprocess.run(cmd, check=True)
 print(f"✔ {n} tập trong {a.ra_thu_muc}")

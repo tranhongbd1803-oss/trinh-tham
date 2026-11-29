@@ -1,157 +1,232 @@
-# Kịch bản gốc 001 — Cô kế toán và bản dự toán
+# CHUYỆN 001 — Cô kế toán và bản dự toán (bản 2)
 
-- **Thể loại:** Lật kèo công sở
-- **Tổ hợp gốc:** công ty xây dựng · cô kế toán mới chuyển việc · trưởng phòng cướp công · giữ bằng chứng sai phạm · cuộc họp ký hợp đồng · kết công lý · ngôi thứ nhất
-- **Giọng đề xuất:** `vi-VN-HoaiMyNeural`, tốc độ -8%
-- **Cảnh nền gợi ý:** tay nấu ăn (thái rau, nhào bột), hoặc tay viết sổ, gõ phím
-- **Nhạc:** piano chậm, nhẹ; đổi sang nhạc căng hơn ở đoạn cao trào (dựng tay nếu cần)
-- **Độ dài ước tính:** ~9 phút bản dài · ~70 giây bản ngắn
+- **Bản 2 (29/11/2026):** viết lại theo `../KHUNG-TRUYEN.md` — thêm điểm đáy, cú lật hai lớp, kẻ xấu trả giá công khai.
+- **Giọng:** Ngọc Huyền, tăng tốc x1.25 · **Nhạc:** bản "kịch", mức −24 LUFS
+- **Chi tiết gài:** cây bút mực tím bố tặng; lời dặn "giữ lại một bản"; chỗ sai thứ ba chỉ nằm trong đầu Hạnh.
 
 **Tiêu đề A/B:**
-1. Trưởng phòng ký tên lên báo cáo của tôi — đến buổi ký hợp đồng 40 tỷ thì cả phòng chết lặng
-2. Bị cướp công suốt 3 tháng, tôi chỉ im lặng giữ lại một tờ giấy
-3. Ai cũng nghĩ tôi chỉ là con bé kế toán quê mùa, cho đến cuộc họp hôm ấy
+1. Trưởng phòng bắt tôi ký nhận lỗi của chính anh ta — đến buổi ký hợp đồng 40 tỷ, cả phòng chết lặng
+2. Bị cướp công, bị ép nhận tội thay, tôi chỉ còn đúng một thứ anh ta không lấy được
+3. "Em ra pha trà đi" — câu nói khiến trưởng phòng mất tất cả
 
-**Mô tả (dán lên YouTube):** Câu chuyện hư cấu, lấy cảm hứng từ những điều rất thật nơi công sở. Bạn đã bao giờ bị ai đó nhận công của mình chưa? Kể cho mình nghe ở phần bình luận nhé. #chuyencongso #chuyendoi #truyenaudio
+**Mô tả:** Tôi thức đến hai giờ sáng sửa bản dự toán sai gần ba tỷ. Sáng thứ hai, công là của trưởng phòng. Còn cái sai, anh ta bắt tôi ký nhận. Truyện hư cấu, mọi sự trùng hợp là ngẫu nhiên. #chuyencongso #truyenaudio #chuyendoi
 
 ---
 
 <!-- DOC -->
-Có một câu tôi nhớ mãi. Hôm ấy, trong phòng họp tầng mười hai, trước mặt giám đốc và cả đoàn đối tác, anh Tuấn - trưởng phòng của tôi - quay sang nói: "Em ra ngoài pha thêm ấm trà đi, ở đây không có việc của em."
+"Ký đi em. Ký rồi anh xin cho, chỉ trừ ba tháng lương thôi."
 
-Mười phút sau, chính anh ấy là người phải rời khỏi căn phòng đó.
+Anh Tuấn đẩy tờ biên bản về phía tôi. Trên đó ghi: nhân viên Nguyễn Thị Hạnh nhập sai số liệu, suýt gây thiệt hại gần ba tỷ đồng cho công ty.
 
-Nhưng để kể cho đúng, tôi phải quay lại ba tháng trước.
+Cái sai ấy là của anh ta. Người phát hiện ra nó là tôi.
 
-[ngừng 1s]
+Tôi cầm bút lên. Và tôi ký.
 
-Tôi tên Hạnh, năm ấy hai mươi sáu tuổi. Tôi vào công ty xây dựng ấy sau khi công ty cũ của tôi giải thể. Bố tôi vừa mổ tim, tiền viện phí vay của họ hàng vẫn chưa trả hết. Nên khi được nhận vào làm kế toán dự toán, lương không cao, tôi vẫn mừng đến mức đêm đó không ngủ được.
+Để hiểu vì sao tôi ký, bạn phải nghe từ đầu.
 
-Ngày đầu tiên, anh Tuấn nhìn tôi từ đầu đến chân. Cái áo sơ mi trắng tôi là phẳng từ tối hôm trước, đôi giày mua ở chợ, chiếc túi đã sờn quai. Anh ấy cười, không nói gì. Nhưng cái cười đó, tôi hiểu.
+[ngừng]
 
-Tuần đầu, tôi được giao photo hồ sơ. Tuần thứ hai, vẫn photo hồ sơ. Tuần thứ ba, anh Tuấn bảo: "Em cứ làm quen dần đi, mấy cái dự toán này phức tạp lắm, không phải ai cũng làm được."
+Năm ấy tôi hai mươi sáu tuổi. Bố tôi vừa mổ tim, tiền viện phí vay khắp họ hàng. Hôm tôi nhận việc ở công ty xây dựng, bố nằm trên giường bệnh, dúi vào tay tôi một cây bút máy cũ, mực tím.
 
-Tôi không cãi. Tôi photo. Nhưng khi photo, tôi đọc.
+"Bố đi dạy ba mươi năm bằng cây bút này. Con làm kế toán, nhớ lấy một điều: làm gì cũng giữ lại một bản cho mình."
 
-[ngừng 1s]
+Tôi cười, bảo bố cổ hủ. Nhưng tôi mang cây bút đi làm.
 
-Trong phòng có chị Mai, làm ở đây đã tám năm. Chị là người duy nhất chịu ngồi ăn trưa với tôi. Một hôm, chị gắp cho tôi miếng trứng rồi nói nhỏ:
+Ngày đầu tiên, trưởng phòng Tuấn nhìn đôi giày chợ của tôi, nhìn cái túi sờn quai, rồi quay sang cả phòng:
 
-"Em đừng tưởng anh Tuấn để yên cho ai giỏi hơn anh ấy. Hồi trước có một cậu làm được việc lắm, ba tháng là xin nghỉ. Em cứ làm, nhưng làm gì cũng nhớ giữ lại một bản."
+"Phòng mình tuyển kế toán hay tuyển tạp vụ thế nhỉ?"
 
-Tôi dạ cho qua. Lúc ấy tôi nghĩ chị nói quá.
+Mọi người cười. Tôi cũng cười theo. Vì tôi cần công việc này.
 
-[TẬP]
+Suốt một tháng, việc của tôi là photo hồ sơ, đi lấy cà phê, và lau cái bàn họp mà tôi không bao giờ được ngồi. Có lần tôi rụt rè xin được xem bảng dự toán. Anh Tuấn không ngẩng lên:
 
-Đến tháng thứ hai, công ty chuẩn bị đấu thầu một công trình trường học ở ngoại thành, giá trị gần bốn mươi tỷ. Cả phòng chạy như con thoi. Một tối thứ sáu, mọi người về hết, anh Tuấn để lại trên bàn tôi một chồng bảng tính kèm một tờ giấy nhớ: "Kiểm tra lại giúp anh, sáng thứ hai nộp."
+"Em biết cộng trừ chưa mà đòi xem?"
 
-Tôi ngồi đến hai giờ sáng. Và tôi phát hiện ra một điều.
+Tôi không cãi. Tôi photo. Nhưng trong lúc photo, tôi đọc từng trang.
 
-Đơn giá thép trong bản dự toán cao hơn giá thị trường gần mười lăm phần trăm. Khối lượng bê tông móng bị cộng hai lần ở hai hạng mục khác nhau. Nếu là sơ suất, thì đó là một sơ suất rất lớn. Còn nếu không phải sơ suất...
+Chỉ có chị Mai, người làm ở đây tám năm, chịu ngồi ăn trưa với tôi. Một hôm chị nói rất khẽ:
 
-Tôi không dám nghĩ tiếp.
+"Trước em có một cậu giỏi lắm. Ba tháng là phải nghỉ. Em cẩn thận."
 
-Tôi ngồi nhìn hai con số ấy rất lâu. Cả tầng chỉ còn mình tôi, tiếng điều hòa kêu rè rè. Tôi nghĩ đến bố đang nằm trong viện, nghĩ đến khoản nợ, nghĩ đến chuyện nếu mình nói ra mà nói sai thì sao. Một đứa mới vào hai tháng, lấy tư cách gì mà bảo trưởng phòng tính sai?
-
-Nhưng tôi cũng nghĩ: đây là một cái trường học. Thừa ra gần ba tỷ, là ba tỷ của người ta đóng góp để xây lớp cho trẻ con.
-
-Tôi làm lại toàn bộ bảng tính, ghi chú từng chỗ sai, in thành hai bản. Một bản tôi kẹp vào tập hồ sơ để trên bàn anh Tuấn. Bản còn lại, tôi cất vào ngăn kéo, khóa lại.
-
-Tôi không biết vì sao mình làm vậy. Có lẽ bố tôi từng dạy: "Con làm gì cũng phải giữ lại một bản cho mình."
-
-[ngừng 1s]
-
-Sáng thứ hai, cuộc họp giao ban. Giám đốc khen bản dự toán mới chặt chẽ, tiết kiệm cho công ty gần ba tỷ. Anh Tuấn đứng lên, nhận lời khen, nói rằng anh đã thức trắng cả cuối tuần.
-
-Tôi ngồi ở góc phòng, nhìn tờ báo cáo có chữ ký của anh ấy. Nét chữ ghi chú bên lề là chữ của tôi. Anh ấy thậm chí còn không buồn chép lại.
-
-Tôi cúi đầu. Tôi tự nhủ: thôi, mình là người mới. Bố còn đang nằm viện. Đừng làm to chuyện.
-
-Nhưng chuyện chưa dừng ở đó.
-
-Lần thứ hai, là khi tôi đề xuất cách tính lại chi phí vận chuyển vật liệu. Anh Tuấn gạt đi trước cả phòng: "Em học ở đâu ra cái kiểu tính đấy? Trường làng à?" Mọi người cười. Một tuần sau, đề xuất đó xuất hiện trong email anh gửi lên ban giám đốc, đứng tên anh.
-
-Lần thứ ba, là lần tôi không quên được. Phòng có một khoản thưởng dự án. Danh sách gửi lên, tên tôi không có. Khi tôi hỏi, anh Tuấn nói nhỏ, đủ để cả phòng nghe: "Thưởng là cho người làm được việc. Em mới vào, lo học pha trà cho ngon đã."
-
-Tối hôm đó tôi ngồi ở hành lang bệnh viện, cạnh giường bố. Bố hỏi: "Đi làm có vui không con?" Tôi cười, bảo vui lắm.
-
-[ngừng 2s]
-
-Hôm sau đi làm, chị Mai nhìn tôi rồi hỏi: "Em vẫn giữ bản của em đấy chứ?"
-
-Tôi gật đầu. Chị không nói gì thêm, chỉ đẩy sang bàn tôi một hộp sữa.
+Rồi chị nhìn quanh, như sợ có ai nghe thấy.
 
 [TẬP]
 
-Rồi ngày ký hợp đồng đến.
+Tháng thứ hai, công ty đấu thầu xây một ngôi trường ở ngoại thành, gần bốn mươi tỷ. Tối thứ sáu, anh Tuấn ném lên bàn tôi một chồng bảng tính.
 
-Công ty thắng thầu. Bên chủ đầu tư là một quỹ giáo dục, họ cử một đoàn ba người đến, dẫn đầu là một bà cụ tóc bạc, nói năng chậm rãi, ánh mắt rất sắc. Phòng họp tầng mười hai được chuẩn bị kỹ càng. Tôi được gọi lên, nhưng không phải để dự họp, mà để bưng trà.
+"Rà lỗi chính tả. Sáng thứ hai nộp. Đừng có động vào con số."
 
-Khi tôi đặt chén trà xuống, bà cụ lật tập hồ sơ, rồi hỏi một câu khiến cả phòng im lặng:
+Tôi ở lại. Mười giờ đêm, bố gọi. Tôi nghe tiếng máy thở phía sau giọng bố.
 
-"Bản dự toán chúng tôi nhận được hồi tháng trước và bản cuối cùng chênh nhau gần ba tỷ. Tôi muốn biết ai là người phát hiện ra chỗ chênh lệch này, và phát hiện bằng cách nào."
+"Con ăn cơm chưa?"
 
-Anh Tuấn đứng dậy ngay, giọng tự tin: "Dạ, là tôi ạ. Tôi rà soát lại toàn bộ đơn giá thép và khối lượng bê tông."
+"Con ăn rồi ạ." Tôi nhìn gói mì chưa bóc trên bàn.
 
-Bà cụ gật đầu. "Vậy anh giải thích giúp tôi: tại sao khối lượng bê tông móng lại bị cộng hai lần, ở hạng mục nào và hạng mục nào?"
+Một giờ sáng, tôi thấy nó.
 
-Anh Tuấn mở laptop. Lật trang. Lật thêm trang nữa. Phòng họp im đến mức nghe rõ tiếng điều hòa.
+Đơn giá thép cao hơn thị trường mười lăm phần trăm. Khối lượng bê tông móng bị cộng hai lần ở hai hạng mục. Gần ba tỷ đồng thừa ra. Trong một ngôi trường. Xây bằng tiền quyên góp.
 
-Rồi anh ấy quay sang tôi, nói câu mà tôi đã kể ở đầu: "Em ra ngoài pha thêm ấm trà đi, ở đây không có việc của em."
+Tay tôi lạnh đi. Sơ suất thì không ai sơ suất đều tay như thế.
 
-Cả phòng họp quay sang nhìn tôi. Tôi thấy giám đốc hơi cau mày. Tôi thấy chị Mai ngồi ở cuối bàn, khẽ gật đầu một cái rất nhẹ.
+Tôi lấy cây bút mực tím, ghi chú bên lề từng chỗ một. Tôi in hai bản. Một bản đặt lên bàn anh Tuấn. Một bản khóa vào ngăn kéo của mình.
 
-Tim tôi đập mạnh đến mức tôi sợ người ta nghe thấy. Trong đầu tôi là hành lang bệnh viện, là câu bố hỏi đi làm có vui không con.
+Lúc tắt đèn ra về, tôi còn thấy một chỗ thứ ba. Chiều sâu móng trong bảng tính không khớp với bản vẽ. Nhưng tôi chưa chắc. Tôi định thứ hai sẽ hỏi lại cho rõ, nên chưa ghi vào.
+
+Sáng thứ hai, tôi không kịp hỏi ai cả.
+
+[ngừng]
+
+Cuộc họp giao ban. Giám đốc đứng lên khen: phòng dự toán vừa tiết kiệm cho công ty gần ba tỷ.
+
+Anh Tuấn đứng dậy nhận lời khen. Rồi anh ta quay về phía tôi.
+
+"Thưa anh, cũng phải nói thật. Sai số này là do bạn Hạnh nhập liệu. May mà tôi thức cả cuối tuần rà lại, không thì công ty mang tiếng với chủ đầu tư."
+
+Cả phòng họp quay sang nhìn tôi.
+
+Tôi đứng bật dậy. "Dạ không phải, em là người…"
+
+"Em ngồi xuống." Giọng anh ta rất nhẹ. "Mới vào hai tháng, sai thì nhận. Đừng làm xấu mặt cả phòng."
+
+Giám đốc nhìn tôi, lắc đầu, rồi lật sang trang khác.
+
+Tôi ngồi xuống. Hai tai tôi ù đi. Trên màn hình là bản báo cáo ký tên Trần Minh Tuấn. Những dòng ghi chú bên lề vẫn còn nguyên. Mực tím.
 
 [TẬP]
 
-Tôi đứng đó, tay còn cầm khay trà. Và lần đầu tiên sau ba tháng, tôi không cúi đầu.
+Tôi chạy về bàn, mở ngăn kéo.
 
-"Dạ, hạng mục móng khối A và hạng mục móng nhà đa năng. Cùng một khối lượng một trăm tám mươi khối, nhập ở cả hai bảng. Đơn giá thép lấy theo báo giá quý trước, trong khi giá quý này đã giảm. Cháu có ghi chú đầy đủ ạ."
+Ngăn kéo trống.
 
-Tôi mở tập hồ sơ trên bàn, chỉ vào những dòng chữ viết tay bên lề. Bà cụ cầm lên, nhìn rất lâu. Rồi bà hỏi anh Tuấn:
+Ổ khóa không hề bị cạy. Cả phòng chỉ có hai người giữ chìa dự phòng: anh Tuấn, và chị Mai.
+
+Tôi ngẩng lên. Chị Mai đang nhìn tôi. Rồi chị cúi xuống, gõ bàn phím, như không quen biết.
+
+Chiều hôm ấy, anh Tuấn gọi tôi vào phòng, đóng cửa lại, và đẩy tờ biên bản ra.
+
+"Ký đi em. Ký rồi anh xin cho, chỉ trừ ba tháng lương."
+
+"Em không sai."
+
+"Em có gì chứng minh không?" Anh ta mỉm cười. "Bản gốc anh giữ. Chữ ký là của anh. Còn em, thử việc chưa xong. Bố em đang nằm viện, đúng không? Mất việc lúc này thì tiếc lắm."
+
+Anh ta biết cả chuyện đó.
+
+Tôi nhìn tờ giấy. Ba tháng lương là tiền thuốc của bố. Mất việc, là mất hết.
+
+Tôi rút cây bút mực tím ra. Và tôi ký tên mình dưới cái tội của người khác.
+
+Tối đó, tôi ngồi ở cầu thang thoát hiểm của bệnh viện, cắn chặt tay áo để bố không nghe thấy tiếng mình khóc. Khi tôi quay vào, bố hỏi:
+
+"Đi làm có vui không con?"
+
+"Vui lắm bố ạ. Sếp con tốt lắm."
+
+Bố gật đầu, cười. Tôi quay đi rót nước, rót tràn cả ra bàn.
+
+[TẬP]
+
+Ba tuần sau là ngày ký hợp đồng.
+
+Bên chủ đầu tư cử đến một bà cụ tóc bạc, nói rất chậm, mắt rất sáng. Tôi được gọi lên phòng họp. Để bưng trà.
+
+Tôi đặt chén xuống trước mặt bà. Tay tôi run, trà sánh ra đĩa.
+
+Anh Tuấn bật cười, nói với cả bàn:
+
+"Xin lỗi các bác. Cô bé này chính là người nhập sai làm chúng tôi suýt mất ba tỷ đấy ạ. Tôi đã kỷ luật rồi. Giờ chỉ dám cho pha trà."
+
+Có tiếng cười lịch sự quanh bàn.
+
+Bà cụ không cười. Bà nhìn tôi.
+
+"Cháu nhập sai chỗ nào?"
+
+"Dạ thưa bác," anh Tuấn chen vào, "chuyện nhỏ thôi ạ, để tôi…"
+
+"Tôi hỏi cô bé."
+
+Phòng họp im phắc. Anh Tuấn nhìn tôi. Cái nhìn ấy tôi hiểu: mày mở miệng, là mày mất việc.
+
+Tôi nghĩ đến tiếng máy thở của bố.
+
+Rồi tôi nghĩ đến ngôi trường.
+
+"Thưa bác, cháu không nhập sai. Cháu là người tìm ra chỗ sai."
+
+"Hạnh!" Anh Tuấn đập tay xuống bàn. "Em ra pha thêm trà đi. Ở đây không có việc của em."
+
+"Móng khối A và móng nhà đa năng. Một trăm tám mươi khối bê tông, bị tính hai lần. Thép lấy theo giá quý trước, cao hơn mười lăm phần trăm."
+
+"Những cái đó tôi báo cáo cả rồi." Anh Tuấn cười nhạt. "Thuộc lòng báo cáo của sếp thì giỏi gì."
+
+Anh ta nói đúng. Mọi thứ tôi vừa nói đều nằm trong bản báo cáo mang tên anh ta. Bản của tôi thì không còn.
+
+Tôi đứng đó, giữa phòng họp, với hai bàn tay trắng.
+
+[TẬP]
+
+Và rồi tôi nhớ ra.
+
+"Thưa bác. Còn một chỗ thứ ba."
+
+Anh Tuấn khựng lại.
+
+"Chiều sâu móng trong bảng tính là hai mét tư. Bản vẽ kết cấu ghi một mét tám. Chênh sáu mươi phân, trên toàn bộ diện tích móng. Thêm hơn một tỷ hai nữa. Chỗ này không có trong báo cáo của anh Tuấn. Vì đêm đó cháu chưa kịp ghi ra giấy."
+
+Bà cụ lật hồ sơ. Lật bản vẽ. Người kỹ sư ngồi cạnh bà bấm máy tính, rồi ngẩng lên, gật đầu.
+
+Bà quay sang anh Tuấn.
+
+"Anh thức cả cuối tuần để rà bản dự toán này. Sao anh không thấy chỗ đó?"
+
+Anh ta mở miệng. Không có tiếng nào phát ra.
+
+Đúng lúc ấy, có người đứng dậy ở cuối bàn. Chị Mai.
+
+Chị đặt lên bàn một tập giấy. Lề giấy đầy chữ mực tím. Góc trên ghi giờ in: hai giờ mười bảy phút sáng thứ bảy.
+
+"Tôi lấy nó khỏi ngăn kéo của Hạnh trước khi anh Tuấn kịp lấy." Giọng chị run. "Tám năm nay tôi đã im lặng nhìn ba người phải ra đi như thế. Tôi không im được nữa."
+
+Tôi nhìn chị. Ba tuần qua, tôi đã ghét nhầm người.
+
+Bà cụ cầm tập giấy lên, đặt cạnh bản báo cáo có chữ ký anh Tuấn. Cùng một nét chữ. Cùng một màu mực.
 
 "Chữ này của anh à?"
 
-Không ai nói gì.
+Mặt anh ta trắng bệch.
 
-Giám đốc nhìn tôi, rồi nhìn anh Tuấn. Tôi lấy từ trong túi ra bản in tôi đã khóa trong ngăn kéo suốt một tháng qua. Ngày in ghi ở góc giấy: hai giờ mười bảy phút sáng thứ bảy. Trước cái email anh Tuấn gửi lên ban giám đốc đúng hai ngày.
+[ngừng]
 
-[ngừng 2s]
+Hợp đồng hôm đó vẫn được ký. Kèm một điều kiện: toàn bộ dự án do anh Tuấn phụ trách năm năm qua phải được kiểm tra lại.
 
-Cuộc họp hôm đó vẫn kết thúc bằng một chữ ký. Nhưng chữ ký của bên chủ đầu tư có thêm một điều kiện: người phụ trách dự toán cho công trình trường học phải là tôi.
+Người ta tìm ra bảy công trình. Giá thép bị đẩy lên ở cả bảy. Phần chênh chảy về một công ty vật liệu đứng tên em vợ anh ta.
 
-Một tuần sau, công ty kiểm tra lại các dự án anh Tuấn từng phụ trách. Đơn giá thép bị đẩy lên không chỉ một lần. Anh ấy nghỉ việc trước khi kết quả kiểm tra được công bố.
+Ngày anh ta bị gọi lên, giám đốc cho họp toàn công ty. Đúng cái phòng họp ấy. Tờ biên bản kỷ luật có chữ ký của tôi được đọc to, rồi bị hủy trước mặt mọi người. Giám đốc đứng dậy xin lỗi tôi. Đó là lần đầu tiên tôi được ngồi vào cái bàn mà mình đã lau suốt hai tháng.
 
-Người ta đồn anh ấy đã làm như vậy nhiều năm, và những người từng phát hiện ra đều lần lượt rời công ty. Chị Mai bảo tôi: "Chị biết từ lâu, mà chị không có gì trong tay. Em thì có."
+Anh Tuấn bị sa thải, phải bồi thường, và hồ sơ được chuyển sang cơ quan điều tra. Hôm anh ta ôm thùng đồ đi qua dãy bàn, không còn ai cười. Đến chỗ tôi, anh ta dừng lại.
 
-Hôm anh ấy dọn đồ, tôi đi ngang qua. Anh ấy không nhìn tôi. Tôi cũng không nói gì. Có những lúc im lặng là đủ.
+"Em ký biên bản rồi cơ mà."
 
-Khoản thưởng dự án năm ấy, tôi nhận được. Tôi dùng nó trả hết tiền viện phí của bố. Còn lại một ít, tôi mua cho bố một bộ ấm chén mới. Bố cầm lên ngắm mãi, rồi bảo: "Con gái bố pha trà ngon nhất nhà."
+"Vâng." Tôi nói. "Em ký bằng đúng cây bút đã ghi những dòng anh mang đi nhận."
 
-Tôi bật cười. Lần này là cười thật.
+Anh ta không nói được gì nữa.
 
-[ngừng 1s]
+[ngừng]
 
-Có người hỏi tôi: sao hồi đó không lên tiếng sớm hơn? Tôi nghĩ, có những lúc mình chưa đủ sức để nói, thì hãy cứ âm thầm làm cho thật tốt, và giữ lại bằng chứng của sự tử tế. Sự thật không cần phải gào to. Nó chỉ cần đúng lúc.
+Tôi được giao phụ trách dự toán ngôi trường. Ba tháng lương bị trừ được trả lại, cùng khoản thưởng dự án. Tôi trả hết tiền viện phí cho bố.
 
-Còn bạn, nếu là tôi, bạn sẽ lên tiếng từ lần đầu tiên, hay chờ đến đúng thời điểm? Kể cho mình nghe ở phần bình luận nhé. Và nếu bạn thích những câu chuyện như thế này, đừng quên đăng ký kênh để nghe chuyện mới mỗi ngày.
+Hôm bố ra viện, tôi kể hết. Kể cả tờ biên bản. Kể cả buổi tối ở cầu thang thoát hiểm.
+
+Bố im lặng rất lâu. Rồi bố cầm cây bút mực tím trên tay tôi, xoay xoay.
+
+"Bố dặn con giữ lại một bản. Hóa ra bản quý nhất, con giữ ở trong đầu."
+
+Tôi cười. Lần này, tôi không phải quay đi.
+
+[ngừng]
+
+Người ta có thể lấy bản in của bạn, lấy công của bạn, thậm chí ép bạn ký nhận cái sai của họ. Nhưng thứ bạn thật sự làm ra, bằng chính đầu óc mình, thì không ai mang đi được.
+
+Còn bạn, nếu là tôi hôm ấy, bạn có ký không? Kể cho mình nghe ở phần bình luận nhé. Và nếu bạn thích những câu chuyện thế này, hãy đăng ký kênh để nghe chuyện mới mỗi ngày.
 <!-- HET DOC -->
-
----
-
-## BẢN NGẮN (TikTok / Shorts, ~70 giây, dừng ở cao trào)
-
-<!-- DOC NGAN -->
-Trưởng phòng ký tên lên báo cáo của tôi, nhận lời khen trước cả công ty. Ghi chú bên lề vẫn là chữ của tôi, anh ấy còn không buồn chép lại.
-
-Lần thứ hai, anh ấy chê đề xuất của tôi là kiểu tính trường làng. Một tuần sau, nó nằm trong email anh gửi ban giám đốc.
-
-Lần thứ ba, tên tôi bị gạch khỏi danh sách thưởng. Anh ấy nói: em mới vào, lo học pha trà cho ngon đã.
-
-Rồi đến ngày ký hợp đồng bốn mươi tỷ. Bà cụ bên chủ đầu tư hỏi đúng một câu: khối lượng bê tông bị cộng hai lần ở hạng mục nào? Anh ấy lật laptop mãi không ra. Rồi quay sang tôi: em ra ngoài pha trà đi, ở đây không có việc của em.
-
-Tôi đặt khay trà xuống. Và lần đầu tiên, tôi không cúi đầu.
-
-Phần tiếp theo, mình để ở trên kênh nhé.
-<!-- HET DOC NGAN -->
