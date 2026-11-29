@@ -7,7 +7,7 @@ const road=items=>H.scrim("dim")+H.title("Hành trình của video này")+items.
 const TRI={A:[960,190],B:[560,640],C:[1360,640]};
 const tri=(at,dim)=>`<svg viewBox="0 0 1920 1080"><path d="M${TRI.A} L${TRI.B} L${TRI.C} Z" pathLength="1" fill="#00000055" stroke="#f4efe4" stroke-width="6" stroke-linejoin="round" class="dr" style="--at:${at};--du:1.2s"/></svg>`;
 const corner=(k,at,html,col="#f4efe4",extra="")=>{const [x,y]=TRI[k];const pos=k==="A"?`left:${x-300}px;top:${y-120}px;width:600px;text-align:center`:k==="B"?`left:${x-470}px;top:${y+20}px;width:520px;text-align:center`:`left:${x-50}px;top:${y+20}px;width:520px;text-align:center`;
-  return `<div class="abs in cap sh" style="--at:${at};${pos};font-size:46px;color:${col};${extra}">${html}</div><svg viewBox="0 0 1920 1080"><circle class="in" style="--at:${at}" cx="${x}" cy="${y}" r="18" fill="${col}"/></svg>`};
+  return `<div class="abs in cap sh" style="--at:${at};${pos};font-size:54px;color:${col};${extra}">${html}</div><svg viewBox="0 0 1920 1080"><circle class="in" style="--at:${at}" cx="${x}" cy="${y}" r="18" fill="${col}"/></svg>`};
 
 S.s1=H.scrim("b")
   +I(".3s","a",`Ngày 25/11/2026 · nhà đầu tư nước ngoài bán ròng`,58)
@@ -114,13 +114,13 @@ S.s16=H.scrim("l")
 
 S.s17=H.scrim("b")
   +L(".3s","a",`Một ${hl("cách nhìn")}<br>mang về`,104)
-  +I("a","b",`Thị trường đỏ lửa. Trước khi hỏi “doanh nghiệp này có tốt không”…`,56)
+  +I("a","b",`Thị trường đỏ lửa. Trước khi hỏi<br>“doanh nghiệp này có tốt không”…`,58)
   +L("b","c",`Hãy hỏi: cái giá của tiền<br>${hl("đang lên hay xuống?")}`,88)
   +L("c","999s",`Cổ phiếu tốt vẫn có thể giảm<br>${hlr("vì tiền ở nơi khác được trả cao hơn")}`,68);
 
 S.s18=H.scrim("full")
   +C(".3s","a",`Video này<br>${hl("không khuyên mua hay bán")}`,96,360)
-  +C("a","999s",`Lần thị trường giảm mạnh gần nhất<br>${hl("bạn đã làm gì?")}`,84,300)
+  +C("a","999s",`Lần thị trường giảm mạnh gần nhất<br>${hl("bạn đã làm gì?")}`,72,310)
   +H.at("b","999s","left:0;right:0;top:680px;text-align:center;font-size:80px",hl("Kể mình nghe ở bình luận nhé"),"cap");
 
 S.end=H.end(`Cơn sốt AI có giống<br><span class="amb">bong bóng dot-com không?</span>`);
