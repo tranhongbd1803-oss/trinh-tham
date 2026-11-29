@@ -72,8 +72,16 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Bao lì xì Tết mini | giọng Trúc Ly x1.15 + nhạc nguồn nền | 25,6 s |
 | Dầu sáp ong dầu thông đánh bóng đồ gỗ | giọng Trúc Ly x1.15, lời chủ kênh đưa, không nhạc (cả 4 nguồn đều có người nói) | 35,6 s |
 | Khăn choàng len thổ cẩm | giọng Trúc Ly x1.15, khung đỏ Tết, không nhạc (chủ kênh tự thêm), ưu tiên cảnh quay sau lưng | 22,2 s |
+| Bao lì xì cánh tay đưa tiền | 2 câu thoại đầu (5 s) + nhạc Tết của video nguồn: nhỏ khi nói, to dần sau đó | 20,2 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
 Ghi chú: tiêu đề dài trên 20 ký tự một dòng thì thêm `--co 54` cho khỏi rớt thành 3 dòng. Không ghép nhạc nền vào video (chủ kênh tự thêm trong TikTok, chốt 29/11/2026); không tải nhạc có bản quyền.
 Ghi chú: `loudnorm` đẩy tiếng lên 192 kHz, nếu không ép `-ar 44100` thì file ra AAC 96 kHz — điện thoại/TikTok có thể không nhận (chủ kênh báo không đăng được, 29/11/2026). Luôn kiểm tra `sample_rate` của file cuối là 44100 hoặc 48000.
+
+## Kiểu "thoại ngắn + nhạc" (chủ kênh yêu cầu 29/11/2026)
+Giọng chỉ nói 1–2 câu đầu, phần sau để nhạc. Nhạc lấy từ một video nguồn chỉ có nhạc/bài hát; chuẩn hoá −14 LUFS rồi hạ còn 0,2 lần trong lúc có giọng, tăng dần về 1 trong 0,8 giây sau khi hết giọng (E = độ dài giọng + 0,45), mờ dần 1,2 giây cuối:
+```
+ffmpeg -i nguon.mp4 -vn -af "loudnorm=I=-14:TP=-1.5,volume='if(lt(t,E),0.2,if(lt(t,E+0.8),0.2+0.8*(t-E)/0.8,1))':eval=frame,afade=t=out:st=T-1.2:d=1.2" -ar 48000 -ac 2 nhac.wav
+```
+Trộn với giọng bằng `amix=inputs=2:duration=first:normalize=0` (giọng `apad=whole_dur=T`). Nhãn CTA hiện 4 giây cuối. Nếu chủ kênh nói tự ghép nhạc thì bỏ nhạc, chỉ để giọng.

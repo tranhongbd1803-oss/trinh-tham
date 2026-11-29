@@ -34,7 +34,8 @@ Thêm bộ màu: sửa bảng `MAU` ở đầu file `khung.js` rồi chạy `nod
 Chủ kênh chê lời cũ "AI quá"; bản được duyệt là bản viết lại kiểu nói miệng. Từ nay làm như sau:
 - Chủ kênh thường gửi lời nháp (câu dài, nhiều vế). **Luôn viết lại** thành câu ngắn kiểu kể chuyện nhà mình, giữ nguyên ý và mọi con số/ưu đãi chủ kênh đưa, không thêm con số mới.
 - Mỗi câu 1 ý, 6–14 chữ; kể trải nghiệm ngôi "mình" ("Cứ tưởng… Ai ngờ…"), tránh câu quảng cáo dồn tính từ ("nhất định phải thử…").
-- Mở bằng "Trời ơi!" + câu móc của chủ kênh; kết bằng câu chốt chuẩn của kênh.
+- Câu mở phải **đổi kiểu theo từng video** (câu hỏi, câu kể, câu khẳng định…); chủ kênh không muốn video nào cũng "Trời ơi!" (29/11/2026). Video thoại dài thì kết bằng câu chốt chuẩn của kênh.
+- Nhiều sản phẩm chỉ cần 1–2 câu thoại ở đầu rồi để trống cho nhạc (xem mục "thoại ngắn + nhạc" trong QUY-TRINH-DUNG.md); khi đó không đọc câu chốt, chỉ hiện nhãn vàng cuối video.
 - Giọng Trúc Ly là giọng Bắc: dùng từ kiểu Bắc ("gọi thợ", "sờ vào", "dùng"), tránh trộn từ Nam ("xài", "vô", "hết á").
 - Số đọc bằng chữ ("hai chai"), từ mượn viết tách âm ("véc ni") để máy đọc đúng.
 - Khi cả các video nguồn đều có người nói thì không ghép nhạc nền; chủ kênh tự chọn nhạc trong TikTok.
