@@ -73,8 +73,8 @@ S.s11=H.scrim("b")
   +L("c","999s",`Các nước khác<br>${hlr("đáp trả bằng thuế")}`,104);
 
 S.s12=H.scrim("full")+H.title("Thương mại toàn cầu 1929–1934")
-  +H.big("b","999s",{left:130,top:230,label:"giảm khoảng",num:"−66%",col:H.RED,fs:340,lfs:50})
-  +H.big("c","999s",{left:1060,top:330,label:"Xuất khẩu Mỹ sang các nước trả đũa",num:"−31%",fs:200})
+  +H.big("b","999s",{left:130,top:230,label:"giảm khoảng",num:"−66%",col:H.RED,fs:280,lfs:50})
+  +H.big("c","999s",{left:1060,top:520,label:"Xuất khẩu Mỹ sang các nước trả đũa",num:"−31%",fs:190})
   +H.src("Nguồn: Encyclopaedia Britannica và các tổng hợp lịch sử kinh tế");
 
 S.s13=H.scrim("b")
@@ -84,7 +84,7 @@ S.s13=H.scrim("b")
   +L("c","999s",`Thuế quan<br>${hlr("mời gọi trả đũa")}`,110);
 
 S.s14=H.scrim("ll")+H.map("vn",H.AMB)
-  +H.at(".3s","999s","left:90px;top:130px;font-size:60px",`Giờ quay về Việt Nam`)
+  +H.at(".3s","999s","left:90px;top:150px;font-size:44px",`Giờ quay về Việt Nam`)
   +H.big("b","999s",{left:90,top:270,label:"Xuất khẩu sang Mỹ · 10 tháng 2026",num:"159 tỷ USD",col:H.AMB,fs:104,lfs:38})
   +H.at("c","999s","left:90px;top:560px;font-size:50px;line-height:1.45;width:580px",`Thị trường lớn nhất<br>${hl("khoảng 1/3")}<br>tổng xuất khẩu`)
   +H.src("Nguồn: Cục Thống kê · Ảnh vệ tinh: NASA Blue Marble");
