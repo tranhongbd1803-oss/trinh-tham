@@ -70,3 +70,6 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Thịt trâu gác bếp | giọng Trúc Ly x1.15 + tiếng ăn | 38,6 s |
 | Khay mứt Tết 6 ngăn | không lồng tiếng, nhạc nguồn | 33,6 s |
 | Bao lì xì Tết mini | giọng Trúc Ly x1.15 + nhạc nguồn nền | 25,6 s |
+| Dầu sáp ong dầu thông đánh bóng đồ gỗ | giọng Trúc Ly x1.15, lời chủ kênh đưa, không nhạc (cả 4 nguồn đều có người nói) | 35,6 s |
+
+Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
