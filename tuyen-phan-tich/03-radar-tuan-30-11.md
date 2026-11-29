@@ -22,9 +22,9 @@ Các số liệu trên lấy qua kết quả tìm kiếm ngày 28–29/11; một
 | Ngày | Tập | Câu hỏi | Móc tin tuần này | Tiền lệ lịch sử | Lý thuyết, nghiên cứu | Trạng thái |
 |---|---|---|---|---|---|---|
 | 1 | 1 | Vàng vừa mất hơn một phần ba giá. Vì sao người Việt vẫn không bỏ vàng? | Vàng rơi từ 5.611 về 3.650 USD | Đổi tiền 1985, Đức 1923 | Malmendier & Nagel: vết hằn lạm phát | Đã dựng xong |
-| 2 | 2 | Vì sao lương tăng mà vẫn thấy nghèo đi? | Lương tối thiểu tăng 7,8% từ 1/1/2027; CPI vượt mục tiêu | Cú sốc Nixon 1971 | Hiệu ứng Cantillon; ảo giác tiền tệ (Fisher; Shafir, Diamond, Tversky) | Đang xuất video |
-| 3 | 3 | Mỹ lại đánh thuế cả thế giới: ai là người trả tiền? | Đề xuất thuế mới với 14 đối tác | Đạo luật Smoot–Hawley 1930 | Các nghiên cứu đo ai gánh thuế quan 2018–2019 và 2025 | Đang dựng |
-| 4 | 4 | Một cuộc họp ở Washington, vì sao chứng khoán Việt Nam rơi? | Fed có thể tăng lãi suất; VN-Index mất 3,42% một phiên | Cú sốc Volcker 1979–1982; "taper tantrum" 2013 | Bộ ba bất khả thi | Chưa làm |
+| 2 | 2 | Vì sao lương tăng mà vẫn thấy nghèo đi? | Lương tối thiểu tăng 7,8% từ 1/1/2027; CPI vượt mục tiêu | Cú sốc Nixon 1971 | Hiệu ứng Cantillon; ảo giác tiền tệ (Fisher; Shafir, Diamond, Tversky) | Đã dựng xong |
+| 3 | 3 | Mỹ lại đánh thuế cả thế giới: ai là người trả tiền? | Đề xuất thuế mới với 14 đối tác | Đạo luật Smoot–Hawley 1930 | Các nghiên cứu đo ai gánh thuế quan 2018–2019 và 2025 | Đã dựng xong |
+| 4 | 4 | Một cuộc họp ở Washington, vì sao chứng khoán Việt Nam rơi? | Fed có thể tăng lãi suất; VN-Index mất 3,42% một phiên | Cú sốc Volcker 1979–1982; "taper tantrum" 2013 | Bộ ba bất khả thi | Đã dựng xong |
 | 5 | 5 | Cơn sốt AI có giống bong bóng dot-com không? | Nasdaq bán tháo, nhóm AI bị nghi ngờ | Cơn sốt đường sắt Anh thập niên 1840; dot-com 2000 | Carlota Perez: cách mạng công nghệ và vốn tài chính | Chưa làm |
 | 6 | 6 | Giá chung cư Hà Nội vừa giảm: đáy hay mới bắt đầu? | Giá giảm 6%, giao dịch giảm 66% | Bong bóng Nhật Bản 1990 | Chu kỳ tín dụng của Minsky | Chưa làm |
 | 7 | 7 | Vì sao mỗi lần lãi suất tăng, người đi vay ở Việt Nam lại lao đao? | Lãi suất liên ngân hàng từng vọt lên rồi hạ nhiệt | Việt Nam 2011 (lãi suất trên 20%) | Chu kỳ nợ | Chưa làm |
