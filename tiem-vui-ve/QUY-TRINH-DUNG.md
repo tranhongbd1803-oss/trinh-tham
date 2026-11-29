@@ -77,6 +77,7 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Set quà Noel TUHU (2 bản: cận sản phẩm / mở bằng KOL) | hook 2 câu + nhạc của video nguồn nhỏ rồi to | 21,5 s và 22,4 s |
 | Cơm cháy siêu chà bông | giọng Trúc Ly x1.15 + tiếng giòn lúc bẻ, không nhạc; nguồn là clip AI; bỏ cảnh múc thìa (chủ kênh chê lộ AI) | 14 s |
 | Khăn choàng thổ cẩm – 2 bản nhân bản (đơn đầu tiên của kênh, 29/11/2026) | giọng đủ bài, hook khác, không nhạc | 21,9 s và 22,3 s |
+| Kẹo dừa non cuộn bánh tráng vị lá dứa | giọng Trúc Ly x1.15 đủ bài, không nhạc; nguồn 4 clip AI 8 s (mỗi clip 2 cảnh, cắt ở giây ~3,8) | 15,9 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
