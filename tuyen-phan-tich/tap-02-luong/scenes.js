@@ -170,4 +170,6 @@ S.s25=H.scrim("full")
   +C("a","999s",`Lần gần nhất bạn thấy mình<br>${hl("khá lên")} là khi nào?`,88,300)
   +H.at("b","999s","left:0;right:0;top:680px;text-align:center;font-size:80px",hl("Kể mình nghe ở bình luận nhé"),"cap");
 
-S.end=H.end(`Mỹ lại đánh thuế cả thế giới<br><span class="amb">ai là người trả tiền?</span>`);
+const NEXT=`Mỹ lại đánh thuế cả thế giới<br><span class="amb">ai là người trả tiền?</span>`;
+S.cta=H.cta(NEXT);
+S.end=H.cta(NEXT).replace(/--at:[^;]+;/g,"--at:0s;").replace(/class="abs in"/g,'class="abs"');

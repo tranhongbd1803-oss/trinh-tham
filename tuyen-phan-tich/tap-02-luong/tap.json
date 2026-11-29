@@ -122,8 +122,12 @@
 "Video này không khuyên bạn mua hay bán gì. {a}Còn bạn: lần gần nhất bạn thật sự thấy mình khá lên là khi nào? {b}Kể mình nghe ở bình luận nhé."
 ],
 [
+"cta",
+"Nếu thấy video này có ích, bạn bấm theo dõi và đăng ký kênh, để không bỏ lỡ tập tiếp theo nhé. {a}Tập sau: Mỹ lại đánh thuế cả thế giới. Ai là người trả tiền?"
+],
+[
 "end",
-4.5
+1.5
 ]
 ],
 "shots": [
@@ -842,11 +846,26 @@ null,
 ]
 ],
 [
-"end",
+"cta",
 null,
 null,
 "49291",
 3,
+[
+-0.08,
+0.9,
+12,
+{
+"slow": 2.5
+}
+]
+],
+[
+"end",
+null,
+null,
+"49291",
+9,
 [
 -0.08,
 0.9,
