@@ -75,6 +75,7 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Bao lì xì cánh tay đưa tiền | 2 câu thoại đầu (5 s) + nhạc Tết của video nguồn: nhỏ khi nói, to dần sau đó | 20,2 s |
 | Bao lì xì 3D | hook 2 câu (6,5 s) + nhạc Tết của video nguồn nhỏ rồi to | 22,2 s |
 | Set quà Noel TUHU (2 bản: cận sản phẩm / mở bằng KOL) | hook 2 câu + nhạc của video nguồn nhỏ rồi to | 21,5 s và 22,4 s |
+| Cơm cháy siêu chà bông | giọng Trúc Ly x1.15 + tiếng giòn lúc bẻ, không nhạc; nguồn chỉ 4 clip 8 s nên video ngắn | 14,5 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
