@@ -51,7 +51,7 @@ Nền màu đỏ đậm → video cắt đặt ở trên cùng → phủ khung �
 ```
 ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i khung.png -i giong.wav -i sfx.wav -loop 1 -i khung/nhan-cta.png \
  -filter_complex "[0:v][1:v]overlay=0:0:shortest=1[b];[b][2:v]overlay=0:0[c];[5:v]format=rgba,fade=t=in:st=T_CTA:d=0.3:alpha=1[n];[c][n]overlay=0:0:enable='gte(t,T_CTA)'[v];[3:a]adelay=250:all=1,pan=stereo|c0=c0|c1=c0,apad=pad_dur=2[g];[g][4:a]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.9[a]" \
- -map "[v]" -map "[a]" -t TONG -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ra.mp4
+ -map "[v]" -map "[a]" -t TONG -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -ar 44100 -b:a 192k -movflags +faststart ra.mp4
 ```
 - **Đồ ăn:** `sfx.wav` là tiếng ăn trong `am-thanh/` (nhai nhẹ làm nền mức −27 LUFS ở đoạn xé–nhai–chấm; tiếng cắn, mở lon, rót, cụng ly đặt đúng chữ bằng `adelay`).
 - **Không lồng tiếng:** bỏ giọng, lấy nhạc của một video nguồn chỉ có nhạc (`loudnorm=I=-14`, mờ dần 1,4 giây cuối); giữ tốc độ bình thường.
@@ -76,3 +76,4 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
 Ghi chú: tiêu đề dài trên 20 ký tự một dòng thì thêm `--co 54` cho khỏi rớt thành 3 dòng. Không ghép nhạc nền vào video (chủ kênh tự thêm trong TikTok, chốt 29/11/2026); không tải nhạc có bản quyền.
+Ghi chú: `loudnorm` đẩy tiếng lên 192 kHz, nếu không ép `-ar 44100` thì file ra AAC 96 kHz — điện thoại/TikTok có thể không nhận (chủ kênh báo không đăng được, 29/11/2026). Luôn kiểm tra `sample_rate` của file cuối là 44100 hoặc 48000.
