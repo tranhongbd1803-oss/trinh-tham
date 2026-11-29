@@ -16,7 +16,7 @@ Thêm bộ màu: sửa bảng `MAU` ở đầu file `khung.js` rồi chạy `nod
 
 ## Công thức video affiliate của kênh (chốt 28/11/2026)
 
-- **Khung:** đỏ Tết (`khung/khung-do-tet.png`) cho hàng Tết; các màu khác dùng theo mùa/sản phẩm.
+- **Khung:** luôn dùng đỏ Tết (`khung/khung-do-tet.png`) cho mọi sản phẩm — chủ kênh đã chọn màu đỏ làm màu kênh (nhắc lại 29/11/2026). Không tự đổi màu khác nếu chủ kênh không yêu cầu.
 - **Giọng:** VieNeu `Trúc Ly`, bản "thanh" (nâng tông 6%, làm sáng âm, nén nhẹ, đọc sát nhịp).
 - **Độ dài:** 35–40 giây. Lời thoại 170–195 chữ (đã tính tốc độ x1.15).
 - **Lời thoại:** câu móc trong 5 giây đầu (kiểu "Trời ơi! …") → cầm/ngửi → cắn/nhai → chấm/kết hợp → dịp dùng (Tết, bia, biếu) → lợi ích chốt → **câu kêu gọi cuối: "Bấm ngay vào giỏ hàng ở góc trái màn hình để đặt mua nha!"**
