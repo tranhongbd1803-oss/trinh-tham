@@ -47,6 +47,5 @@ Lời mẫu đã duyệt (35 giây):
 
 ## Nhân bản video lì xì (chủ kênh dặn 29/11/2026)
 - Mỗi video **lì xì** làm xong: gửi bản chính trong chat như thường, và **tự làm thêm ít nhất 1 bản nhân bản** để chủ kênh đăng lại gần Tết. Bản nhân bản phải khác bản chính: hook khác, thứ tự cảnh khác, đoạn cắt khác một chút (có thể đổi nhạc nguồn, đổi dòng 2 của tiêu đề).
-- Bản nhân bản lưu vào thư mục Drive "VIDEO CHATGPT" của chủ kênh: https://drive.google.com/drive/folders/1nLNc38_gtNxVPlD-Orqfc3SkBdaSHgH2
-- Vướng (29/11/2026): công cụ Drive của phiên chỉ gửi được khoảng 3 MB mỗi lần, video 15–20 MB không tải lên được. Chưa có cách khác được chủ kênh duyệt — khi đó gửi bản nhân bản trong chat và báo rõ là chưa lên Drive.
+- Bản nhân bản **gửi thẳng file trong chat** cùng bản chính; chủ kênh tự tải lên Drive (chốt 29/11/2026, vì công cụ Drive của phiên chỉ gửi được khoảng 3 MB mỗi lần). Không cần thử tải lên Drive nữa.
 - Kịch bản dựng nhanh một bản (giọng + khung + cắt cảnh + nhạc nhỏ/to): xem `cong-cu/dung_ban.sh`.
