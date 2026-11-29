@@ -2,12 +2,12 @@
 const {hl,hlr}=H, L=H.lower, I=H.it, C=H.center;
 
 S.s1=H.scrim("b")
-  +L(".3s","a",`Từ 1 tháng 1<br>năm 2027`,96)
-  +L("a","b",`Lương tối thiểu vùng<br>${hl("tăng bình quân 7,8%")}`,88)
-  +I("b","c",`Thu nhập bình quân người lao động · quý III/2026`,50)
-  +H.big("c","999s",{left:120,bottom:110,label:"Thu nhập bình quân người lao động · quý III/2026",num:"9,2 triệu/tháng",col:H.AMB,fs:150})
-  +H.at("d","999s","left:120px;bottom:360px;font-size:64px",hl("+9,9% so với cùng kỳ"))
-  +H.src("Nguồn: Nghị định 399/2026/NĐ-CP; Cục Thống kê",true);
+  +H.snap("luong",".3s","b",{mark:"u",markAt:"a",left:440,top:60})
+  +L("a","b",`Lương tối thiểu vùng 1<br>từ 5,31 lên ${hl("5,7 triệu đồng")}`,84)
+  +H.snap("nso","b","999s",{mark:"o",markAt:"c",left:440,top:60,rot:1})
+  +H.big("c","999s",{left:120,bottom:90,label:"Thu nhập bình quân người lao động · quý III/2026",num:"9,2 triệu/tháng",col:H.AMB,fs:140})
+  +H.at("d","999s","right:120px;bottom:120px;font-size:60px",hl("+9,9% so với cùng kỳ"))
+  +H.src("Nguồn: Nghị định 399/2026/NĐ-CP qua VietnamPlus; Cục Thống kê",true);
 
 S.s2=H.scrim("b")
   +L(".3s","a",`Trên giấy:<br>${hl("giàu lên rất nhanh")}`,96)
@@ -31,10 +31,11 @@ S.c4=H.chap("Chương 4","Bộ não đếm tiền sai");
 S.c5=H.chap("Chương 5","Vậy thì sao với bạn?");
 
 S.s5=H.scrim("l")
-  +H.big("a","999s",{left:130,top:130,label:"Thu nhập người lao động · quý III/2026",num:"+9,9%",col:H.AMB,fs:190})
-  +H.big("c","999s",{left:130,top:470,label:"Giá tiêu dùng (CPI) · bình quân 10 tháng 2026",num:"+4,57%",fs:190})
-  +H.at("d","999s","left:130px;bottom:90px;font-size:84px",`Vẫn dư ra ${hl("hơn 5%")}`)
-  +H.src("Nguồn: Cục Thống kê",true);
+  +H.big("a","999s",{left:110,top:130,label:"Thu nhập người lao động · quý III/2026",num:"+9,9%",col:H.AMB,fs:190})
+  +H.big("c","999s",{left:110,top:470,label:"Giá tiêu dùng (CPI) · bình quân 10 tháng 2026",num:"+4,57%",fs:190})
+  +H.snap("cpi","b","d",{mark:"u",markAt:"c",left:900,top:230,k:.96,rot:1.2})
+  +H.at("d","999s","left:110px;bottom:90px;font-size:84px",`Vẫn dư ra ${hl("hơn 5%")}`)
+  +H.src("Nguồn: Cục Thống kê qua Thời báo Tài chính Việt Nam",true);
 
 S.s6=H.scrim("b")
   +L(".3s","a",`Và thống kê<br>${hl("không sai")}`,100)
@@ -49,9 +50,10 @@ S.s7=H.scrim("b")
   +H.at("c","999s","right:120px;bottom:130px;font-size:56px;text-transform:none",`nhà · đất · cổ phần`,"it sh");
 
 S.s8=H.scrim("full")+H.title("Giá căn hộ mới ở Hà Nội","triệu đồng mỗi m² · CBRE · số năm 2019 quy đổi từ khoảng 1.340 USD/m²")
-  +H.bars([{x:420,h:186,col:H.INK,at:"a",top:"31",lab:"năm 2019",fs:90},{x:900,h:516,col:H.AMB,at:"c",top:"86",lab:"quý III/2026",fs:110}])
+  +H.bars([{x:330,h:186,col:H.INK,at:"a",top:"31",lab:"năm 2019",fs:90},{x:620,h:516,col:H.AMB,at:"c",top:"86",lab:"quý III/2026",fs:110}])
+  +H.snap("cbre","b","d",{mark:"u",markAt:"c",left:900,top:200,k:.96,rot:1.2})
   +H.at("d","999s","right:130px;top:330px;font-size:120px;text-align:right;line-height:1.25",`${hlr("gần ×3")}<div class="it" style="text-transform:none;font-size:52px;font-weight:500;margin-top:14px">chỉ sau 7 năm</div>`)
-  +H.src("Nguồn: CBRE Việt Nam");
+  +H.src("Nguồn: CBRE Việt Nam qua Dân trí");
 
 S.s9=H.scrim("full")
   +`<div class="fdo" style="--at:0s;--ot:var(--d)">`+H.title("Thu nhập bình quân người lao động","triệu đồng mỗi tháng · Cục Thống kê · số năm 2019 là xấp xỉ")
@@ -105,6 +107,7 @@ S.s15=H.scrim("b")
     +ch.svg
     +H.at("b","999s",`left:${ch.X(2024)-430}px;top:${ch.Y(180.9)-70}px;font-size:44px;color:#FFB52E`,`Năng suất +80,9%`)
     +H.at("d","999s",`left:${ch.X(2024)-470}px;top:${ch.Y(129.4)+44}px;font-size:44px`,`Lương theo giờ +29,4%`)
+    +H.snap("epi","a","e",{mark:"u",markAt:"b",left:1010,top:230,k:.86,rot:1.2})
     +H.at("e","999s","left:1160px;top:330px;font-size:58px;line-height:1.4",`Phần chênh<br>chảy về<br>${hl("người nắm tài sản")}`)
     +H.src("Nguồn: Economic Policy Institute (qua NBC) · Ảnh vệ tinh: NASA Blue Marble");
 })();
@@ -112,10 +115,11 @@ S.s15=H.scrim("b")
 S.s17=H.scrim("full")+H.map("vn",H.AMB,"0s","a")
   +H.at(".3s","a","left:90px;top:400px;font-size:110px",`Còn ở<br>${hl("Việt Nam?")}`)
   +`<div class="fdo" style="--at:var(--a)">`+H.title("Tiền và lương","tăng trưởng mỗi năm")
-  +H.bars([{x:330,h:456,col:H.AMB,at:"b",top:"+19%",lab:"Tín dụng năm 2025<br>cao nhất khoảng 10 năm",fs:90},{x:790,h:360,col:"#FF8A2B",at:"c",top:"khoảng 15%",lab:"Mục tiêu tín dụng 2026",fs:64},{x:1250,h:238,col:H.INK,at:"d",top:"+9,9%",lab:"Thu nhập người lao động<br>quý III/2026",fs:80}],820)
+  +H.bars([{x:230,h:456,col:H.AMB,at:"b",top:"+19%",lab:"Tín dụng năm 2025",fs:90},{x:790,h:360,col:"#FF8A2B",at:"c",top:"khoảng 15%",lab:"Mục tiêu tín dụng 2026",fs:64},{x:1250,h:238,col:H.INK,at:"d",top:"+9,9%",lab:"Thu nhập người lao động<br>quý III/2026",fs:80}],820)
   +`</div>`
+  +H.snap("tindung","a","c",{mark:"u",markAt:"b",left:900,top:170,k:.96,rot:1.2})
   +H.at("e","999s","right:100px;top:150px;font-size:60px;text-align:right",`Tiền chạy ${hlr("nhanh hơn lương rất xa")}`)
-  +H.src("Nguồn: Ngân hàng Nhà nước, Cục Thống kê");
+  +H.src("Nguồn: Ngân hàng Nhà nước qua Thanh Niên; Cục Thống kê");
 
 S.s18=H.scrim("b")
   +I(".3s","a",`Sao chúng ta không nhận ra sớm hơn?`,64)
@@ -145,7 +149,7 @@ S.s21=H.scrim("b")
 S.s22=H.scrim("b")
   +H.at(".3s","b","left:110px;top:130px;font-size:76px",`Giới hạn của video này`)
   +H.tags(110,300,[["a","1971 không phải nguyên nhân duy nhất","b"],["calc(var(--a) + 2s)","Giá nhà còn do nguồn cung, quy hoạch, đô thị hóa","b"]],40)
-  +I("b","c",`Giá căn hộ mới ở Hà Nội · quý III/2026`,58)
+  +H.snap("cbre6","b","d",{mark:"o",markAt:"c",left:880,top:70,k:.98,rot:1.2})
   +H.big("c","d",{left:120,bottom:110,label:"Giá căn hộ mới ở Hà Nội · quý III/2026",num:"−6%",sub:"so với cùng kỳ năm trước · CBRE",col:H.RED,fs:260,sfs:44})
   +C("d","999s",`Không có gì ${hl("tăng mãi")}`,130,420);
 

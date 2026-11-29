@@ -1,0 +1,44 @@
+[
+ {
+  "id": "nso",
+  "ten": "VietnamPlus dẫn Cục Thống kê",
+  "url": "https://www.vietnamplus.vn/thu-nhap-nguoi-lao-dong-tang-99-thi-truong-viec-lam-9-thang-tiep-tuc-phuc-hoi-post1139842.vnp",
+  "tim": "9,2 triệu đồng/tháng, cao hơn"
+ },
+ {
+  "id": "luong",
+  "ten": "VietnamPlus",
+  "url": "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp",
+  "tim": "5.310.000 đồng lên 5.700.000 đồng"
+ },
+ {
+  "id": "cpi",
+  "ten": "Thời báo Tài chính Việt Nam",
+  "url": "https://thoibaotaichinhvietnam.vn/cpi-binh-quan-10-thang-tang-4-57-ap-luc-lam-phat-duoc-nhan-dien-ro-206390-206390.html",
+  "tim": "4,57%"
+ },
+ {
+  "id": "cbre",
+  "ten": "Dân trí",
+  "url": "https://dantri.com.vn/bat-dong-san/gia-chung-cu-ha-noi-vuot-100-trieu-dongm2-thanh-khoan-lao-doc-20261118110416220.htm",
+  "tim": "86 triệu đồng"
+ },
+ {
+  "id": "tindung",
+  "ten": "Thanh Niên",
+  "url": "https://thanhnien.vn/tang-truong-tin-dung-2025-hon-19-185260109154856341.htm",
+  "tim": "19,01%"
+ },
+ {
+  "id": "epi",
+  "ten": "NBC",
+  "url": "https://www.nbcbayarea.com/news/business/money-report/middle-class-wages-arent-keeping-up-some-economists-say-policy-is-suppressing-pay-growth/3671189/",
+  "tim": "80.9%"
+ },
+ {
+  "id": "cbre6",
+  "ten": "Dân trí dẫn CBRE",
+  "url": "https://dantri.com.vn/bat-dong-san/gia-chung-cu-ha-noi-vuot-100-trieu-dongm2-thanh-khoan-lao-doc-20261118110416220.htm",
+  "tim": "6% theo năm"
+ }
+]

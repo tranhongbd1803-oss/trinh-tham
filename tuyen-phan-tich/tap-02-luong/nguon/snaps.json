@@ -1,0 +1,121 @@
+{
+ "nso": {
+  "url": "https://www.vietnamplus.vn/thu-nhap-nguoi-lao-dong-tang-99-thi-truong-viec-lam-9-thang-tiep-tuc-phuc-hoi-post1139842.vnp",
+  "tim": "9,2 triệu đồng/tháng, cao hơn",
+  "ten": "VietnamPlus dẫn Cục Thống kê",
+  "host": "vietnamplus.vn",
+  "head": "Thu nhập người lao động tăng 9,9%, thị trường việc làm 9 tháng tiếp tục phục hồi",
+  "w": 1000,
+  "h": 440,
+  "rects": [
+   {
+    "x": 293.1,
+    "y": 207.8,
+    "w": 250.3,
+    "h": 24
+   }
+  ]
+ },
+ "luong": {
+  "url": "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp",
+  "tim": "5.310.000 đồng lên 5.700.000 đồng",
+  "ten": "VietnamPlus",
+  "host": "vietnamplus.vn",
+  "head": "Lương tối thiểu chính thức tăng từ đầu năm 2027, mức thấp nhất là 4,04 triệu đồng",
+  "w": 1000,
+  "h": 440,
+  "rects": [
+   {
+    "x": 53.2,
+    "y": 208.4,
+    "w": 289.9,
+    "h": 24
+   }
+  ]
+ },
+ "cpi": {
+  "url": "https://thoibaotaichinhvietnam.vn/cpi-binh-quan-10-thang-tang-4-57-ap-luc-lam-phat-duoc-nhan-dien-ro-206390-206390.html",
+  "tim": "4,57%",
+  "ten": "Thời báo Tài chính Việt Nam",
+  "host": "thoibaotaichinhvietnam.vn",
+  "head": "XÃ HỘI",
+  "w": 1000,
+  "h": 440,
+  "rects": [
+   {
+    "x": 544.1,
+    "y": 197.5,
+    "w": 117.5,
+    "h": 45
+   }
+  ]
+ },
+ "cbre": {
+  "url": "https://dantri.com.vn/bat-dong-san/gia-chung-cu-ha-noi-vuot-100-trieu-dongm2-thanh-khoan-lao-doc-20261118110416220.htm",
+  "tim": "86 triệu đồng",
+  "ten": "Dân trí",
+  "host": "dantri.com.vn",
+  "head": "Giá chung cư Hà Nội vượt 100 triệu đồng/m2, thanh khoản lao dốc",
+  "w": 1000,
+  "h": 440,
+  "rects": [
+   {
+    "x": 541.5,
+    "y": 210,
+    "w": 105.1,
+    "h": 20
+   }
+  ]
+ },
+ "tindung": {
+  "url": "https://thanhnien.vn/tang-truong-tin-dung-2025-hon-19-185260109154856341.htm",
+  "tim": "19,01%",
+  "ten": "Thanh Niên",
+  "host": "thanhnien.vn",
+  "head": "Tăng trưởng tín dụng 2025 hơn 19%",
+  "w": 1000,
+  "h": 440,
+  "rects": [
+   {
+    "x": 101.7,
+    "y": 208,
+    "w": 59.1,
+    "h": 23
+   }
+  ]
+ },
+ "epi": {
+  "url": "https://www.nbcbayarea.com/news/business/money-report/middle-class-wages-arent-keeping-up-some-economists-say-policy-is-suppressing-pay-growth/3671189/",
+  "tim": "80.9%",
+  "ten": "NBC",
+  "host": "nbcbayarea.com",
+  "head": "MONEY REPORT",
+  "w": 1000,
+  "h": 440,
+  "rects": [
+   {
+    "x": 452.5,
+    "y": 210.3,
+    "w": 45.6,
+    "h": 20
+   }
+  ]
+ },
+ "cbre6": {
+  "url": "https://dantri.com.vn/bat-dong-san/gia-chung-cu-ha-noi-vuot-100-trieu-dongm2-thanh-khoan-lao-doc-20261118110416220.htm",
+  "tim": "6% theo năm",
+  "ten": "Dân trí dẫn CBRE",
+  "host": "dantri.com.vn",
+  "head": "Giá chung cư Hà Nội vượt 100 triệu đồng/m2, thanh khoản lao dốc",
+  "w": 1000,
+  "h": 440,
+  "rects": [
+   {
+    "x": 295.8,
+    "y": 209.8,
+    "w": 106.1,
+    "h": 20
+   }
+  ]
+ }
+}

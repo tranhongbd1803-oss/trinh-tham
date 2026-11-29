@@ -53,6 +53,17 @@ const H={
   bars(items,base=860,w=190){return `<div class="abs" style="left:150px;top:${base}px;width:1620px;height:3px;background:#ffffff66"></div>`+items.map(o=>`<div class="abs" style="left:${o.x}px;top:${base-o.h}px;width:${w}px;height:${o.h}px;background:${o.col};border-radius:8px 8px 0 0;transform-origin:bottom;animation:growy .6s ${V(o.at)} both"></div>
     <div class="abs in cap sh" style="--at:${V(o.at)};left:${o.x-80}px;top:${base-o.h-84}px;width:${w+160}px;text-align:center;white-space:nowrap;font-size:${o.fs||56}px;color:${o.col}">${o.top}</div>
     <div class="abs fd it sh" style="--at:${V(o.at)};left:${o.x-80}px;top:${base+20}px;width:${w+160}px;text-align:center;font-size:30px;line-height:1.25">${o.lab}</div>`).join("")},
+  // ảnh chụp trang nguồn (tạo bằng chup_nguon.cjs) kèm gạch chân hoặc khoanh tròn đúng câu trích.
+  // o: {mark:"u" gạch chân | "o" khoanh, markAt: mốc vẽ dấu, left, top, k: tỉ lệ, rot: độ nghiêng}
+  snap(id,at,ot,o={}){const m=(window.SNAPS||{})[id];if(!m)return `<div class="abs" style="left:100px;top:100px;color:red;font-size:40px">THIẾU ẢNH NGUỒN ${id}</div>`;
+    const k=o.k||1,left=o.left??460,top=o.top??70,rot=o.rot??-1.2,ma=V(o.markAt||at);
+    const marks=m.rects.map(r=>{const y=r.y+r.h+4;
+      return (o.mark||"u")==="o"
+        ? `<path d="M${r.x-16} ${r.y+r.h/2} C${r.x-16} ${r.y-22} ${r.x+r.w+22} ${r.y-18} ${r.x+r.w+18} ${r.y+r.h/2} C${r.x+r.w+16} ${r.y+r.h+22} ${r.x-20} ${r.y+r.h+20} ${r.x-10} ${r.y+4}" pathLength="1" fill="none" stroke="#FF2D20" stroke-width="5" stroke-linecap="round" class="dr" style="--at:calc(${ma} + .15s);--du:.55s"/>`
+        : `<rect x="${r.x-4}" y="${r.y-2}" width="${r.w+8}" height="${r.h+4}" fill="#FFE04A" opacity=".45" style="mix-blend-mode:multiply;transform-box:fill-box;transform-origin:left;animation:growx .45s calc(${ma} + .1s) both"/><path d="M${r.x-4} ${y} Q${r.x+r.w/2} ${y+5} ${r.x+r.w+6} ${y-1}" pathLength="1" fill="none" stroke="#FF2D20" stroke-width="5" stroke-linecap="round" class="dr" style="--at:calc(${ma} + .15s);--du:.45s"/>`}).join("");
+    return `<div class="abs" style="left:${left}px;top:${top}px;width:${m.w}px;transform:rotate(${rot}deg) scale(${k});transform-origin:top left"><div class="io" style="--at:${V(at)};--ot:${V(ot)};background:#fff;box-shadow:0 30px 90px #000d;border-radius:10px;overflow:hidden">
+      <div style="background:#14110d;color:#f4efe4;padding:14px 22px;font-size:25px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="color:#FFB52E">${m.host}</span> &nbsp;·&nbsp; <span style="font-weight:500">${m.head}</span></div>
+      <div style="position:relative;height:${m.h}px"><img src="nguon/${id}.jpg" style="width:${m.w}px;height:${m.h}px;display:block"><svg viewBox="0 0 ${m.w} ${m.h}" style="position:absolute;inset:0;width:${m.w}px;height:${m.h}px">${marks}</svg></div></div></div>`},
   // đường nhiễu giả lập giá: nối các mốc, thêm dao động nhỏ cố định
   jitter(P,amp,seed=7){const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647-.5};const o=[];
     for(let i=0;i<P.length-1;i++){const[a,b]=[P[i],P[i+1]];const n=Math.max(2,Math.round((b[0]-a[0])*(P.dens||5)));
