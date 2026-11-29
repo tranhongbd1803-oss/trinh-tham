@@ -74,6 +74,7 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Khăn choàng len thổ cẩm | giọng Trúc Ly x1.15, khung đỏ Tết, không nhạc (chủ kênh tự thêm), ưu tiên cảnh quay sau lưng | 22,2 s |
 | Bao lì xì cánh tay đưa tiền | 2 câu thoại đầu (5 s) + nhạc Tết của video nguồn: nhỏ khi nói, to dần sau đó | 20,2 s |
 | Bao lì xì 3D | hook 2 câu (6,5 s) + nhạc Tết của video nguồn nhỏ rồi to | 22,2 s |
+| Set quà Noel TUHU (2 bản: cận sản phẩm / mở bằng KOL) | hook 2 câu + nhạc của video nguồn nhỏ rồi to | 21,5 s và 22,4 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
@@ -88,3 +89,5 @@ ffmpeg -i nguon.mp4 -vn -af "loudnorm=I=-14:TP=-1.5,volume='if(lt(t,E),0.2,if(lt
 Trộn với giọng bằng `amix=inputs=2:duration=first:normalize=0` (giọng `apad=whole_dur=T`). Nhãn CTA hiện 4 giây cuối. Nếu chủ kênh nói tự ghép nhạc thì bỏ nhạc, chỉ để giọng.
 
 Ghi chú: video nguồn hay có chữ mờ tên shop gốc (kiểu "Tiktok Shop …") đổi vị trí theo cảnh. Trước khi gửi, trích vài khung của từng đoạn, tăng tương phản (`eq=contrast=1.3`) để soi, rồi chỉnh `Y` cho chữ rơi ra ngoài cửa sổ cắt hoặc xuống dưới thẻ chữ (y ≥ 1220 của khung).
+
+Ghi chú: nguồn nào đóng dấu "no reup" (chủ video cấm đăng lại) thì **không dùng** cả hình lẫn nhạc của nguồn đó, và báo cho chủ kênh. Chữ chú thích của video gốc thường nằm ở y ≈ 25–35% khung; cảnh cận sản phẩm cắt `Y=640` là né được phần lớn, nhưng vẫn phải soi lại từng đoạn.
