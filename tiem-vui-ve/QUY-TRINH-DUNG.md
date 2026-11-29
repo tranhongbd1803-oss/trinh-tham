@@ -71,5 +71,8 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Khay mứt Tết 6 ngăn | không lồng tiếng, nhạc nguồn | 33,6 s |
 | Bao lì xì Tết mini | giọng Trúc Ly x1.15 + nhạc nguồn nền | 25,6 s |
 | Dầu sáp ong dầu thông đánh bóng đồ gỗ | giọng Trúc Ly x1.15, lời chủ kênh đưa, không nhạc (cả 4 nguồn đều có người nói) | 35,6 s |
+| Khăn choàng len thổ cẩm | giọng Trúc Ly x1.15, khung cam đào, không nhạc (chủ kênh tự thêm), ưu tiên cảnh quay sau lưng | 22,2 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
+
+Ghi chú: tiêu đề dài trên 20 ký tự một dòng thì thêm `--co 54` cho khỏi rớt thành 3 dòng. Không ghép nhạc nền vào video (chủ kênh tự thêm trong TikTok, chốt 29/11/2026); không tải nhạc có bản quyền.
