@@ -6,7 +6,7 @@ S.s1=H.scrim("b")
   +L("a","b",`Lương tối thiểu vùng<br>${hl("tăng bình quân 7,8%")}`,88)
   +I("b","c",`Thu nhập bình quân người lao động · quý III/2026`,50)
   +H.big("c","999s",{left:120,bottom:110,label:"Thu nhập bình quân người lao động · quý III/2026",num:"9,2 triệu/tháng",col:H.AMB,fs:150})
-  +H.at("d","999s","right:120px;bottom:130px;font-size:64px",hl("+9,9% so với cùng kỳ"))
+  +H.at("d","999s","left:120px;bottom:360px;font-size:64px",hl("+9,9% so với cùng kỳ"))
   +H.src("Nguồn: Nghị định 399/2026/NĐ-CP; Cục Thống kê",true);
 
 S.s2=H.scrim("b")
@@ -104,8 +104,8 @@ S.s15=H.scrim("b")
     +`<div class="abs cap sh" style="left:140px;top:180px;font-size:38px">Nước Mỹ · 1979–2024<div class="it mut" style="text-transform:none;font-size:25px;margin-top:4px">năm 1979 = 100 · đường vẽ minh họa nối điểm đầu và điểm cuối</div></div>`
     +ch.svg
     +H.at("b","999s",`left:${ch.X(2024)-430}px;top:${ch.Y(180.9)-70}px;font-size:44px;color:#FFB52E`,`Năng suất +80,9%`)
-    +H.at("d","999s",`left:${ch.X(2024)-470}px;top:${ch.Y(129.4)+18}px;font-size:44px`,`Lương theo giờ +29,4%`)
-    +H.at("e","999s","left:1130px;top:400px;font-size:60px;line-height:1.4",`Phần chênh<br>chảy về<br>${hl("người nắm tài sản")}`)
+    +H.at("d","999s",`left:${ch.X(2024)-470}px;top:${ch.Y(129.4)+44}px;font-size:44px`,`Lương theo giờ +29,4%`)
+    +H.at("e","999s","left:1160px;top:330px;font-size:58px;line-height:1.4",`Phần chênh<br>chảy về<br>${hl("người nắm tài sản")}`)
     +H.src("Nguồn: Economic Policy Institute (qua NBC) · Ảnh vệ tinh: NASA Blue Marble");
 })();
 

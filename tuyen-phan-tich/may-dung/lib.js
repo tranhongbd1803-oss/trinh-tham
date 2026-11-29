@@ -51,7 +51,7 @@ const H={
     return {svg,X,Y}},
   // biểu đồ cột: items [{x,h,col,at,top,lab}] với h tính bằng px, đáy ở y=base
   bars(items,base=860,w=190){return `<div class="abs" style="left:150px;top:${base}px;width:1620px;height:3px;background:#ffffff66"></div>`+items.map(o=>`<div class="abs" style="left:${o.x}px;top:${base-o.h}px;width:${w}px;height:${o.h}px;background:${o.col};border-radius:8px 8px 0 0;transform-origin:bottom;animation:growy .6s ${V(o.at)} both"></div>
-    <div class="abs in cap sh" style="--at:${V(o.at)};left:${o.x-80}px;top:${base-o.h-84}px;width:${w+160}px;text-align:center;font-size:${o.fs||56}px;color:${o.col}">${o.top}</div>
+    <div class="abs in cap sh" style="--at:${V(o.at)};left:${o.x-80}px;top:${base-o.h-84}px;width:${w+160}px;text-align:center;white-space:nowrap;font-size:${o.fs||56}px;color:${o.col}">${o.top}</div>
     <div class="abs fd it sh" style="--at:${V(o.at)};left:${o.x-80}px;top:${base+20}px;width:${w+160}px;text-align:center;font-size:30px;line-height:1.25">${o.lab}</div>`).join("")},
   // đường nhiễu giả lập giá: nối các mốc, thêm dao động nhỏ cố định
   jitter(P,amp,seed=7){const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647-.5};const o=[];
