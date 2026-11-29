@@ -1,0 +1,72 @@
+# Quy trình dựng một video affiliate Tiệm Vui Vẻ
+
+Đầu vào: 4–5 video nguồn chủ kênh gửi (thường 576×1024, tải từ TikTok), tên sản phẩm, và có/không cần giọng đọc.
+Đầu ra: 1 video 1080×1920, kèm chú thích + hashtag gửi dạng chữ trong tin nhắn.
+
+Công thức nội dung: xem `HUONG-DAN.md`. File này chỉ ghi cách làm kỹ thuật.
+
+## 0. Chuẩn bị môi trường (một lần mỗi máy)
+```
+pip install vieneu faster-whisper       # giọng đọc + nghe lại để kiểm tra
+# ffmpeg, node + playwright đã có sẵn trên môi trường đám mây
+```
+Lần đầu VieNeu tải mô hình từ huggingface.co. Nếu onnxruntime báo "External data path escapes model directory":
+thay các symlink trong `~/.cache/huggingface/hub/models--*/snapshots/*` bằng file thật (cp -L), rồi chạy với `HF_HUB_OFFLINE=1`.
+
+## 1. Xem video nguồn
+- Lấy thời lượng, làm bảng khung hình (ffmpeg `fps=N/D,scale=150:-1,tile=10x1`) để biết cảnh nào ở giây nào.
+- Cho faster-whisper nghe từng video: video nào chỉ có nhạc, video nào có người nói (để chọn nhạc nền khi không lồng tiếng).
+- Ghi lại chỗ có chữ/tên tài khoản in sẵn và mặt người để né khi cắt.
+
+## 2. Giọng đọc (nếu có)
+```python
+import sys; sys.path.insert(0, 'kenh-noi-dung/cong-cu')
+import giong_vieneu as g
+g.LANG_CAU, g.LANG_DOAN = 0.08, 0.25           # nói liền hơi
+g.doc(loi_thoai, "Trúc Ly", "goc.wav", "goc.srt")
+```
+Rồi làm "thanh" và tăng tốc x1.15:
+```
+ffmpeg -i goc.wav -af "asetrate=48000*1.06,aresample=48000,atempo=1.15,equalizer=f=250:t=o:w=1:g=-2.5,equalizer=f=3800:t=o:w=1.4:g=2,highshelf=f=7000:g=3,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3dB,loudnorm=I=-14:TP=-1.5" giong.wav
+```
+Mốc thời gian từng câu trong video = mốc trong `goc.srt` chia cho (1.06 × 1.15), cộng 0,25 giây trễ đầu.
+Không dùng tiếng cảm thán rời ("Ưm!", "Ôi,") và không dùng `[cười]`.
+
+## 3. Khung
+```
+node khung.js --mau do-tet --tieu-de "DÒNG 1|DÒNG 2" --mo-ta "2–3 dòng mô tả" --ra khung.png
+```
+Nhãn cuối video "Bấm giỏ hàng góc trái": `khung/nhan-cta.png` (tạo lại bằng `node cong-cu/nhan_cta.js`).
+
+## 4. Cắt cảnh
+Mỗi đoạn: phóng lên 1080×1920, cắt cửa sổ 1080×1230 (lệch dọc `y` chọn theo clip để giấu chữ gốc), tăng nhẹ màu và nét.
+```
+ffmpeg -nostdin -ss BAT_DAU -t DAI -i nguon.mp4 -an -vf "scale=1080:1920:flags=lanczos,crop=1080:1230:0:Y,eq=saturation=1.1:contrast=1.04,unsharp=5:5:0.6,fps=30,setsar=1,format=yuv420p" -c:v libx264 -preset fast -crf 18 segNN.mp4
+```
+12–15 đoạn, mỗi đoạn 2–3 giây, xếp khớp nội dung từng câu lời. Nối bằng concat (`-f concat -safe 0 -i ds.txt -c copy nen.mp4`).
+Luôn dùng `-nostdin` khi gọi ffmpeg trong vòng lặp đọc file.
+
+## 5. Ghép
+Nền màu đỏ đậm → video cắt đặt ở trên cùng → phủ khung → nhãn CTA hiện 3–4 giây cuối → âm thanh.
+```
+ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i khung.png -i giong.wav -i sfx.wav -loop 1 -i khung/nhan-cta.png \
+ -filter_complex "[0:v][1:v]overlay=0:0:shortest=1[b];[b][2:v]overlay=0:0[c];[5:v]format=rgba,fade=t=in:st=T_CTA:d=0.3:alpha=1[n];[c][n]overlay=0:0:enable='gte(t,T_CTA)'[v];[3:a]adelay=250:all=1,pan=stereo|c0=c0|c1=c0,apad=pad_dur=2[g];[g][4:a]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.9[a]" \
+ -map "[v]" -map "[a]" -t TONG -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ra.mp4
+```
+- **Đồ ăn:** `sfx.wav` là tiếng ăn trong `am-thanh/` (nhai nhẹ làm nền mức −27 LUFS ở đoạn xé–nhai–chấm; tiếng cắn, mở lon, rót, cụng ly đặt đúng chữ bằng `adelay`).
+- **Không lồng tiếng:** bỏ giọng, lấy nhạc của một video nguồn chỉ có nhạc (`loudnorm=I=-14`, mờ dần 1,4 giây cuối); giữ tốc độ bình thường.
+- **Có lồng tiếng, không phải đồ ăn:** nhạc của video nguồn hạ xuống −27 LUFS làm nền.
+
+## 6. Kiểm tra trước khi gửi
+- So độ dài luồng hình và luồng tiếng (`ffprobe -show_entries stream=codec_type,duration`).
+- Cho faster-whisper nghe 9 giây cuối để chắc câu chốt không bị cụt.
+- Soi dải khung hình: không còn chữ lạ ở mép trên, không lộ tên tài khoản gốc.
+- Gửi kèm 2–3 chú thích và bộ hashtag ngay trong tin nhắn.
+- Nhắc chủ kênh: cảnh quay và nhạc là của video người khác (rủi ro bản quyền, TikTok có thể tắt tiếng).
+
+## Video đã làm
+| Sản phẩm | Kiểu | Độ dài |
+|---|---|---|
+| Thịt trâu gác bếp | giọng Trúc Ly x1.15 + tiếng ăn | 38,6 s |
+| Khay mứt Tết 6 ngăn | không lồng tiếng, nhạc nguồn | 33,6 s |
+| Bao lì xì Tết mini | giọng Trúc Ly x1.15 + nhạc nguồn nền | 25,6 s |
