@@ -44,3 +44,9 @@ Chủ kênh chê lời cũ "AI quá"; bản được duyệt là bản viết l�
 Lời mẫu đã duyệt (35 giây):
 > Trời ơi! Thật sự là dùng xong chai này mình mới thấy tiếc. Sao không biết nó sớm hơn, đỡ bao nhiêu tiền gọi thợ về sơn lại đồ gỗ! Bàn ghế, tủ thờ nhà mình bạc màu lâu năm rồi. Cứ tưởng phải đánh véc ni hay sơn lại mới cứu được. Ai ngờ xịt cái sáp ong dầu thông này lên, lau qua một lượt là bóng đẹp như mới luôn. […] Nhà nào có đồ gỗ thì kiểu gì cũng cần. Mua một chai dùng cả năm không hết. […] Bấm ngay vào giỏ hàng ở góc trái màn hình để đặt mua nha!
 - Hook phải "đặc sắc", có vần/đối kiểu câu cửa miệng (chủ kênh gợi ý 29/11/2026): ví dụ đã duyệt hướng "Đám cưới phải có phong bì, năm mới phải có lì xì thì Tết mới vui!".
+
+## Nhân bản video lì xì (chủ kênh dặn 29/11/2026)
+- Mỗi video **lì xì** làm xong: gửi bản chính trong chat như thường, và **tự làm thêm ít nhất 1 bản nhân bản** để chủ kênh đăng lại gần Tết. Bản nhân bản phải khác bản chính: hook khác, thứ tự cảnh khác, đoạn cắt khác một chút (có thể đổi nhạc nguồn, đổi dòng 2 của tiêu đề).
+- Bản nhân bản lưu vào thư mục Drive "VIDEO CHATGPT" của chủ kênh: https://drive.google.com/drive/folders/1nLNc38_gtNxVPlD-Orqfc3SkBdaSHgH2
+- Vướng (29/11/2026): công cụ Drive của phiên chỉ gửi được khoảng 3 MB mỗi lần, video 15–20 MB không tải lên được. Chưa có cách khác được chủ kênh duyệt — khi đó gửi bản nhân bản trong chat và báo rõ là chưa lên Drive.
+- Kịch bản dựng nhanh một bản (giọng + khung + cắt cảnh + nhạc nhỏ/to): xem `cong-cu/dung_ban.sh`.
