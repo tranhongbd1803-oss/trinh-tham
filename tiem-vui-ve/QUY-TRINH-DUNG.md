@@ -82,6 +82,7 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Me dốt sấy dẻo muối ớt | giọng Trúc Ly x1.15 đủ bài, không nhạc; bỏ nguồn lộ mặt | 16,7 s |
 | Mực cán tẩm gia vị Nha Trang | giọng đủ bài, mỗi câu một cảnh, có cảnh KOL ăn (chủ kênh yêu cầu), không nhạc | 22,8 s |
 | Táo đỏ Tân Cương (Wakamono) | giọng đủ bài, mỗi câu một cảnh: sản phẩm → người ăn (già, trẻ) → cận chi tiết; nguồn lấy từ Drive | 25,5 s |
+| Cơm cháy đáy nồi siêu chà bông (cảnh thật, nguồn Drive) | giọng đủ bài, hook "sao đắt vẫn mua", sản phẩm → người ăn → cận chi tiết | 25,2 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
