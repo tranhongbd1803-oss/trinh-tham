@@ -58,3 +58,8 @@ Lời mẫu đã duyệt (35 giây):
 ## Nhịp cảnh và độ dài (chủ kênh nhắc 30/11/2026)
 - Video combo bánh tráng bản đầu (15,8 s, 11 cảnh, nhiều cảnh dưới 1,5 s) bị chê "cảnh nhanh quá, và bị ngắn". Bản sửa 25,9 s được làm theo cách: **mỗi câu thoại một cảnh**, câu 7–14 chữ nên mỗi cảnh dài khoảng 2–3 giây.
 - Video có giọng đủ bài nên dài 22–30 giây khi nguồn đủ cảnh; không cắt cảnh ngắn hơn 1,5 giây. Chỉ làm video 14–16 giây khi nguồn quá ít cảnh (ví dụ 4 clip AI 8 giây) và nói rõ lý do.
+
+## Tự chọn kiểu video (chủ kênh giao 30/11/2026)
+- Tự quyết "lai" (thoại nửa đầu, nửa sau im lặng để chủ kênh ghép nhạc) hay "thoại đủ bài", miễn hợp sản phẩm; không cần hỏi trước, chỉ nói rõ đã chọn kiểu nào.
+- Nguồn có nhiều KOL/người nổi tiếng: nửa đầu là cảnh người ăn kèm lời kể hay hơn (kể chuyện "ai cũng ăn"), nửa sau toàn cận cảnh sản phẩm không lộ mặt; video dài khoảng 30 giây.
+- `cong-cu/cat_theo_cau.py`: dòng `nguồn ss Y` là cảnh theo câu thoại, dòng `nguồn ss Y dài` là cảnh im lặng nối phía sau.
