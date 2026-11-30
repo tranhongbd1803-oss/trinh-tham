@@ -80,6 +80,7 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Kẹo dừa non cuộn bánh tráng vị lá dứa | giọng Trúc Ly x1.15 đủ bài, không nhạc; nguồn 4 clip AI 8 s (mỗi clip 2 cảnh, cắt ở giây ~3,8) | 15,9 s |
 | Combo bánh tráng phơi sương full topping (Catsky) | giọng Trúc Ly x1.15 đủ bài, không nhạc; chỉ dùng 2 nguồn quay tay, bỏ 3 nguồn lộ mặt; bản 2 mỗi câu một cảnh | 25,9 s |
 | Me dốt sấy dẻo muối ớt | giọng Trúc Ly x1.15 đủ bài, không nhạc; bỏ nguồn lộ mặt | 16,7 s |
+| Mực cán tẩm gia vị Nha Trang | giọng đủ bài, mỗi câu một cảnh, có cảnh KOL ăn (chủ kênh yêu cầu), không nhạc | 22,8 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
@@ -98,3 +99,5 @@ Ghi chú: video nguồn hay có chữ mờ tên shop gốc (kiểu "Tiktok Shop 
 Ghi chú: nguồn nào đóng dấu "no reup" (chủ video cấm đăng lại) thì **không dùng** cả hình lẫn nhạc của nguồn đó, và báo cho chủ kênh. Chữ chú thích của video gốc thường nằm ở y ≈ 25–35% khung; cảnh cận sản phẩm cắt `Y=640` là né được phần lớn, nhưng vẫn phải soi lại từng đoạn.
 
 Ghi chú: `cong-cu/dung_ban.sh` nhận `none` ở tham số nhạc để xuất bản chỉ có giọng (mặc định từ 29/11/2026).
+
+Ghi chú: dựng kiểu "mỗi câu một cảnh" bằng `cong-cu/cat_theo_cau.py` (đọc `goc.srt` + `canh.txt` gồm các dòng `nguồn giây_bắt_đầu Y`, tự tính độ dài cảnh theo câu) và `cong-cu/ghep_theo_cau.sh <file_ra>`; chạy trong thư mục có `goc.srt`, `giong.wav`, `khung.png`, nguồn ở `../src/`.
