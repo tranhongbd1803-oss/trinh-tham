@@ -63,3 +63,4 @@ Lời mẫu đã duyệt (35 giây):
 - Tự quyết "lai" (thoại nửa đầu, nửa sau im lặng để chủ kênh ghép nhạc) hay "thoại đủ bài", miễn hợp sản phẩm; không cần hỏi trước, chỉ nói rõ đã chọn kiểu nào.
 - Nguồn có nhiều KOL/người nổi tiếng: nửa đầu là cảnh người ăn kèm lời kể hay hơn (kể chuyện "ai cũng ăn"), nửa sau toàn cận cảnh sản phẩm không lộ mặt; video dài khoảng 30 giây.
 - `cong-cu/cat_theo_cau.py`: dòng `nguồn ss Y` là cảnh theo câu thoại, dòng `nguồn ss Y dài` là cảnh im lặng nối phía sau.
+- Mỗi lần giao video phải kèm **gợi ý nhạc để tìm trong TikTok** (chủ kênh dặn 30/11/2026): 2–3 từ khoá tìm kiếm + 1–2 tên bài cụ thể hợp không khí video, ghi rõ là chưa kiểm tra được bài đó có trong kho nhạc thương mại của TikTok hay không.
