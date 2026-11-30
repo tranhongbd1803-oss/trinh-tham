@@ -79,6 +79,7 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Khăn choàng thổ cẩm – 2 bản nhân bản (đơn đầu tiên của kênh, 29/11/2026) | giọng đủ bài, hook khác, không nhạc | 21,9 s và 22,3 s |
 | Kẹo dừa non cuộn bánh tráng vị lá dứa | giọng Trúc Ly x1.15 đủ bài, không nhạc; nguồn 4 clip AI 8 s (mỗi clip 2 cảnh, cắt ở giây ~3,8) | 15,9 s |
 | Combo bánh tráng phơi sương full topping (Catsky) | giọng Trúc Ly x1.15 đủ bài, không nhạc; chỉ dùng 2 nguồn quay tay, bỏ 3 nguồn lộ mặt | 15,8 s |
+| Me dốt sấy dẻo muối ớt | giọng Trúc Ly x1.15 đủ bài, không nhạc; bỏ nguồn lộ mặt | 16,7 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
