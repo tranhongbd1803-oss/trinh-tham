@@ -72,3 +72,4 @@ Lời mẫu đã duyệt (35 giây):
 - Nếu thư mục trống hoặc vẫn là đúng bộ file của lần trước (so id/tên file), báo lại chứ không dựng lại video cũ. Bỏ qua file chỉ có tiếng (.mp3/.m4a) và file hỏng.
 - Chủ kênh thường không ghi tên sản phẩm: tự xác định theo hình và lời video nguồn, nói rõ đã đoán là gì.
 - Cách tải: xem ghi chú Drive trong QUY-TRINH-DUNG.md.
+- **Không dùng câu "còn bạn thì sao?"** (hay biến thể "nhà bạn thì sao?", "bạn thử chưa?") ở cuối phần FOMO — chủ kênh bảo bỏ từ 30/11/2026. Lời cần cuốn hút hơn: hook có chi tiết lạ/gây tò mò, câu FOMO kết bằng khẳng định hoặc hình ảnh cụ thể thay vì hỏi ngược người xem.
