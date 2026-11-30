@@ -65,3 +65,10 @@ Lời mẫu đã duyệt (35 giây):
 - `cong-cu/cat_theo_cau.py`: dòng `nguồn ss Y` là cảnh theo câu thoại, dòng `nguồn ss Y dài` là cảnh im lặng nối phía sau.
 - Mỗi lần giao video phải kèm **gợi ý nhạc để tìm trong TikTok** (chủ kênh dặn 30/11/2026): 2–3 từ khoá tìm kiếm + 1–2 tên bài cụ thể hợp không khí video, ghi rõ là chưa kiểm tra được bài đó có trong kho nhạc thương mại của TikTok hay không.
 - Nguồn có người thường (không phải KOL/KOC): hướng "từ già đến trẻ ai cũng mê"; nghe lời video gốc để lấy chi tiết thật rồi viết lại theo góc nhìn kênh, có câu FOMO không bịa số liệu. Thứ tự cảnh: sản phẩm trước → người ăn → cận cảnh và chi tiết sản phẩm (chủ kênh dặn 30/11/2026).
+
+## Thư mục nguồn cố định trên Drive (chủ kênh chốt 30/11/2026)
+- Thư mục nguồn: https://drive.google.com/drive/folders/1XmauP8gYdQ4FuMCCV8tvD6qvBx6zvKUw (id `1XmauP8gYdQ4FuMCCV8tvD6qvBx6zvKUw`, đã bật chia sẻ theo liên kết).
+- Khi chủ kênh nói **"làm video mới"** (không kèm file): tự vào thư mục này liệt kê file, tải tất cả video đang có rồi dựng. Chủ kênh xoá video cũ và tải video mới lên sau mỗi lần làm xong, nên mọi file đang có trong thư mục đều thuộc cùng một sản phẩm của lần này.
+- Nếu thư mục trống hoặc vẫn là đúng bộ file của lần trước (so id/tên file), báo lại chứ không dựng lại video cũ. Bỏ qua file chỉ có tiếng (.mp3/.m4a) và file hỏng.
+- Chủ kênh thường không ghi tên sản phẩm: tự xác định theo hình và lời video nguồn, nói rõ đã đoán là gì.
+- Cách tải: xem ghi chú Drive trong QUY-TRINH-DUNG.md.
