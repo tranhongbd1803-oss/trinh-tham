@@ -54,3 +54,7 @@ Lời mẫu đã duyệt (35 giây):
 - Video Noel TUHU dùng nhạc trích từ video nguồn đã bị TikTok tắt tiếng; TikTok khuyên dùng âm thanh có sẵn trong kho của TikTok.
 - Từ nay mọi video chỉ xuất **giọng đọc** (và tiếng động tự có trong `am-thanh/` nếu là đồ ăn). Không trích nhạc từ video nguồn, không ghép nhạc ngoài. Chủ kênh tự thêm âm thanh trong TikTok lúc đăng.
 - Mục "thoại ngắn + nhạc" trong QUY-TRINH-DUNG.md chỉ còn dùng khi chủ kênh yêu cầu rõ ràng và chấp nhận rủi ro bị tắt tiếng.
+
+## Nhịp cảnh và độ dài (chủ kênh nhắc 30/11/2026)
+- Video combo bánh tráng bản đầu (15,8 s, 11 cảnh, nhiều cảnh dưới 1,5 s) bị chê "cảnh nhanh quá, và bị ngắn". Bản sửa 25,9 s được làm theo cách: **mỗi câu thoại một cảnh**, câu 7–14 chữ nên mỗi cảnh dài khoảng 2–3 giây.
+- Video có giọng đủ bài nên dài 22–30 giây khi nguồn đủ cảnh; không cắt cảnh ngắn hơn 1,5 giây. Chỉ làm video 14–16 giây khi nguồn quá ít cảnh (ví dụ 4 clip AI 8 giây) và nói rõ lý do.
