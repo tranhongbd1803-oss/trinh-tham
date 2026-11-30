@@ -81,6 +81,7 @@ ffmpeg -nostdin -f lavfi -i "color=c=0x8f0d22:s=1080x1920:r=30" -i nen.mp4 -i kh
 | Combo bánh tráng phơi sương full topping (Catsky) | giọng Trúc Ly x1.15 đủ bài, không nhạc; chỉ dùng 2 nguồn quay tay, bỏ 3 nguồn lộ mặt; bản 2 mỗi câu một cảnh | 25,9 s |
 | Me dốt sấy dẻo muối ớt | giọng Trúc Ly x1.15 đủ bài, không nhạc; bỏ nguồn lộ mặt | 16,7 s |
 | Mực cán tẩm gia vị Nha Trang | giọng đủ bài, mỗi câu một cảnh, có cảnh KOL ăn (chủ kênh yêu cầu), không nhạc | 22,8 s |
+| Táo đỏ Tân Cương (Wakamono) | giọng đủ bài, mỗi câu một cảnh: sản phẩm → người ăn (già, trẻ) → cận chi tiết; nguồn lấy từ Drive | 25,5 s |
 
 Ghi chú: nếu faster-whisper báo `open() got an unexpected keyword argument 'metadata_errors'` (lệch phiên bản PyAV), giải mã tiếng bằng ffmpeg ra mảng numpy 16 kHz rồi đưa mảng vào `transcribe()`.
 
@@ -101,3 +102,5 @@ Ghi chú: nguồn nào đóng dấu "no reup" (chủ video cấm đăng lại) t
 Ghi chú: `cong-cu/dung_ban.sh` nhận `none` ở tham số nhạc để xuất bản chỉ có giọng (mặc định từ 29/11/2026).
 
 Ghi chú: dựng kiểu "mỗi câu một cảnh" bằng `cong-cu/cat_theo_cau.py` (đọc `goc.srt` + `canh.txt` gồm các dòng `nguồn giây_bắt_đầu Y`, tự tính độ dài cảnh theo câu) và `cong-cu/ghep_theo_cau.sh <file_ra>`; chạy trong thư mục có `goc.srt`, `giong.wav`, `khung.png`, nguồn ở `../src/`.
+
+Ghi chú: chủ kênh có thể gửi link thư mục Google Drive (phải bật "Bất kỳ ai có đường liên kết"). Lấy id file bằng công cụ Drive (search_files với parentId), rồi tải bằng `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`; môi trường đã mở `drive.google.com` và `drive.usercontent.google.com`. Nếu file tải về là trang HTML "Sign-in" thì thư mục chưa bật chia sẻ.

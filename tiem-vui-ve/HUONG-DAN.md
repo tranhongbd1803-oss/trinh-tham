@@ -64,3 +64,4 @@ Lời mẫu đã duyệt (35 giây):
 - Nguồn có nhiều KOL/người nổi tiếng: nửa đầu là cảnh người ăn kèm lời kể hay hơn (kể chuyện "ai cũng ăn"), nửa sau toàn cận cảnh sản phẩm không lộ mặt; video dài khoảng 30 giây.
 - `cong-cu/cat_theo_cau.py`: dòng `nguồn ss Y` là cảnh theo câu thoại, dòng `nguồn ss Y dài` là cảnh im lặng nối phía sau.
 - Mỗi lần giao video phải kèm **gợi ý nhạc để tìm trong TikTok** (chủ kênh dặn 30/11/2026): 2–3 từ khoá tìm kiếm + 1–2 tên bài cụ thể hợp không khí video, ghi rõ là chưa kiểm tra được bài đó có trong kho nhạc thương mại của TikTok hay không.
+- Nguồn có người thường (không phải KOL/KOC): hướng "từ già đến trẻ ai cũng mê"; nghe lời video gốc để lấy chi tiết thật rồi viết lại theo góc nhìn kênh, có câu FOMO không bịa số liệu. Thứ tự cảnh: sản phẩm trước → người ăn → cận cảnh và chi tiết sản phẩm (chủ kênh dặn 30/11/2026).
