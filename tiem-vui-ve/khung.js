@@ -40,11 +40,18 @@ function html(m, tieuDe, moTa, nenDac) {
   <div style="position:absolute;left:36px;top:1128px;width:168px;height:168px;border-radius:50%;background:${m.vien};box-shadow:0 8px 22px ${hexa(m.chu, .25)}"></div>
   <svg viewBox="0 0 100 100" width="140" height="140" style="position:absolute;left:50px;top:1142px">
     <circle cx="50" cy="50" r="46" fill="${m.nhan}"/>
-    <path d="M30 42 q6 -9 12 0 M58 42 q6 -9 12 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-    <path d="M27 56 Q50 84 73 56 Z" fill="#fff"/>
+    <g fill="#fff">
+      <ellipse cx="50" cy="32" rx="11" ry="16"/>
+      <ellipse cx="50" cy="68" rx="11" ry="16"/>
+      <ellipse cx="32" cy="50" rx="16" ry="11"/>
+      <ellipse cx="68" cy="50" rx="16" ry="11"/>
+      <ellipse cx="36.5" cy="36.5" rx="11" ry="16" transform="rotate(45 36.5 36.5)"/>
+      <ellipse cx="63.5" cy="36.5" rx="11" ry="16" transform="rotate(-45 63.5 36.5)"/>
+      <ellipse cx="36.5" cy="63.5" rx="11" ry="16" transform="rotate(-45 36.5 63.5)"/>
+      <ellipse cx="63.5" cy="63.5" rx="11" ry="16" transform="rotate(45 63.5 63.5)"/>
+    </g>
+    <circle cx="50" cy="50" r="13" fill="${m.nhan}" stroke="#fff" stroke-width="3"/>
   </svg>
-  <!-- tên kênh -->
-  <div style="position:absolute;right:86px;top:1176px;background:${m.nhan};color:#fff;font-weight:800;font-size:34px;letter-spacing:.02em;padding:10px 26px;border-radius:999px;box-shadow:0 6px 16px ${hexa(m.chu, .25)}">Tiệm Vui Vẻ</div>
   ${tieuDe ? `<div style="position:absolute;left:120px;top:1262px;width:840px;text-align:center;color:${m.chu};font-weight:900;font-size:${a.co || 62}px;line-height:1.12;letter-spacing:-.01em">${esc(tieuDe).split('|').join('<br>')}</div>` : ''}
   ${moTa ? `<div style="position:absolute;left:124px;top:${a.ymota || 1424}px;width:832px;text-align:center;color:${m.phu};font-weight:500;font-size:${a.comota || 35}px;line-height:1.32">${esc(moTa)}</div>` : ''}
 </div></body></html>`;
