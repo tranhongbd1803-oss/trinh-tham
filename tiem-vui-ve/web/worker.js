@@ -51,7 +51,7 @@ async function route(req, env, url, p) {
 
   // ---- KHO VIDEO ----
   if (p === "/api/videos" && m === "GET") {
-    const { results } = await env.DB.prepare("SELECT id,title,source_url,size,created_at FROM videos ORDER BY created_at DESC LIMIT 1000").all();
+    const { results } = await env.DB.prepare("SELECT id,title,source_url,size,created_at,info FROM videos ORDER BY created_at DESC LIMIT 1000").all();
     return J(results);
   }
   if (p === "/api/videos" && m === "POST") {
@@ -95,6 +95,18 @@ async function route(req, env, url, p) {
     }
   }
 
+  // ---- PHÂN LOẠI (máy dựng chạy) ----
+  if (p === "/api/analyze/next" && m === "GET") {
+    const now = Date.now();
+    const v = await env.DB.prepare("UPDATE videos SET an_at=? WHERE id=(SELECT id FROM videos WHERE info IS NULL AND (an_at IS NULL OR an_at<?) ORDER BY created_at LIMIT 1) RETURNING id").bind(now, now - 10 * 60 * 1000).first();
+    return J({ video: v || null });
+  }
+  if ((mm = p.match(/^\/api\/videos\/([a-f0-9]+)\/info$/)) && m === "POST") {
+    const info = await req.text();
+    if (info.length > 4000) return J({ loi: "info quá dài" }, 400);
+    await env.DB.prepare("UPDATE videos SET info=? WHERE id=?").bind(info, mm[1]).run();
+    return J({ ok: true });
+  }
   // ---- LINK TIKTOK (chia sẻ từ điện thoại) ----
   if (p === "/api/links" && m === "POST") {
     const { text = "" } = await req.json();

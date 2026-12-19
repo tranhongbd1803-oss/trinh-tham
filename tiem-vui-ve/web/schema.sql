@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS videos (
   id TEXT PRIMARY KEY, title TEXT, source_url TEXT, r2_key TEXT NOT NULL,
-  size INTEGER, created_at INTEGER NOT NULL
+  size INTEGER, created_at INTEGER NOT NULL, info TEXT, an_at INTEGER
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_videos_src ON videos(source_url) WHERE source_url IS NOT NULL AND source_url != '';
 CREATE TABLE IF NOT EXISTS products (

@@ -121,6 +121,76 @@ def lam_viec(job):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def co_video(path):
+    try:
+        o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(path)], capture_output=True, text=True, timeout=30).stdout
+        return "video" in o
+    except Exception:
+        return False
+
+
+def tai_link(url, out_dir):
+    """Tải 1 link TikTok về mp4 (có hình). Thử yt-dlp trước, rồi tikwm. Trả về đường dẫn file hoặc ném lỗi."""
+    out = Path(out_dir) / "tai.mp4"
+    try:
+        subprocess.run([sys.executable, "-m", "yt_dlp", "-f", "bv*+ba/b", "--merge-output-format", "mp4", "--no-playlist",
+                        "-o", str(out), url], capture_output=True, timeout=180)
+        if out.exists() and co_video(out):
+            return out
+    except Exception as e:
+        log("yt-dlp lỗi:", e)
+    out.unlink(missing_ok=True)
+    api = "https://www.tikwm.com/api/?url=" + urllib.parse.quote(url, safe="")
+    d = json.loads(urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read())
+    play = (d.get("data") or {}).get("play")
+    if not play:
+        raise RuntimeError("không lấy được link tải (yt-dlp và tikwm đều thất bại)")
+    if play.startswith("/"): play = "https://www.tikwm.com" + play
+    with urllib.request.urlopen(urllib.request.Request(play, headers={"User-Agent": "Mozilla/5.0"}), timeout=180) as r, open(out, "wb") as o:
+        shutil.copyfileobj(r, o)
+    if not co_video(out):
+        raise RuntimeError("file tải về không có hình")
+    return out
+
+
+def xu_ly_link():
+    l = json.loads(kho("/api/links/next").read()).get("link")
+    if not l: return False
+    tmp = Path(tempfile.mkdtemp(prefix="tvv_link_"))
+    try:
+        f = tai_link(l["url"], tmp)
+        r = json.loads(kho("/api/videos", "POST", f.read_bytes(), {"x-title": urllib.parse.quote(l["url"].rsplit("/", 2)[-2][:40] if "/video/" in l["url"] else "tiktok"), "x-source-url": l["url"]}, timeout=600).read())
+        kho(f"/api/links/{l['id']}", "PATCH", {"status": "xong", "video_id": r.get("id")}).read()
+        log("đã lưu vào Kho:", l["url"])
+    except Exception as e:
+        log("link lỗi:", l["url"], e)
+        kho(f"/api/links/{l['id']}", "PATCH", {"status": "loi", "error": str(e)}).read()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return True
+
+
+def phan_tich_mot():
+    v = json.loads(kho("/api/analyze/next").read()).get("video")
+    if not v: return False
+    tmp = Path(tempfile.mkdtemp(prefix="tvv_an_"))
+    try:
+        fp = tmp / "c.mp4"
+        with kho(f"/api/videos/{v['id']}", timeout=300) as r, open(fp, "wb") as o:
+            shutil.copyfileobj(r, o)
+        p = subprocess.run([sys.executable, str(STUDIO_APP.parent / "phan_loai.py"), "--json", str(fp)], capture_output=True, text=True, timeout=600, cwd=str(STUDIO_APP.parent))
+        info = p.stdout.strip().splitlines()[-1] if p.stdout.strip() else ""
+        json.loads(info)
+        kho(f"/api/videos/{v['id']}/info", "POST", info.encode()).read()
+        log("đã phân loại", v["id"])
+    except Exception as e:
+        log("phân loại lỗi:", e)
+        kho(f"/api/videos/{v['id']}/info", "POST", json.dumps({"dur": 0, "tags": ["loi-doc-file"], "chat_luong": 0, "sig": []}).encode()).read()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return True
+
+
 def main():
     if not URL or not PW: sys.exit("Thiếu TVV_URL hoặc TVV_PASSWORD")
     log("Máy dựng đang chờ việc tại", URL)
@@ -128,6 +198,8 @@ def main():
         try:
             job = json.loads(kho("/api/render/next").read()).get("job")
             if job: lam_viec(job); continue
+            if xu_ly_link(): continue
+            if phan_tich_mot(): continue
         except urllib.error.HTTPError as e:
             log("Kho trả lỗi", e.code)
         except Exception as e:
