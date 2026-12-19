@@ -1,0 +1,17 @@
+name = "tiem-vui-ve-studio"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tiem-vui-ve"
+database_id = "DIEN-ID-SAU-KHI-TAO"   # lệnh `wrangler d1 create tiem-vui-ve` sẽ in ra id này
+
+[[r2_buckets]]
+binding = "KHO"
+bucket_name = "tiem-vui-ve-kho"
+
+# Mật khẩu đặt bằng: wrangler secret put APP_PASSWORD

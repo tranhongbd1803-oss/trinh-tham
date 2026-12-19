@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiệm Vui Vẻ Studio</title>
+<style>
+:root{--bg:#fff7f0;--card:#fff;--red:#c1122f;--ink:#3b1a0c;--mut:#8a6a5a;--line:#f0d9cc}
+@media(prefers-color-scheme:dark){:root{--bg:#1a0f0d;--card:#271715;--red:#ff5a73;--ink:#fbeee6;--mut:#c9a99a;--line:#3d2723}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+header{background:#a50e25;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:5}
+header b{font-size:17px}nav{display:flex;gap:6px;margin-left:auto}
+nav button{background:#ffffff22;color:#fff;border:0;padding:8px 12px;border-radius:8px;font:inherit}nav button.on{background:#fff;color:#a50e25;font-weight:700}
+main{padding:14px 16px;max-width:1100px;margin:auto}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.btn{background:var(--red);color:#fff;border:0;padding:9px 14px;border-radius:9px;font:inherit;font-weight:600}
+.btn.s{background:transparent;color:var(--red);border:1px solid var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.v{position:relative;background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.v.sel{border-color:var(--red)}.v video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.v .t{padding:5px 7px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v input{position:absolute;top:6px;left:6px;width:22px;height:22px}
+.v .x{position:absolute;top:4px;right:4px;background:#0008;color:#fff;border:0;border-radius:6px;padding:2px 7px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.p h3{margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st{font-size:12px;background:var(--line);padding:2px 8px;border-radius:99px;color:var(--mut)}
+.row{display:flex;gap:6px;align-items:center;padding:4px 0;border-top:1px dashed var(--line)}
+.row span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:2px 8px}
+input[type=text],input[type=password]{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.note{color:var(--mut);font-size:13px}#login{max-width:320px;margin:20vh auto;display:grid;gap:10px;padding:16px}
+</style></head><body>
+<div id="login" hidden><h2>🧧 Tiệm Vui Vẻ Studio</h2><input id="pw" type="password" placeholder="Mật khẩu"><button class="btn" onclick="login()">Vào</button><div id="lerr" class="note"></div></div>
+<div id="app" hidden>
+<header><b>🧧 Tiệm Vui Vẻ</b><nav><button id="n1" class="on" onclick="tab(1)">Kho video</button><button id="n2" onclick="tab(2)">Hàng chờ</button></nav></header>
+<main>
+<section id="t1">
+ <div class="bar"><button class="btn" onclick="addQueue()">➕ Thêm vào hàng chờ (<span id="cnt">0</span>)</button>
+ <button class="btn s" onclick="document.getElementById('up').click()">⬆️ Tải video lên</button>
+ <input id="up" type="file" accept="video/*" multiple hidden onchange="upload(this.files)">
+ <button class="btn s" onclick="selAll()">Chọn tất cả</button><span class="note" id="kmsg"></span></div>
+ <div class="grid" id="grid"></div>
+</section>
+<section id="t2" hidden><div id="plist"></div></section>
+</main></div>
+<script>
+let videos=[],products=[],sel=new Set();
+const $=id=>document.getElementById(id);
+async function api(p,o={}){const r=await fetch('/api'+p,{credentials:'same-origin',...o});if(r.status===401){$('app').hidden=true;$('login').hidden=false;throw new Error('401')}const j=await r.json();if(!r.ok)throw new Error(j.loi||r.status);return j}
+async function login(){try{await api('/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({matkhau:$('pw').value})});start()}catch(e){$('lerr').textContent='Sai mật khẩu'}}
+function tab(n){$('t1').hidden=n!=1;$('t2').hidden=n!=2;$('n1').className=n==1?'on':'';$('n2').className=n==2?'on':'';if(n==2)loadP()}
+async function loadV(){videos=await api('/videos');renderV()}
+function renderV(){$('grid').innerHTML=videos.map(v=>`<div class="v ${sel.has(v.id)?'sel':''}"><input type="checkbox" ${sel.has(v.id)?'checked':''} onchange="tg('${v.id}')"><button class="x" onclick="del('${v.id}')">✕</button><video src="/api/videos/${v.id}#t=0.5" preload="metadata" muted playsinline onclick="this.paused?this.play():this.pause()"></video><div class="t">${esc(v.title)}</div></div>`).join('')||'<p class="note">Kho trống. Tải video lên hoặc dùng tiện ích TikTok.</p>';$('cnt').textContent=sel.size}
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tg(id){sel.has(id)?sel.delete(id):sel.add(id);renderV()}
+function selAll(){sel=sel.size==videos.length?new Set():new Set(videos.map(v=>v.id));renderV()}
+async function del(id){if(!confirm('Xoá video này khỏi kho?'))return;await api('/videos/'+id,{method:'DELETE'});sel.delete(id);loadV()}
+async function upload(fs){for(const f of fs){$('kmsg').textContent='Đang tải '+f.name+'…';await fetch('/api/videos',{method:'POST',headers:{'x-title':encodeURIComponent(f.name.replace(/\.[^.]+$/,''))},body:f})}$('kmsg').textContent='Xong';loadV()}
+async function addQueue(){if(!sel.size)return alert('Tick chọn video trước');
+ await loadP();const open=products.filter(p=>p.status=='nhap');
+ let msg='Tên sản phẩm mới (hoặc gõ số để thêm vào sản phẩm nháp có sẵn):\n'+open.map((p,i)=>`${i+1}. ${p.name}`).join('\n');
+ const a=prompt(msg);if(!a)return;const ids=videos.filter(v=>sel.has(v.id)).map(v=>v.id);
+ if(/^\d+$/.test(a)&&open[+a-1]){await api('/products/'+open[+a-1].id+'/them',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({video_ids:ids})})}
+ else await api('/products',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ten:a,video_ids:ids})});
+ sel=new Set();renderV();tab(2)}
+async function loadP(){products=await api('/products');$('plist').innerHTML=products.map(p=>`<div class="p"><h3>${esc(p.name)} <span class="st">${p.status}</span></h3>${p.clips.map((c,i)=>`<div class="row"><span>${i+1}. ${esc(c.title)}</span><button onclick="mv('${p.id}',${i},-1)">↑</button><button onclick="mv('${p.id}',${i},1)">↓</button><button onclick="rm('${p.id}','${c.video_id}')">✕</button></div>`).join('')||'<div class="note">Chưa có clip</div>'}<div class="bar" style="margin-top:8px"><button class="btn" onclick="st('${p.id}','cho-dung')">Gửi dựng</button><button class="btn s" onclick="st('${p.id}','nhap')">Về nháp</button><button class="btn s" onclick="dp('${p.id}')">Xoá</button></div></div>`).join('')||'<p class="note">Chưa có sản phẩm nào trong hàng chờ.</p>'}
+const J=b=>({method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+async function mv(pid,i,d){const p=products.find(x=>x.id==pid),a=p.clips.map(c=>c.video_id);const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];await api('/products/'+pid,J({video_ids:a}));loadP()}
+async function rm(pid,vid){const p=products.find(x=>x.id==pid);await api('/products/'+pid,J({video_ids:p.clips.map(c=>c.video_id).filter(x=>x!=vid)}));loadP()}
+async function st(pid,s){await api('/products/'+pid,J({trang_thai:s}));loadP()}
+async function dp(pid){if(confirm('Xoá sản phẩm này? (video trong kho vẫn còn)')){await api('/products/'+pid,{method:'DELETE'});loadP()}}
+async function start(){try{await api('/ping');$('login').hidden=true;$('app').hidden=false;loadV()}catch(e){$('login').hidden=false}}
+start();
+</script></body></html>
