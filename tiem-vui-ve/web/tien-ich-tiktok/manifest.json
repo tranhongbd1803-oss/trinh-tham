@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Tiệm Vui Vẻ — Lưu video TikTok vào Kho",
+  "version": "0.1.0",
+  "description": "Gom video ở trang Yêu thích TikTok và đẩy vào Kho của Tiệm Vui Vẻ Studio.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.tiktok.com/*", "https://*.tiktokcdn.com/*", "https://*.tiktokcdn-us.com/*", "https://*.tiktokv.com/*", "https://*.workers.dev/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["https://www.tiktok.com/*"], "js": ["content.js"] }],
+  "action": { "default_popup": "popup.html" }
+}

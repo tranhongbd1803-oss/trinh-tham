@@ -1,0 +1,8 @@
+numpy<3
+opencv-python-headless<5
+rapidocr-onnxruntime
+faster-whisper
+edge-tts
+playwright
+keyring
+yt-dlp
