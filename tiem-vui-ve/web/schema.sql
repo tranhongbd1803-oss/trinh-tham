@@ -11,3 +11,6 @@ CREATE TABLE IF NOT EXISTS items (
   product_id TEXT NOT NULL, video_id TEXT NOT NULL, pos INTEGER NOT NULL,
   PRIMARY KEY (product_id, video_id)
 );
+CREATE TABLE IF NOT EXISTS links (
+  id TEXT PRIMARY KEY, url TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'moi', error TEXT, video_id TEXT, created_at INTEGER NOT NULL
+);

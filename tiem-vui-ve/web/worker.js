@@ -95,6 +95,29 @@ async function route(req, env, url, p) {
     }
   }
 
+  // ---- LINK TIKTOK (chia sẻ từ điện thoại) ----
+  if (p === "/api/links" && m === "POST") {
+    const { text = "" } = await req.json();
+    const urls = [...new Set((text.match(/https?:\/\/[^\s"'<>]*tiktok\.com[^\s"'<>]*/gi) || []).map((u) => u.replace(/[.,)]+$/, "")))];
+    if (!urls.length) return J({ loi: "Không thấy link TikTok" }, 400);
+    let them = 0;
+    for (const u of urls) { const r = await env.DB.prepare("INSERT OR IGNORE INTO links(id,url,created_at) VALUES(?,?,?)").bind(uid(), u, Date.now()).run(); them += r.meta.changes || 0; }
+    return J({ them, tong: urls.length });
+  }
+  if (p === "/api/links" && m === "GET") {
+    const { results } = await env.DB.prepare("SELECT id,url,status,error,video_id FROM links ORDER BY created_at DESC LIMIT 200").all();
+    return J(results);
+  }
+  if (p === "/api/links/next" && m === "GET") {
+    const l = await env.DB.prepare("UPDATE links SET status='dang-tai' WHERE id=(SELECT id FROM links WHERE status='moi' ORDER BY created_at LIMIT 1) RETURNING id,url").first();
+    return J({ link: l || null });
+  }
+  if ((mm = p.match(/^\/api\/links\/([a-f0-9]+)$/)) && m === "PATCH") {
+    const b = await req.json();
+    await env.DB.prepare("UPDATE links SET status=?, error=?, video_id=? WHERE id=?").bind(b.status === "xong" ? "xong" : "loi", String(b.error || "").slice(0, 300), b.video_id || null, mm[1]).run();
+    return J({ ok: true });
+  }
+
   // ---- MÁY DỰNG (agent) ----
   if (p === "/api/render/next" && m === "GET") {
     const now = Date.now();

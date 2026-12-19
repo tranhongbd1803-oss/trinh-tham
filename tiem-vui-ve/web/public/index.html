@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#a50e25"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Tiệm Vui Vẻ Studio</title>
 <style>
 :root{--bg:#fff7f0;--card:#fff;--red:#c1122f;--ink:#3b1a0c;--mut:#8a6a5a;--line:#f0d9cc}
@@ -26,6 +26,7 @@ main{padding:14px 16px;max-width:1100px;margin:auto}
 .row button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:2px 8px}
 input[type=text],input[type=password]{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
 .note{color:var(--mut);font-size:13px}#login{max-width:320px;margin:20vh auto;display:grid;gap:10px;padding:16px}
+@media(max-width:640px){main{padding-bottom:80px}nav{position:fixed;bottom:0;left:0;right:0;margin:0;background:#a50e25;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:9}nav button{flex:1;padding:12px;font-size:16px}.btn{padding:12px 14px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}header{padding-top:calc(12px + env(safe-area-inset-top))}}
 </style></head><body>
 <div id="login" hidden><h2>🧧 Tiệm Vui Vẻ Studio</h2><input id="pw" type="password" placeholder="Mật khẩu"><button class="btn" onclick="login()">Vào</button><div id="lerr" class="note"></div></div>
 <div id="app" hidden>
@@ -36,6 +37,7 @@ input[type=text],input[type=password]{padding:9px;border:1px solid var(--line);b
  <button class="btn s" onclick="document.getElementById('up').click()">⬆️ Tải video lên</button>
  <input id="up" type="file" accept="video/*" multiple hidden onchange="upload(this.files)">
  <button class="btn s" onclick="selAll()">Chọn tất cả</button><span class="note" id="kmsg"></span></div>
+ <div class="bar"><input type="text" id="lk" placeholder="Dán link TikTok (nhiều link cũng được)" style="flex:1;min-width:180px"><button class="btn" onclick="addLinks()">Lưu link</button></div><div class="note" id="lmsg"></div>
  <div class="grid" id="grid"></div>
 </section>
 <section id="t2" hidden><div id="plist"></div></section>
@@ -66,6 +68,8 @@ async function mv(pid,i,d){const p=products.find(x=>x.id==pid),a=p.clips.map(c=>
 async function rm(pid,vid){const p=products.find(x=>x.id==pid);await api('/products/'+pid,J({video_ids:p.clips.map(c=>c.video_id).filter(x=>x!=vid)}));loadP()}
 async function st(pid,s){await api('/products/'+pid,J({trang_thai:s}));loadP()}
 async function dp(pid){if(confirm('Xoá sản phẩm này? (video trong kho vẫn còn)')){await api('/products/'+pid,{method:'DELETE'});loadP()}}
+async function addLinks(t){const text=typeof t==='string'?t:$('lk').value;if(!text.trim())return;try{const r=await api('/links',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})});$('lmsg').textContent=`Đã nhận ${r.them} link mới — máy dựng sẽ tự tải về Kho.`;$('lk').value=''}catch(e){$('lmsg').textContent='Lỗi: '+e.message}}
 async function start(){try{await api('/ping');$('login').hidden=true;$('app').hidden=false;loadV()}catch(e){$('login').hidden=false}}
-start();
+start().then(()=>{const q=new URLSearchParams(location.search);const sh=[q.get('url'),q.get('text')].filter(Boolean).join(' ');if(sh){history.replaceState(null,'','/');addLinks(sh)}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script></body></html>
