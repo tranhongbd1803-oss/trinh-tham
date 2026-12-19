@@ -1,3 +1,5 @@
 .dev.vars
 node_modules
 .wrangler
+may-dung/.env
+may-dung/studio.log

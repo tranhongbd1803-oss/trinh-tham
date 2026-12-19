@@ -4,7 +4,8 @@ CREATE TABLE IF NOT EXISTS videos (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_videos_src ON videos(source_url) WHERE source_url IS NOT NULL AND source_url != '';
 CREATE TABLE IF NOT EXISTS products (
-  id TEXT PRIMARY KEY, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'nhap', created_at INTEGER NOT NULL
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'nhap', created_at INTEGER NOT NULL,
+  result_key TEXT, caption TEXT, error TEXT, claimed_at INTEGER
 );
 CREATE TABLE IF NOT EXISTS items (
   product_id TEXT NOT NULL, video_id TEXT NOT NULL, pos INTEGER NOT NULL,

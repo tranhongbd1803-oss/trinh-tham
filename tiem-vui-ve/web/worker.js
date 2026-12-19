@@ -95,9 +95,41 @@ async function route(req, env, url, p) {
     }
   }
 
+  // ---- MÁY DỰNG (agent) ----
+  if (p === "/api/render/next" && m === "GET") {
+    const now = Date.now();
+    const job = await env.DB.prepare(
+      `UPDATE products SET status='dang-dung', claimed_at=?, error=NULL WHERE id=(
+         SELECT id FROM products WHERE status='cho-dung' OR (status='dang-dung' AND claimed_at < ?) ORDER BY created_at LIMIT 1
+       ) RETURNING id,name`).bind(now, now - 45 * 60 * 1000).first();
+    if (!job) return J({ job: null });
+    const { results } = await env.DB.prepare("SELECT i.video_id,v.title FROM items i JOIN videos v ON v.id=i.video_id WHERE i.product_id=? ORDER BY i.pos").bind(job.id).all();
+    return J({ job: { id: job.id, name: job.name, clips: results } });
+  }
+  if ((mm = p.match(/^\/api\/products\/([a-f0-9]+)\/ket-qua$/))) {
+    if (m === "POST") {
+      const key = `r/${mm[1]}.mp4`;
+      await env.KHO.put(key, req.body, { httpMetadata: { contentType: "video/mp4" } });
+      const cap = decodeURIComponent(req.headers.get("x-caption") || "").slice(0, 2000);
+      await env.DB.prepare("UPDATE products SET status='xong', result_key=?, caption=?, error=NULL WHERE id=?").bind(key, cap, mm[1]).run();
+      return J({ ok: true });
+    }
+    if (m === "GET") {
+      const r = await env.DB.prepare("SELECT result_key FROM products WHERE id=?").bind(mm[1]).first();
+      if (!r || !r.result_key) return J({ loi: "Chưa có video" }, 404);
+      const o = await env.KHO.get(r.result_key);
+      return new Response(o.body, { headers: { "content-type": "video/mp4", "content-length": String(o.size), "content-disposition": `inline; filename="tiem-vui-ve-${mm[1]}.mp4"` } });
+    }
+  }
+  if ((mm = p.match(/^\/api\/products\/([a-f0-9]+)\/loi$/)) && m === "POST") {
+    const { loi = "" } = await req.json().catch(() => ({}));
+    await env.DB.prepare("UPDATE products SET status='loi', error=? WHERE id=?").bind(String(loi).slice(0, 500), mm[1]).run();
+    return J({ ok: true });
+  }
+
   // ---- HÀNG CHỜ / SẢN PHẨM ----
   if (p === "/api/products" && m === "GET") {
-    const { results } = await env.DB.prepare("SELECT * FROM products ORDER BY created_at DESC").all();
+    const { results } = await env.DB.prepare("SELECT id,name,status,created_at,caption,error,(result_key IS NOT NULL) AS co_video FROM products ORDER BY created_at DESC").all();
     const { results: its } = await env.DB.prepare("SELECT i.product_id,i.video_id,i.pos,v.title FROM items i JOIN videos v ON v.id=i.video_id ORDER BY i.pos").all();
     return J(results.map((pr) => ({ ...pr, clips: its.filter((x) => x.product_id === pr.id) })));
   }
@@ -115,7 +147,7 @@ async function route(req, env, url, p) {
     if (m === "PATCH") {
       const b = await req.json(); const st = [];
       if (b.ten) st.push(env.DB.prepare("UPDATE products SET name=? WHERE id=?").bind(String(b.ten).slice(0, 120), id));
-      if (b.trang_thai && ["nhap", "cho-dung", "dang-dung", "xong"].includes(b.trang_thai)) st.push(env.DB.prepare("UPDATE products SET status=? WHERE id=?").bind(b.trang_thai, id));
+      if (b.trang_thai && ["nhap", "cho-dung", "dang-dung", "xong", "loi"].includes(b.trang_thai)) st.push(env.DB.prepare("UPDATE products SET status=? WHERE id=?").bind(b.trang_thai, id));
       if (Array.isArray(b.video_ids)) { // đặt lại toàn bộ danh sách + thứ tự
         st.push(env.DB.prepare("DELETE FROM items WHERE product_id=?").bind(id));
         b.video_ids.forEach((v, i) => st.push(env.DB.prepare("INSERT OR IGNORE INTO items(product_id,video_id,pos) VALUES(?,?,?)").bind(id, v, i)));
