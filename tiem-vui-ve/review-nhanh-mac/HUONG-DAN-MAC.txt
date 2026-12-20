@@ -1,0 +1,26 @@
+REVIEW NHANH STUDIO - MAC M2
+============================
+
+Yeu cau:
+- Mac M1/M2/M3/M4/M5, ket noi Internet trong lan cai dau.
+- Con it nhat 8 GB dung luong trong de cai cong cu va model AI.
+
+CAI LAN DAU
+1. Giai nen file ZIP vao thu muc Applications hoac Documents.
+2. Mo Terminal, go: xattr -dr com.apple.quarantine 
+3. Keo thu muc Review-Nhanh-Studio-Mac-M2 vao cua so Terminal, roi nhan Enter.
+4. Bam dup Cai-dat-Mac.command.
+5. Neu chua co Homebrew, bo cai se mo brew.sh. Cai Homebrew roi chay lai buoc 4.
+
+SU DUNG
+1. Bam dup Mo-Review-Nhanh-Studio.command.
+2. Trinh duyet se mo http://127.0.0.1:8686
+3. Nhap Gemini API key cua nguoi dung Mac khi giao dien yeu cau.
+4. Video xuat ra nam trong thu muc output.
+5. Giu cua so Terminal mo trong luc dung. Nhan Ctrl+C de tat an toan.
+
+LUU Y
+- Gemini API key cua ban Windows KHONG nam trong goi nay.
+- Key moi duoc luu trong macOS Keychain.
+- Giong be dung Edge TTS, can Internet khi tao giong.
+- Lan phan tich video dau tien co the tai model Whisper va mat vai phut.

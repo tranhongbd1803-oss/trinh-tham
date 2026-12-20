@@ -1,0 +1,2382 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Nhanh Studio — Tự Động Cắt Ghép & Giọng Bé</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131a26;
+    --panel2: #1a2333;
+    --border: #273449;
+    --mint: #14b8a6;
+    --mint-light: #5eead4;
+    --blue: #3b82f6;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    height: 56px;
+    background: #0f1623;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .badge {
+    background: rgba(20, 184, 166, 0.16);
+    color: var(--mint-light);
+    border: 1px solid rgba(94, 234, 212, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 330px 1fr 370px;
+    gap: 14px;
+    padding: 14px;
+    max-width: 1680px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  @media (max-width: 1200px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+  .col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    max-height: calc(100vh - 86px);
+  }
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #e2e8f0;
+  }
+  .dropzone {
+    border: 2px dashed #334155;
+    background: rgba(26, 35, 51, 0.65);
+    border-radius: 12px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .dropzone:hover, .dropzone.drag {
+    border-color: var(--mint);
+    background: rgba(20, 184, 166, 0.08);
+  }
+  .dropzone input { display: none; }
+  .clip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .clip-item {
+    display: flex;
+    gap: 10px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    align-items: center;
+  }
+  .clip-item img {
+    width: 46px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #000;
+    flex-shrink: 0;
+  }
+  .clip-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .clip-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .clip-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  select, input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    background: #0d131f;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+  }
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--mint);
+  }
+  label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .card-box {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn {
+    border: none;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: 0.15s;
+    text-decoration: none;
+  }
+  .btn-sec {
+    background: #243044;
+    color: #e2e8f0;
+    border: 1px solid #33435d;
+  }
+  .btn-sec:hover { background: #2d3c54; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488, #14b8a6, #2dd4bf);
+    color: #042f2e;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 13px 18px;
+    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.28);
+  }
+  .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-dl {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 12px 16px;
+  }
+  .phone-stage {
+    width: 270px;
+    height: 480px;
+    margin: 0 auto;
+    background: #070a10;
+    border: 2px solid #2c3a52;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .phone-stage video, .phone-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .progress-wrap {
+    background: #0d131f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px;
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .bar-bg {
+    height: 8px;
+    background: #1e293b;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #14b8a6, #5eead4);
+    transition: width 0.25s;
+  }
+  .cnt-warn { color: var(--warn); font-weight: 700; }
+  .small-note { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .batch-box { border:1px solid rgba(96,165,250,.35); background:rgba(30,64,175,.10); border-radius:10px; padding:9px; }
+  .batch-row { display:grid; grid-template-columns:22px minmax(76px,1fr) 68px 34px 28px; gap:5px; align-items:center; padding:6px 0; border-bottom:1px solid rgba(148,163,184,.12); }
+  .batch-row:last-child { border-bottom:0; }
+  .batch-row input[type="text"] { padding:6px 7px; font-size:11.5px; }
+  .batch-file { position:relative; overflow:hidden; padding:6px 5px; font-size:11px; text-align:center; }
+  .batch-file input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+  .batch-status { grid-column:2 / 6; font-size:11px; color:var(--muted); line-height:1.3; }
+  .batch-status.ready { color:#93c5fd; }
+  .batch-status.running { color:#fde047; }
+  .batch-status.done { color:#5eead4; }
+  .batch-status.error { color:#fca5a5; }
+  .review-accordion { display:flex; flex-direction:column; gap:7px; margin-bottom:10px; }
+  .review-item { border:1px solid var(--border); border-radius:10px; background:#111827; overflow:hidden; }
+  .review-item.active { border-color:rgba(45,212,191,.7); box-shadow:0 0 0 1px rgba(45,212,191,.12); }
+  .review-head { display:grid; grid-template-columns:18px minmax(0,1fr) auto auto; gap:8px; align-items:center; padding:10px 12px; cursor:pointer; user-select:none; }
+  .review-head:hover { background:rgba(51,65,85,.35); }
+  .review-rename-btn { padding:3px 7px; font-size:11px; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #334155; cursor:pointer; white-space:nowrap; }
+  .review-rename-btn:hover { background:#334155; color:#fff; }
+  .review-arrow { color:#94a3b8; transition:transform .18s; }
+  .review-item.active .review-arrow { transform:rotate(90deg); color:#5eead4; }
+  .review-title { min-width:0; font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .review-meta { font-size:11px; color:var(--muted); white-space:nowrap; }
+  .review-body { padding:0 10px 10px; }
+  .review-body #productEditorContent { padding-top:2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>🎬 Review Nhanh Studio</span>
+    <span class="badge">Khung Xanh Mờ + Tự Cắt Xen Kẽ + Giọng Bé</span>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button class="btn btn-sec" onclick="openOutputFolder()">📂 Mở thư mục Video đã xuất</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- COT 1: KHO CLIP NGUON -->
+  <div class="col">
+    <h2>
+      <span>1. Tài nguyên Clip nguồn</span>
+      <span id="clipCountBadge" class="badge">0 clip</span>
+    </h2>
+
+    <details class="batch-box" id="batchBox">
+      <summary style="cursor:pointer; font-weight:700; font-size:13px; color:#93c5fd;">🌙 Hàng đợi phân tích nhiều sản phẩm</summary>
+      <div class="small-note" style="margin:7px 0;">Chọn clip riêng cho từng sản phẩm. Studio tải lên ngay, sau đó phân tích lần lượt và dừng ở bước chờ duyệt.</div>
+      <div id="batchRows"></div>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <button class="btn btn-sec" id="btnAddBatch" style="padding:8px; font-size:12px;" onclick="addBatchItem()">＋ Thêm sản phẩm</button>
+        <button class="btn btn-primary" id="btnRunBatch" style="flex:1; padding:8px; font-size:12px;" onclick="runBatchAnalysis()">▶ Phân tích tất cả</button>
+      </div>
+      <div class="small-note" id="batchSummary" style="margin-top:6px;">Dùng bao nhiêu tùy nhu cầu · tối đa 10 sản phẩm · xử lý lần lượt.</div>
+    </details>
+
+    <div class="card-box" style="border-color: rgba(250, 204, 21, 0.35); background: rgba(250, 204, 21, 0.05); padding:10px; gap:7px;">
+      <div style="font-weight:700; font-size:12.8px; color:#fde047;">🔗 Tải &amp; Nạp Link TikTok hàng loạt (Thêm SP mới)</div>
+      <input type="text" id="tiktokNewProductName" placeholder="Tên sản phẩm mới (bỏ trống sẽ tự nhận diện)" style="font-size:11.8px; padding:6px 8px;">
+      <textarea id="tiktokUrlsInput" rows="3" placeholder="Dán 5–10 link TikTok vào đây (mỗi link 1 dòng) rồi bấm Tải..." style="font-size:11.8px; padding:7px 8px;"></textarea>
+      <button class="btn btn-primary" id="btnDownloadTiktok" style="padding:8px 12px; font-size:12.5px;" onclick="downloadTiktokUrls()">⬇️ Tải &amp; Thêm sản phẩm mới</button>
+      <div class="small-note" id="tiktokDownloadStatus" style="font-size:11.2px;">Tự tạo 1 sản phẩm mới trong Hàng đợi (không gộp vào SP cũ). Muốn thêm link vào SP cũ, bấm nút 🔗 ngay trên dòng SP đó.</div>
+    </div>
+
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="clipInput" multiple accept="video/*">
+      <div style="font-size:26px; margin-bottom:6px;">📥</div>
+      <div style="font-weight:700; font-size:14px;">Bấm chọn hoặc kéo thả nhiều clip vào đây</div>
+      <div class="small-note" style="margin-top:4px;">Tự động quét cảnh, lùi 0,18s tránh nháy &amp; xen kẽ tất cả clip</div>
+    </label>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+      <span class="small-note" id="uploadStatus">Chưa có clip nào.</span>
+      <div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <button class="btn btn-sec" style="padding:4px 8px; font-size:11.5px;" onclick="toggleAllClipsSelection()">☑️ Tích/Bỏ hết</button>
+        <button class="btn btn-sec" style="padding:4px 8px; font-size:11.5px; border-color:#facc15; color:#fde047;" onclick="splitCheckedClipsToNewProduct()">📦 Tách clip đã tích thành SP mới</button>
+        <button class="btn btn-sec" style="padding:4px 8px; font-size:11.5px;" onclick="clearClips()">Xóa danh sách</button>
+      </div>
+    </div>
+
+    <div class="clip-list" id="clipList"></div>
+  </div>
+
+  <!-- COT 2: THE CHU, KICH BAN & GIONG BE -->
+  <div class="col">
+    <h2>
+      <span>2. Thẻ chữ xanh, Lời đọc &amp; Giọng bé</span>
+      <button class="btn btn-sec" style="padding:5px 10px; font-size:12px;" onclick="autoFillTemplate()">✍️ Mẫu nhanh</button>
+    </h2>
+
+    <div id="reviewAccordion" class="review-accordion"></div>
+    <div id="editorStandaloneHost">
+    <div id="productEditorContent">
+
+    <!-- NUT TU NGHE CLIP & TIM LOI DUNG CHUNG -->
+    <div class="card-box" style="border-color: rgba(20, 184, 166, 0.45); background: linear-gradient(180deg, rgba(20,184,166,0.10), rgba(26,35,51,0.9));">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:700; font-size:13.8px; color:var(--mint-light);">🧠 Tự nghe các clip để tìm Lời Dùng Chung &amp; viết Voice Affiliate</div>
+          <div class="small-note">Quét giọng tất cả clip nguồn → tìm câu mở/bài lời được nhiều kênh dùng nhất → tự viết lời đọc, thẻ xanh &amp; lọc bỏ quà/giá chưa kiểm chứng. (Hoặc để trống lời đọc rồi bấm Xuất cũng tự chạy!)</div>
+        </div>
+        <button class="btn btn-primary" style="font-size:13.5px; padding:10px 14px;" id="btnAnalyzeVoices" onclick="analyzeClipVoices()">
+          🧠 Nghe các Clip &amp; Soạn Kịch Bản
+        </button>
+      </div>
+      <div id="analyzeReport" style="display:none; flex-direction:column; gap:8px; margin-top:4px; border-top:1px solid var(--border); padding-top:8px;">
+        <div id="sharedBanner" style="font-size:12.8px; font-weight:600; color:#fde047;"></div>
+        <div id="hooksPicker" style="display:flex; flex-direction:column; gap:5px;"></div>
+        <div id="warningsBox" class="small-note" style="color:#fcd34d;"></div>
+        <details class="small-note">
+          <summary style="cursor:pointer; color:#93c5fd;">📜 Xem chi tiết lời thoại đã nghe được từ từng clip nguồn</summary>
+          <div id="transcriptsDump" style="margin-top:6px; max-height:150px; overflow-y:auto; white-space:pre-wrap; background:#090d14; padding:8px; border-radius:6px;"></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- San pham -->
+    <div class="card-box">
+      <div class="row2">
+        <div>
+          <label>Tên sản phẩm (bỏ trống sẽ tự nhận diện từ clip)</label>
+          <input type="text" id="productName" placeholder="VD: Tắc gừng mật ong đường phèn">
+        </div>
+        <div>
+        <div>
+          <label>
+            <span>🔑 Gemini AI viết lời: <span id="keyStatus" style="font-weight:600;"></span></span>
+            <a href="javascript:void(0)" onclick="toggleKeyEditor()" style="color:#60a5fa; text-decoration:none; font-size:12px;">⚙️ Đổi key</a>
+          </label>
+          <div id="keyEditorBox" style="display:none; gap:6px; margin-top:4px;">
+            <input type="password" id="geminiKey" placeholder="Dán key mới vào đây rồi bấm Lưu">
+            <button class="btn btn-sec" style="padding:6px 10px; white-space:nowrap;" onclick="saveGeminiKey()">💾 Lưu mặc định</button>
+            <button class="btn btn-sec" style="padding:6px 9px;" title="Xóa key đã lưu" onclick="clearGeminiKey()">🗑️</button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <input type="hidden" id="productHint" value="">
+    </div>
+
+    <!-- The chu -->
+    <div class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13.5px; color:var(--mint-light);">💚 Nội dung Thẻ chữ trên khung xanh</strong>
+        <label style="margin:0; gap:6px; align-items:center; cursor:pointer;">
+          <input type="checkbox" id="upperCheck" checked> Tiêu đề IN HOA
+        </label>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Dòng tiêu đề 1 <span id="c1Count">0/28</span></label>
+          <input type="text" id="dong1" placeholder="VD: TRỜI TRỞ LẠNH DỄ RÁT CỔ?" oninput="updateCounts()">
+        </div>
+        <div>
+          <label>Dòng tiêu đề 2 <span id="c2Count">0/28</span></label>
+          <input type="text" id="dong2" placeholder="VD: CÓ NGAY TẮC GỪNG MẬT ONG!" oninput="updateCounts()">
+        </div>
+      </div>
+      <div>
+        <label>Mô tả thẻ xanh (3–6 dòng, dùng Enter để ngắt dòng chủ động)</label>
+        <textarea id="mota" rows="3" placeholder="Tắc tươi, gừng ấm, mật ong và đường phèn sên cô đặc vàng óng. Pha nước ấm dịu cổ họng hay thêm đá giải khát đều ngon mê ly. Chi tiết ở giỏ hàng góc trái nha mấy bà!"></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-sec" onclick="previewCard()">👁️ Xem trước Khung mờ &amp; Thẻ chữ</button>
+      </div>
+    </div>
+
+    <!-- Loi doc & Giong be -->
+    <div class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13.5px; color:var(--mint-light);">🎀 Lời đọc &amp; Giọng nói tự động</strong>
+        <span class="small-note" id="wordStats">0 chữ (~0 giây)</span>
+      </div>
+      <textarea id="scriptText" rows="6" oninput="updateWordStats()" placeholder="Dán lời đọc vào đây. Xuống dòng để chuyển ý, dùng / để nghỉ nhẹ và // để nghỉ rõ. Dấu ? ! ... sẽ tự tạo ngữ điệu phù hợp."></textarea>
+      <div class="small-note" style="margin-top:5px;">✨ Voice cảm xúc tự động: xuống dòng = chuyển ý · / = nghỉ nhẹ · // = nghỉ rõ · ? ! ... = đổi ngữ điệu</div>
+
+      <div class="row2">
+        <div>
+          <label>Chọn giọng đọc</label>
+          <select id="voiceMode" onchange="toggleCustomVoice()">
+            <option value="truc-ly-thanh" selected>🎙️ VieNeu Trúc Ly — Bản Thanh (+6% tông, x1.15)</option>
+            <option value="giong-be">🎀 Giọng bé (Chuẩn CapCut — Cao, nhanh, liền hơi)</option>
+            <option value="nu-nhanh">👩 Giọng nữ trẻ sôi nổi</option>
+            <option value="nu-vua">👩 Giọng nữ vừa tự nhiên</option>
+            <option value="custom">🎙️ Tải file giọng có sẵn (.mp3/.wav)</option>
+            <option value="mute">🔇 Không tiếng (tự lồng sau)</option>
+          </select>
+        </div>
+        <div>
+          <label>Độ rõ của lời đọc</label>
+          <select id="voiceClarityMode">
+            <option value="clear" selected>🔎 Rõ chữ — dễ nghe nhất</option>
+            <option value="balanced">⚖️ Cân bằng — rõ và nhanh</option>
+            <option value="fast">⚡ Nhanh TikTok — nhịp cũ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label>Tốc độ giọng đọc (mọi giọng AI)</label>
+          <select id="voiceSpeed" onchange="updateWordStats()">
+            <option value="1.0">1.0× — Chuẩn mặc định</option>
+            <option value="1.1">1.1× — Hơi nhanh</option>
+            <option value="1.15">1.15× — Nhanh gọn</option>
+            <option value="1.2" selected>1.2× — Nhanh cuốn TikTok</option>
+          </select>
+        </div>
+        <div>
+          <label>Nhịp cắt cảnh</label>
+          <select id="paceMode">
+            <option value="nhanh" selected>⚡ Nhanh cuốn mắt (~1,2s/cảnh — Chuẩn mẫu)</option>
+            <option value="vua">🎬 Vừa dễ nhìn (~1,8s/cảnh)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="customVoiceBox" style="display:none;">
+        <label>Chọn file giọng của bạn (.mp3 / .wav)</label>
+        <input type="file" id="voiceFileInput" accept="audio/*" onchange="uploadSingleAudio('voice')">
+        <div class="small-note" id="customVoiceInfo"></div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-sec" onclick="previewVoice()" id="btnPreviewVoice">🔊 Nghe thử Giọng bé</button>
+        <audio id="voicePlayer" controls style="height:34px; flex:1; display:none;"></audio>
+      </div>
+    </div>
+
+    <!-- Nhac nen -->
+    <div class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <label style="margin:0; gap:7px; align-items:center; cursor:pointer;">
+          <input type="checkbox" id="useBgm"> 🎵 Ghép nhạc nền TikTok (mặc định tắt để chọn nhạc trend khi đăng)
+        </label>
+        <button class="btn btn-sec" style="padding:3px 8px; font-size:11.5px;" onclick="randomBgmStart()">🎲 Đổi đoạn nhạc ngẫu nhiên</button>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Âm lượng nhạc nền dưới giọng: <span id="bgmVolLabel">12%</span> (tự né voice)</label>
+          <input type="range" id="bgmVol" min="0" max="25" value="12" style="width:100%;" oninput="document.getElementById('bgmVolLabel').textContent=this.value+'%'">
+        </div>
+        <div>
+          <label>Lấy nhạc từ giây thứ (0–600s)</label>
+          <input type="number" id="bgmStart" value="0" min="0" max="600" step="5">
+        </div>
+      </div>
+    </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- COT 3: MAN HINH 9:16 & XUAT VIDEO -->
+  <div class="col">
+    <h2>
+      <span>3. Xem trước 9:16 &amp; Tải MP4</span>
+      <span class="badge">1080×1920 · 30fps</span>
+    </h2>
+
+    <div class="phone-stage" id="phoneStage">
+      <img id="previewImg" src="/api/khung" alt="Khung mẫu">
+      <video id="resultVideo" controls playsinline style="display:none;"></video>
+    </div>
+
+    <button class="btn btn-primary" id="btnRender" onclick="startRender()">
+      🎬 TẠO VIDEO RIÊNG SẢN PHẨM NÀY
+    </button>
+
+    <button class="btn btn-sec" id="btnBatchRender" onclick="startBatchRender()" style="border-color:#2dd4bf; color:#5eead4; font-weight:800;">
+      🎞️ TẠO VIDEO HÀNG LOẠT
+    </button>
+    <div class="small-note" id="batchRenderSummary" style="display:none; color:#5eead4;"></div>
+
+    <label style="margin:0; gap:7px; align-items:center; justify-content:flex-start; cursor:pointer; font-weight:500; color:#94a3b8;">
+      <input type="checkbox" id="autoCleanClips" checked> 🧹 Chỉ xóa clip nguồn sau khi bấm <b>Tải video MP4 về máy</b> hoặc bấm dấu <b>×</b> xóa sản phẩm
+    </label>
+
+    <label class="checkbox-row" style="margin-bottom:10px;">
+      <input type="checkbox" id="allowProductFace">
+      Cho phép hiện mặt để thấy sản phẩm (mũ, kính, phụ kiện)
+    </label>
+    <div class="progress-wrap" id="progressWrap">
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:600;">
+        <span id="stepLabel">Đang chuẩn bị...</span>
+        <span id="pctLabel">0%</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+      <button type="button" class="btn" id="cancelJobBtn" style="display:none" onclick="cancelActiveJob()">Hủy tác vụ</button>
+    </div>
+
+    <div id="resultActions" style="display:none; flex-direction:column; gap:9px;">
+      <a id="downloadLink" class="btn btn-dl" href="#" download onclick="onDownloadVideoClick()">⬇️ TẢI VIDEO MP4 VỀ MÁY</a>
+      <button type="button" class="btn btn-sec" id="btnReRender" style="border-color:#facc15; color:#fde047; font-weight:700;" onclick="startRender()">🔄 TẠO LẠI VIDEO NÀY (sau khi chỉnh)</button>
+      <div class="small-note" id="savedPathNote" style="word-break:break-all;"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sec" style="flex:1;" onclick="copyText('scriptText', 'Lời đọc')">📋 Copy Lời đọc</button>
+        <button class="btn btn-sec" style="flex:1;" onclick="copyCaption()">🏷️ Copy Chú thích + Tag</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function makeSessionId() {
+  return Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+}
+
+let sessionId = '';
+try {
+  sessionId = sessionStorage.getItem('rn_session_id') || '';
+} catch (e) {}
+if (!sessionId || !/^[a-zA-Z0-9_-]{4,32}$/.test(sessionId)) {
+  sessionId = makeSessionId();
+  try { sessionStorage.setItem('rn_session_id', sessionId); } catch (e) {}
+}
+
+function rotateSessionId() {
+  sessionId = makeSessionId();
+  try { sessionStorage.setItem('rn_session_id', sessionId); } catch (e) {}
+}
+
+let clips = [];
+let customVoicePath = '';
+let lastCaption = '';
+let currentHooks = [];
+
+const BATCH_STORAGE_KEY = 'rn_batch_queue_v1';
+const ACTIVE_BATCH_IDX_KEY = 'rn_active_batch_idx_v1';
+const STANDALONE_DRAFT_KEY = 'rn_standalone_draft_v1';
+let batchRunning = false;
+let batchRenderRunning = false;
+let batchItems = [];
+let activeBatchReviewIdx = null;
+
+function newBatchItem() {
+  return { id: makeSessionId(), session_id: makeSessionId(), name: '', status: 'empty', clip_count: 0, job_id: '', message: 'Chưa chọn clip.' };
+}
+
+function saveActiveBatchIdx() {
+  try {
+    if (activeBatchReviewIdx === null || activeBatchReviewIdx === undefined) {
+      localStorage.removeItem(ACTIVE_BATCH_IDX_KEY);
+    } else {
+      localStorage.setItem(ACTIVE_BATCH_IDX_KEY, String(activeBatchReviewIdx));
+    }
+  } catch (e) {}
+}
+
+function loadSavedActiveBatchIdx() {
+  try {
+    const raw = localStorage.getItem(ACTIVE_BATCH_IDX_KEY);
+    if (raw === null || raw === '') return null;
+    const n = Number(raw);
+    return Number.isInteger(n) && n >= 0 ? n : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function loadBatchQueue() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(BATCH_STORAGE_KEY) || '[]');
+    if (Array.isArray(saved)) batchItems = saved.slice(0, 10);
+  } catch (e) {}
+  batchItems = batchItems.map(item => ({
+    ...newBatchItem(), ...item,
+    status: item.status === 'uploading' ? (item.clip_count ? 'ready' : 'empty') : item.status,
+  }));
+  // Ban cu tao san 10 dong trong. Chi giu cac dong dang dung va mot dong mac dinh.
+  while (batchItems.length > 1) {
+    const last = batchItems[batchItems.length - 1];
+    if (last.clip_count > 0 || last.name || last.status !== 'empty') break;
+    batchItems.pop();
+  }
+  if (!batchItems.length) batchItems.push(newBatchItem());
+  saveBatchQueue();
+  renderBatchRows();
+}
+
+function addBatchItem() {
+  if (batchItems.length >= 10) return;
+  batchItems.push(newBatchItem());
+  saveBatchQueue();
+  renderBatchRows();
+}
+
+function removeBatchItem(idx) {
+  const item = batchItems[idx];
+  if (!item || batchItems.length <= 1) return;
+  if (item.status === 'running' || item.status === 'uploading' || item.status === 'rendering') {
+    alert('Sản phẩm này đang chạy xử lý, chưa thể xóa lúc này.');
+    return;
+  }
+  const removedSid = item.session_id;
+  if (removedSid) {
+    fetchJson('/api/clear-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: removedSid }),
+    }, 15000).catch(() => {});
+  }
+  batchItems.splice(idx, 1);
+  if (activeBatchReviewIdx === idx) {
+    activeBatchReviewIdx = null;
+    if (sessionId === removedSid) {
+      resetSessionClientState(true);
+    }
+  } else if (activeBatchReviewIdx !== null && activeBatchReviewIdx > idx) {
+    activeBatchReviewIdx -= 1;
+  }
+  saveActiveBatchIdx();
+  saveBatchQueue();
+  renderBatchRows();
+}
+
+function onDownloadVideoClick() {
+  const autoClean = document.getElementById('autoCleanClips');
+  if (!autoClean || !autoClean.checked) return;
+  const sidToClean = sessionId;
+  if (!sidToClean) return;
+  // Cho 1.2s de trinh duyet bat dau tai file MP4 truoc khi don clip nguon cua phien nay
+  setTimeout(async () => {
+    try {
+      const { data } = await fetchJson('/api/clear-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sidToClean }),
+      }, 15000);
+      if (data && data.ok) {
+        if (sessionId === sidToClean) {
+          clips = [];
+          renderClips();
+          document.getElementById('uploadStatus').textContent = '🧹 Đã tải video về máy & dọn sạch clip nguồn của sản phẩm này.';
+        }
+        const bIdx = batchItems.findIndex(x => x.session_id === sidToClean);
+        if (bIdx >= 0) {
+          batchItems[bIdx].clip_count = 0;
+          batchItems[bIdx].status = 'rendered';
+          batchItems[bIdx].message = '✅ Đã tải video về máy & dọn sạch clip nguồn.';
+          saveBatchQueue();
+          renderBatchRows();
+        }
+      }
+    } catch (e) {}
+  }, 1200);
+}
+
+function renameBatchItem(idx, newName, source = '') {
+  const item = batchItems[idx];
+  if (!item) return;
+  const cleaned = String(newName ?? '').trim();
+  item.name = cleaned;
+  if (item.draft) item.draft.product_name = cleaned;
+  saveBatchQueue();
+
+  if (source !== 'batch_input') {
+    const inp = document.querySelector(`#batchRows .batch-row[data-batch-idx="${idx}"] input[type="text"]`);
+    if (inp && inp.value !== cleaned) inp.value = cleaned;
+  }
+  if (source !== 'editor_input' && activeBatchReviewIdx === idx) {
+    const pn = document.getElementById('productName');
+    if (pn && pn.value !== cleaned) pn.value = cleaned;
+  }
+  const titleEl = document.querySelector(`#reviewAccordion .review-item[data-batch-idx="${idx}"] .review-title`);
+  if (titleEl) {
+    titleEl.textContent = `${idx + 1}. ${cleaned || `Sản phẩm ${idx + 1}`}`;
+  }
+}
+
+function promptRenameBatchItem(idx, ev) {
+  if (ev) ev.stopPropagation();
+  const item = batchItems[idx];
+  if (!item) return;
+  const next = prompt('Nhập tên sản phẩm mới (để trống nếu muốn AI tự nhận diện):', item.name || '');
+  if (next === null) return;
+  renameBatchItem(idx, next, 'prompt');
+}
+
+function updateBatchRowStatus(idx) {
+  const item = batchItems[idx];
+  if (!item) return;
+  const statusEl = document.querySelector(`#batchRows .batch-row[data-batch-idx="${idx}"] .batch-status`);
+  if (statusEl) {
+    statusEl.className = `batch-status ${batchStatusClass(item.status)}`;
+    statusEl.textContent = item.message || 'Chưa chọn clip.';
+    if (item.status === 'done' || item.status === 'rendered') {
+      const open = document.createElement('button');
+      open.className = 'btn btn-sec';
+      open.style.cssText = 'margin-left:7px; padding:3px 7px; font-size:10.5px;';
+      open.textContent = item.status === 'rendered' ? '🔄 Mở / Tạo lại' : 'Mở để duyệt';
+      open.addEventListener('click', () => openBatchItem(idx));
+      statusEl.appendChild(open);
+    }
+  }
+  const metaEl = document.querySelector(`#reviewAccordion .review-item[data-batch-idx="${idx}"] .review-meta`);
+  if (metaEl) {
+    metaEl.textContent = `${item.clip_count || 0} clip · ${batchReviewStatus(item)}`;
+  }
+}
+
+function batchReviewStatus(item) {
+  if (item.status === 'rendering') return '⏳ Đang tạo video';
+  if (item.status === 'rendered') return '🎬 Đã tạo video';
+  if (item.status === 'done') return '✅ Chờ duyệt';
+  if (item.status === 'running') return '⏳ Đang phân tích';
+  if (item.status === 'uploading') return '⏳ Đang tải';
+  if (item.status === 'error') return '❌ Có lỗi';
+  if (item.status === 'ready') return '⚪ Sẵn sàng';
+  return '⚪ Chưa có clip';
+}
+
+function collectEditorDraft() {
+  return {
+    product_name: document.getElementById('productName').value,
+    dong1: document.getElementById('dong1').value,
+    dong2: document.getElementById('dong2').value,
+    mota: document.getElementById('mota').value,
+    script: document.getElementById('scriptText').value,
+    upper: document.getElementById('upperCheck').checked,
+  };
+}
+
+function saveActiveReviewDraft() {
+  const draft = collectEditorDraft();
+  if (activeBatchReviewIdx !== null && batchItems[activeBatchReviewIdx]) {
+    batchItems[activeBatchReviewIdx].draft = draft;
+    saveBatchQueue();
+  } else {
+    try { localStorage.setItem(STANDALONE_DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+  }
+}
+
+function applyEditorDraft(draft) {
+  if (!draft) return;
+  document.getElementById('productName').value = draft.product_name || '';
+  document.getElementById('dong1').value = draft.dong1 || '';
+  document.getElementById('dong2').value = draft.dong2 || '';
+  document.getElementById('mota').value = draft.mota || '';
+  document.getElementById('scriptText').value = draft.script || '';
+  if (typeof draft.upper === 'boolean') document.getElementById('upperCheck').checked = draft.upper;
+  updateCounts();
+  updateWordStats();
+}
+
+function renderReviewAccordion() {
+  const box = document.getElementById('reviewAccordion');
+  const editor = document.getElementById('productEditorContent');
+  const standalone = document.getElementById('editorStandaloneHost');
+  if (!box || !editor || !standalone) return;
+
+  const reviewable = batchItems.map((item, idx) => ({ item, idx }))
+    .filter(x => x.item.clip_count > 0 || x.item.name || x.item.status !== 'empty');
+  // Giu form song khi dung lai danh sach accordion, sau do chen vao muc dang mo.
+  if (editor.parentElement !== standalone) standalone.appendChild(editor);
+  box.textContent = '';
+
+  if (!reviewable.length) {
+    activeBatchReviewIdx = null;
+    standalone.style.display = '';
+    if (editor.parentElement !== standalone) standalone.appendChild(editor);
+    return;
+  }
+
+  standalone.style.display = 'none';
+  reviewable.forEach(({ item, idx }) => {
+    const card = document.createElement('div');
+    const active = activeBatchReviewIdx === idx;
+    card.className = `review-item${active ? ' active' : ''}`;
+    card.dataset.batchIdx = String(idx);
+
+    const head = document.createElement('div');
+    head.className = 'review-head';
+    head.setAttribute('role', 'button');
+    head.setAttribute('aria-expanded', active ? 'true' : 'false');
+
+    const arrow = document.createElement('span');
+    arrow.className = 'review-arrow';
+    arrow.textContent = '›';
+    const title = document.createElement('span');
+    title.className = 'review-title';
+    title.textContent = `${idx + 1}. ${item.name || `Sản phẩm ${idx + 1}`}`;
+    const renameBtn = document.createElement('button');
+    renameBtn.type = 'button';
+    renameBtn.className = 'review-rename-btn';
+    renameBtn.title = 'Đổi tên sản phẩm';
+    renameBtn.textContent = '✏️ Đổi tên';
+    renameBtn.addEventListener('click', ev => promptRenameBatchItem(idx, ev));
+    const meta = document.createElement('span');
+    meta.className = 'review-meta';
+    meta.textContent = `${item.clip_count || 0} clip · ${batchReviewStatus(item)}`;
+    head.append(arrow, title, renameBtn, meta);
+
+    const body = document.createElement('div');
+    body.className = 'review-body';
+    body.style.display = active ? '' : 'none';
+    if (active) body.appendChild(editor);
+
+    head.addEventListener('click', async () => {
+      if (activeBatchReviewIdx === idx) {
+        saveActiveReviewDraft();
+        activeBatchReviewIdx = null;
+        saveActiveBatchIdx();
+        renderReviewAccordion();
+        return;
+      }
+      // Cho phep mo xem/sua san pham khac trong khi hang doi van dang chay.
+      if (isHeavyBusy() && !batchRunning && item.status !== 'done') return;
+      await openBatchItem(idx);
+    });
+    card.append(head, body);
+    box.appendChild(card);
+  });
+}
+
+function saveBatchQueue() {
+  try { localStorage.setItem(BATCH_STORAGE_KEY, JSON.stringify(batchItems)); } catch (e) {}
+}
+
+function batchStatusClass(status) {
+  if (status === 'done' || status === 'rendered') return 'done';
+  if (status === 'running' || status === 'uploading') return 'running';
+  if (status === 'error') return 'error';
+  if (status === 'ready') return 'ready';
+  return '';
+}
+
+function renderBatchRows() {
+  const box = document.getElementById('batchRows');
+  if (!box) return;
+  box.textContent = '';
+  batchItems.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'batch-row';
+    row.dataset.batchIdx = String(idx);
+    const itemBusy = item.status === 'running' || item.status === 'uploading' || item.status === 'rendering';
+
+    const num = document.createElement('b');
+    num.textContent = String(idx + 1);
+    num.style.cssText = 'font-size:12px; color:#94a3b8; text-align:center;';
+
+    const name = document.createElement('input');
+    name.type = 'text';
+    name.placeholder = `Tên sản phẩm ${idx + 1}`;
+    name.value = item.name || '';
+    name.title = 'Có thể sửa tên sản phẩm bất cứ lúc nào';
+    name.addEventListener('input', () => { renameBatchItem(idx, name.value, 'batch_input'); });
+
+    const pick = document.createElement('label');
+    pick.className = 'btn btn-sec batch-file';
+    pick.textContent = item.clip_count ? 'Thêm clip' : 'Chọn clip';
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.multiple = true;
+    inp.accept = 'video/*';
+    inp.disabled = itemBusy;
+    inp.addEventListener('change', () => {
+      const selected = Array.from(inp.files || []);
+      inp.value = '';
+      if (selected.length) uploadBatchFiles(idx, selected);
+    });
+    pick.appendChild(inp);
+
+    const status = document.createElement('div');
+    status.className = `batch-status ${batchStatusClass(item.status)}`;
+    status.appendChild(document.createTextNode(item.message || 'Chưa chọn clip.'));
+    if (item.status === 'done' || item.status === 'rendered') {
+      const open = document.createElement('button');
+      open.className = 'btn btn-sec';
+      open.style.cssText = 'margin-left:7px; padding:3px 7px; font-size:10.5px;';
+      open.textContent = item.status === 'rendered' ? '🔄 Mở / Tạo lại' : 'Mở để duyệt';
+      open.addEventListener('click', () => openBatchItem(idx));
+      status.appendChild(open);
+    }
+
+    const linkBtn = document.createElement('button');
+    linkBtn.className = 'btn btn-sec';
+    linkBtn.style.cssText = 'padding:5px 0; font-size:11.5px;';
+    linkBtn.title = 'Dán link TikTok tải thẳng vào sản phẩm này';
+    linkBtn.textContent = '🔗';
+    linkBtn.disabled = itemBusy;
+    linkBtn.addEventListener('click', () => promptBatchTiktokLinks(idx));
+
+    const remove = document.createElement('button');
+    remove.className = 'btn btn-sec';
+    remove.style.cssText = 'padding:5px 0; font-size:12px;';
+    remove.title = 'Bỏ sản phẩm này khỏi hàng đợi';
+    remove.textContent = '×';
+    remove.disabled = itemBusy || batchItems.length <= 1;
+    remove.addEventListener('click', () => removeBatchItem(idx));
+
+    row.appendChild(num);
+    row.appendChild(name);
+    row.appendChild(pick);
+    row.appendChild(linkBtn);
+    row.appendChild(remove);
+    row.appendChild(status);
+    box.appendChild(row);
+  });
+  const addButton = document.getElementById('btnAddBatch');
+  if (addButton) addButton.disabled = batchItems.length >= 10;
+  renderReviewAccordion();
+}
+
+async function uploadBatchFiles(idx, files) {
+  if (!files.length) return;
+  const item = batchItems[idx];
+  if (!item || item.status === 'running' || item.status === 'uploading' || item.status === 'rendering') return;
+  item.status = 'uploading';
+  item.message = `Đang tải ${files.length} clip lên máy...`;
+  saveBatchQueue();
+  renderBatchRows();
+
+  const fd = new FormData();
+  fd.append('session_id', item.session_id);
+  fd.append('kind', 'clips');
+  files.forEach(f => fd.append('files', f));
+  try {
+    const { data } = await fetchJson('/api/upload', { method: 'POST', body: fd }, 600000);
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Tải clip thất bại');
+    item.session_id = data.session_id || item.session_id;
+    item.clip_count += (data.items || []).length;
+    item.status = item.clip_count ? 'ready' : 'error';
+    item.message = item.clip_count ? `Đã tải ${item.clip_count} clip · sẵn sàng phân tích.` : 'Không có clip hợp lệ.';
+  } catch (err) {
+    item.status = item.clip_count ? 'ready' : 'error';
+    item.message = `Lỗi tải clip: ${err.message || err}`;
+  }
+  saveBatchQueue();
+  renderBatchRows();
+}
+
+async function waitForBatchJob(jobId, itemId) {
+  let connectionErrors = 0;
+  while (true) {
+    try {
+      const { data: job } = await fetchJson(`/api/job/${encodeURIComponent(jobId)}`, {}, 20000);
+      connectionErrors = 0;
+      const idx = batchItems.findIndex(x => x.id === itemId);
+      if (idx >= 0) {
+        batchItems[idx].message = `${job.step || 'Đang phân tích...'} (${job.progress || 0}%)`;
+        saveBatchQueue();
+        updateBatchRowStatus(idx);
+      }
+      if (job.status === 'done') return job.result || null;
+      if (job.status === 'error' || job.status === 'cancelled' || job.status === 'not_found') {
+        throw new Error(job.step || 'Tác vụ phân tích không hoàn tất.');
+      }
+      await new Promise(resolve => setTimeout(resolve, 1200));
+    } catch (err) {
+      connectionErrors += 1;
+      if (connectionErrors > 8 || !/fetch|kết nối|thời gian/i.test(String(err.message || err))) throw err;
+      await new Promise(resolve => setTimeout(resolve, 1800));
+    }
+  }
+}
+
+function findNextPendingBatchIndex() {
+  return batchItems.findIndex(item =>
+    item.clip_count > 0 && (item.status === 'ready' || item.status === 'error')
+  );
+}
+
+async function processBatchQueueLoop(resumeIdx = -1, resumeJobId = '') {
+  batchRunning = true;
+  busyAction = 'batch';
+  setHeavyUiState('analyze', true);
+  const summary = document.getElementById('batchSummary');
+  const button = document.getElementById('btnRunBatch');
+  button.disabled = true;
+  button.textContent = '⏳ Đang phân tích... (SP mới tự nối hàng)';
+  renderBatchRows();
+
+  let doneCount = 0;
+  let currentResumeIdx = resumeIdx;
+  let currentResumeJobId = resumeJobId;
+
+  while (true) {
+    let idx = -1;
+    let existingJobId = '';
+    if (currentResumeIdx >= 0 && currentResumeJobId && batchItems[currentResumeIdx]) {
+      idx = currentResumeIdx;
+      existingJobId = currentResumeJobId;
+      currentResumeIdx = -1;
+      currentResumeJobId = '';
+    } else {
+      idx = findNextPendingBatchIndex();
+    }
+    if (idx < 0) break;
+
+    const item = batchItems[idx];
+    const itemId = item.id;
+    doneCount += 1;
+    const totalPending = batchItems.filter(it => it.clip_count > 0 && it.status !== 'done' && it.status !== 'rendered').length;
+    summary.textContent = `Đang xử lý (${doneCount}/${Math.max(doneCount, totalPending)}): ${item.name || `Sản phẩm ${idx + 1}`}`;
+    item.status = 'running';
+    if (!existingJobId) {
+      item.message = 'Đang chuẩn bị clip để phân tích...';
+    }
+    saveBatchQueue();
+    renderBatchRows();
+
+    try {
+      let jobId = existingJobId;
+      if (!jobId) {
+        const { data: session } = await fetchJson(`/api/session/${encodeURIComponent(item.session_id)}`, {}, 20000);
+        const itemClips = (session && Array.isArray(session.clips)) ? session.clips : [];
+        if (!itemClips.length) throw new Error('Không tìm thấy clip đã tải của sản phẩm này.');
+        const cleanProductName = /^https?:\/\//i.test((item.name || '').trim()) ? '' : (item.name || '');
+        const { data, status } = await fetchJson('/api/analyze-voices', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            session_id: item.session_id,
+            allow_product_face: document.getElementById('allowProductFace').checked,
+            clips: itemClips,
+            product_name: cleanProductName,
+            gemini_api_key: document.getElementById('geminiKey').value,
+          }),
+        }, 30000);
+        if (!data || !data.ok) throw new Error((data && data.error) || `Không bắt đầu được phân tích (HTTP ${status}).`);
+        jobId = data.job_id;
+      }
+      item.job_id = jobId;
+      saveBatchQueue();
+
+      const result = await waitForBatchJob(jobId, itemId);
+      const curIdx = batchItems.findIndex(x => x.id === itemId);
+      if (curIdx >= 0) {
+        const curItem = batchItems[curIdx];
+        if (result && result.product_name && (!curItem.name || /^https?:\/\//i.test(curItem.name.trim()))) {
+          curItem.name = result.product_name;
+        }
+        curItem.job_id = '';
+        curItem.status = 'done';
+        curItem.message = `✅ Đã phân tích xong ${curItem.clip_count} clip · chờ bạn duyệt.`;
+        if (activeBatchReviewIdx === curIdx && result) {
+          applyAnalysisResult(result, false);
+          if (curItem.draft) applyEditorDraft(curItem.draft);
+        }
+      }
+    } catch (err) {
+      const curIdx = batchItems.findIndex(x => x.id === itemId);
+      if (curIdx >= 0) {
+        batchItems[curIdx].job_id = '';
+        batchItems[curIdx].status = 'error';
+        batchItems[curIdx].message = `❌ ${err.message || err}`;
+      }
+    }
+    saveBatchQueue();
+    renderBatchRows();
+  }
+
+  batchRunning = false;
+  busyAction = '';
+  setHeavyUiState('', false);
+  button.disabled = false;
+  button.textContent = '▶ Phân tích tất cả';
+  summary.textContent = 'Đã chạy xong hàng đợi. Mở từng sản phẩm để duyệt rồi tạo video như bình thường.';
+  renderBatchRows();
+}
+
+async function runBatchAnalysis() {
+  if (batchRunning || isHeavyBusy()) {
+    alert('Studio đang xử lý một tác vụ khác. Các sản phẩm bạn vừa thêm sẽ tự động chạy nối tiếp ngay khi sản phẩm hiện tại xong.');
+    return;
+  }
+  const hasPending = findNextPendingBatchIndex() >= 0;
+  if (!hasPending) {
+    alert('Hãy chọn clip cho ít nhất một sản phẩm trước.');
+    return;
+  }
+  await processBatchQueueLoop();
+}
+
+async function openBatchItem(idx, opts = {}) {
+  const item = batchItems[idx];
+  if (!item) return;
+  if (isHeavyBusy() && !batchRunning && item.status !== 'done' && !opts.force) return;
+  try {
+    if (!opts.skipSaveCurrent) saveActiveReviewDraft();
+    const { data } = await fetchJson(`/api/session/${encodeURIComponent(item.session_id)}`, {}, 20000);
+    if (!data || !data.ok) throw new Error('Không tải được dữ liệu sản phẩm.');
+    sessionId = item.session_id;
+    try { sessionStorage.setItem('rn_session_id', sessionId); } catch (e) {}
+    clips = Array.isArray(data.clips) ? data.clips : [];
+    customVoicePath = '';
+    renderClips();
+    document.getElementById('uploadStatus').textContent = `Đang duyệt ${item.name || `Sản phẩm ${idx + 1}`} · ${clips.length} clip nguồn.`;
+    document.getElementById('productName').value = item.name || data.product_name || '';
+    if (data.analysis_result) applyAnalysisResult(data.analysis_result, false);
+    if (item.draft) applyEditorDraft(item.draft);
+    activeBatchReviewIdx = idx;
+    saveActiveBatchIdx();
+    renderReviewAccordion();
+    if (!opts.keepBatchOpen) document.getElementById('batchBox').open = false;
+  } catch (err) {
+    if (!opts.silent) alert(err.message || err);
+  }
+}
+
+// Dong bo trang thai tac vu & quan ly duy nhat 1 vong polling
+let busyAction = ''; // '', 'upload', 'analyze', 'render', 'preview_voice', 'preview_card'
+let pollTimer = null;
+let activePollJobId = '';
+let activePollKind = '';
+let pollErrorStreak = 0;
+
+function isHeavyBusy() {
+  return busyAction === 'upload' || busyAction === 'analyze' || busyAction === 'render' || busyAction === 'batch';
+}
+
+function stopPolling() {
+  if (pollTimer !== null) {
+    clearTimeout(pollTimer);
+    pollTimer = null;
+  }
+  activePollJobId = '';
+  activePollKind = '';
+  pollErrorStreak = 0;
+}
+
+async function fetchJson(url, options = {}, timeoutMs = 120000) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const resp = await fetch(url, { ...options, signal: ctrl.signal });
+    const raw = await resp.text();
+    let data = null;
+    try {
+      data = raw ? JSON.parse(raw) : {};
+    } catch (parseErr) {
+      throw new Error(`Phản hồi từ máy chủ không đúng định dạng (HTTP ${resp.status}).`);
+    }
+    if (!resp.ok && data && !('ok' in data)) {
+      data.ok = false;
+    }
+    return { status: resp.status, okHttp: resp.ok, data };
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      throw new Error('Yêu cầu quá thời gian chờ phản hồi từ máy chủ.');
+    }
+    throw err;
+  } finally {
+    clearTimeout(tid);
+  }
+}
+
+function releaseAudioPlayer() {
+  const player = document.getElementById('voicePlayer');
+  if (!player) return;
+  try { player.pause(); } catch (e) {}
+  player.removeAttribute('src');
+  try { player.load(); } catch (e) {}
+  player.style.display = 'none';
+}
+
+function pauseResultVideo() {
+  const vid = document.getElementById('resultVideo');
+  if (!vid) return;
+  try { vid.pause(); } catch (e) {}
+}
+
+function resetSessionClientState(keepFinishedVideo = true) {
+  clips = [];
+  customVoicePath = '';
+  const vInp = document.getElementById('voiceFileInput');
+  if (vInp) vInp.value = '';
+  const vInfo = document.getElementById('customVoiceInfo');
+  if (vInfo) vInfo.textContent = '';
+  releaseAudioPlayer();
+
+  const vid = document.getElementById('resultVideo');
+  const img = document.getElementById('previewImg');
+  const showingVideo = vid && vid.style.display !== 'none' && vid.getAttribute('src');
+  if (!keepFinishedVideo && vid) {
+    pauseResultVideo();
+    vid.removeAttribute('src');
+    try { vid.load(); } catch (e) {}
+    vid.style.display = 'none';
+  }
+  if (!showingVideo && img) {
+    const curSrc = img.getAttribute('src') || '';
+    if (curSrc.startsWith('/proj/')) {
+      img.src = '/api/khung';
+    }
+    img.style.display = 'block';
+  }
+  rotateSessionId();
+  renderClips();
+}
+
+function updateCounts() {
+  const d1 = document.getElementById('dong1').value;
+  const d2 = document.getElementById('dong2').value;
+  const e1 = document.getElementById('c1Count');
+  const e2 = document.getElementById('c2Count');
+  e1.textContent = `${d1.length}/28`;
+  e2.textContent = `${d2.length}/28`;
+  e1.className = d1.length > 28 ? 'cnt-warn' : '';
+  e2.className = d2.length > 28 ? 'cnt-warn' : '';
+}
+
+const VOICE_UI_META = {
+  'truc-ly-thanh': { label: 'VieNeu Trúc Ly (Bản Thanh)', wps: 5.1 },
+  'giong-be': { label: 'Giọng bé', wps: 5.6 },
+  'nu-nhanh': { label: 'Giọng nữ trẻ', wps: 5.3 },
+  'nu-vua':   { label: 'Giọng nữ vừa', wps: 4.8 },
+  'custom':   { label: 'File giọng đã tải', wps: 5.0 },
+  'mute':     { label: 'Không tiếng', wps: 4.2 },
+};
+
+function getPreviewVoiceBtnLabel() {
+  const mode = document.getElementById('voiceMode').value;
+  const info = VOICE_UI_META[mode] || VOICE_UI_META['giong-be'];
+  return mode === 'mute' ? '🔇 Đang chọn Không tiếng' : `🔊 Nghe thử ${info.label}`;
+}
+
+function updateWordStats() {
+  const txt = document.getElementById('scriptText').value.trim();
+  const words = txt ? txt.split(/\s+/).length : 0;
+  const mode = document.getElementById('voiceMode').value;
+  const spdEl = document.getElementById('voiceSpeed');
+  const spd = spdEl ? (Number(spdEl.value) || 1.0) : 1.0;
+  const info = VOICE_UI_META[mode] || VOICE_UI_META['giong-be'];
+  const effWps = (mode === 'mute' || mode === 'custom') ? info.wps : (info.wps * spd);
+  const est = Math.round(words / effWps);
+  document.getElementById('wordStats').textContent = `${words} chữ (~${est} giây ${info.label}${spd !== 1 && mode !== 'mute' && mode !== 'custom' ? ` · ${spd}×` : ''})`;
+}
+
+function toggleCustomVoice() {
+  const mode = document.getElementById('voiceMode').value;
+  document.getElementById('customVoiceBox').style.display = mode === 'custom' ? 'block' : 'none';
+  releaseAudioPlayer();
+  const btn = document.getElementById('btnPreviewVoice');
+  if (btn && !previewVoicePending) {
+    btn.textContent = getPreviewVoiceBtnLabel();
+  }
+  updateWordStats();
+}
+
+function randomBgmStart() {
+  document.getElementById('bgmStart').value = Math.floor(Math.random() * 580);
+}
+
+// Drag & Drop upload
+const dz = document.getElementById('dropzone');
+const ci = document.getElementById('clipInput');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => {
+  e.preventDefault();
+  dz.classList.remove('drag');
+  if (e.dataTransfer.files.length) uploadClips(e.dataTransfer.files);
+});
+ci.addEventListener('change', () => {
+  const selected = Array.from(ci.files || []);
+  ci.value = '';
+  if (selected.length) uploadClips(selected);
+});
+
+async function promptBatchTiktokLinks(idx) {
+  const item = batchItems[idx];
+  if (!item || item.status === 'running' || item.status === 'uploading' || item.status === 'rendering') return;
+  const raw = prompt(`Dán các link TikTok cho "${item.name || `Sản phẩm ${idx + 1}`}" (cách nhau bằng dấu cách hoặc xuống dòng):`, '');
+  if (!raw || !raw.trim()) return;
+  item.status = 'uploading';
+  item.message = '⏳ Đang tải video từ link TikTok về máy...';
+  saveBatchQueue();
+  renderBatchRows();
+  try {
+    const { data } = await fetchJson('/api/download-tiktok', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: item.session_id, text: raw }),
+    }, 300000);
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Tải link TikTok thất bại');
+    item.session_id = data.session_id || item.session_id;
+    item.clip_count += (data.items || []).length;
+    item.status = item.clip_count ? 'ready' : 'error';
+    const failCount = Array.isArray(data.failed) ? data.failed.length : 0;
+    item.message = `Đã nạp ${item.clip_count} clip${failCount ? ` (${failCount} link lỗi)` : ''} · sẵn sàng phân tích.`;
+    if (activeBatchReviewIdx === idx) {
+      const existingPaths = new Set(clips.map(x => x.path));
+      for (const it of (data.items || [])) {
+        if (!existingPaths.has(it.path)) {
+          clips.push(it);
+          existingPaths.add(it.path);
+        }
+      }
+      renderClips();
+    }
+  } catch (err) {
+    item.status = item.clip_count ? 'ready' : 'error';
+    item.message = `❌ ${err.message || err}`;
+  }
+  saveBatchQueue();
+  renderBatchRows();
+}
+
+async function downloadTiktokUrls() {
+  const ta = document.getElementById('tiktokUrlsInput');
+  const nameInp = document.getElementById('tiktokNewProductName');
+  const btn = document.getElementById('btnDownloadTiktok');
+  const st = document.getElementById('tiktokDownloadStatus');
+  const raw = (ta.value || '').trim();
+  if (!raw) {
+    alert('Bạn hãy dán ít nhất 1 link TikTok vào ô trước nhé!');
+    return;
+  }
+
+  // Luon tao 1 san pham moi trong Hang doi (hoac dung o trong chua co clip), KHONG gop vao san pham cu
+  let targetIdx = batchItems.findIndex(it => it.clip_count === 0 && it.status === 'empty' && !it.name);
+  if (targetIdx < 0) {
+    if (batchItems.length >= 10) {
+      alert('Hàng đợi đã đạt tối đa 10 sản phẩm. Hãy xóa bớt 1 sản phẩm cũ trước khi thêm mới nhé!');
+      return;
+    }
+    batchItems.push(newBatchItem());
+    targetIdx = batchItems.length - 1;
+  }
+  const targetItem = batchItems[targetIdx];
+  const customName = nameInp ? nameInp.value.trim() : '';
+  if (customName) targetItem.name = customName;
+  const targetNum = targetIdx + 1;
+
+  targetItem.status = 'uploading';
+  targetItem.message = '⏳ Đang tải video từ link TikTok về máy...';
+  document.getElementById('batchBox').open = true;
+  saveBatchQueue();
+  renderBatchRows();
+
+  btn.disabled = true;
+  btn.textContent = `⏳ Đang tải cho Sản phẩm ${targetNum}...`;
+  st.textContent = `Đang tải video không logo từ TikTok vào Sản phẩm ${targetNum}...`;
+  try {
+    const { data } = await fetchJson('/api/download-tiktok', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: targetItem.session_id, text: raw }),
+    }, 300000);
+    if (!data || !data.ok) {
+      targetItem.status = targetItem.clip_count ? 'ready' : 'empty';
+      targetItem.message = `❌ ${(data && data.error) || 'Không tải được video TikTok.'}`;
+      saveBatchQueue();
+      renderBatchRows();
+      st.textContent = targetItem.message;
+      alert((data && data.error) || 'Không tải được video TikTok.');
+      return;
+    }
+    targetItem.session_id = data.session_id || targetItem.session_id;
+    const added = (data.items || []).length;
+    targetItem.clip_count += added;
+    targetItem.status = targetItem.clip_count ? 'ready' : 'error';
+    const failedList = Array.isArray(data.failed) ? data.failed : [];
+    const failCount = failedList.length;
+    targetItem.message = `Đã nạp ${targetItem.clip_count} clip${failCount ? ` (${failCount} link lỗi)` : ''} · sẵn sàng phân tích.`;
+    saveBatchQueue();
+    renderBatchRows();
+
+    const label = targetItem.name || `Sản phẩm ${targetNum}`;
+    st.textContent = `✅ Đã thêm ${label} (${added} clip mới)${failCount ? ` — còn ${failCount} link lỗi đã giữ lại trong ô` : ''}.`;
+    ta.value = failCount ? failedList.map(x => x.url).filter(Boolean).join('\n') : '';
+    if (nameInp && !failCount) nameInp.value = '';
+  } catch (err) {
+    targetItem.status = targetItem.clip_count ? 'ready' : 'empty';
+    targetItem.message = `❌ Lỗi tải TikTok: ${err.message || err}`;
+    saveBatchQueue();
+    renderBatchRows();
+    st.textContent = targetItem.message;
+    alert('Lỗi khi tải link TikTok: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⬇️ Tải & Thêm sản phẩm mới';
+  }
+}
+
+async function uploadClips(fileList) {
+  if (isHeavyBusy()) {
+    alert('Hệ thống đang xử lý tác vụ, vui lòng đợi xong rồi tải thêm clip nhé!');
+    return;
+  }
+  const filesArr = Array.from(fileList || []);
+  if (!filesArr.length) return;
+
+  busyAction = 'upload';
+  const st = document.getElementById('uploadStatus');
+  st.textContent = `Đang tải lên ${filesArr.length} clip...`;
+  const fd = new FormData();
+  fd.append('session_id', sessionId);
+  fd.append('kind', 'clips');
+  for (const f of filesArr) fd.append('files', f);
+
+  try {
+    const { data } = await fetchJson('/api/upload', { method: 'POST', body: fd }, 300000);
+    if (!data || !data.ok) {
+      st.textContent = clips.length ? `Đã sẵn sàng ${clips.length} clip nguồn.` : 'Tải clip thất bại.';
+      alert((data && data.error) || 'Lỗi tải clip');
+      return;
+    }
+    if (data.session_id) {
+      sessionId = data.session_id;
+      try { sessionStorage.setItem('rn_session_id', sessionId); } catch (e) {}
+    }
+    const existingPaths = new Set(clips.map(x => x.path));
+    for (const item of (data.items || [])) {
+      if (!existingPaths.has(item.path)) {
+        clips.push(item);
+        existingPaths.add(item.path);
+      }
+    }
+    renderClips();
+    st.textContent = `Đã sẵn sàng ${clips.length} clip nguồn.`;
+  } catch (err) {
+    st.textContent = clips.length ? `Đã sẵn sàng ${clips.length} clip nguồn.` : 'Chưa có clip nào.';
+    alert('Lỗi kết nối khi tải clip: ' + (err.message || err));
+  } finally {
+    if (busyAction === 'upload') busyAction = '';
+  }
+}
+
+async function uploadSingleAudio(kind) {
+  if (isHeavyBusy()) {
+    alert('Hệ thống đang bận xử lý tác vụ, vui lòng đợi hoàn tất!');
+    return;
+  }
+  const inp = document.getElementById('voiceFileInput');
+  if (!inp.files || !inp.files.length) return;
+  const fd = new FormData();
+  fd.append('session_id', sessionId);
+  fd.append('kind', kind);
+  fd.append('files', inp.files[0]);
+
+  busyAction = 'upload';
+  try {
+    const { data } = await fetchJson('/api/upload', { method: 'POST', body: fd }, 180000);
+    if (!data || !data.ok || !data.items || !data.items.length) {
+      inp.value = '';
+      alert((data && data.error) || 'Lỗi tải file âm thanh');
+      return;
+    }
+    customVoicePath = data.items[0].path;
+    document.getElementById('customVoiceInfo').textContent = `Đã tải: ${data.items[0].name} (${data.items[0].duration}s)`;
+  } catch (err) {
+    inp.value = '';
+    alert('Lỗi tải file giọng: ' + (err.message || err));
+  } finally {
+    if (busyAction === 'upload') busyAction = '';
+  }
+}
+
+function renderClips() {
+  document.getElementById('clipCountBadge').textContent = `${clips.filter(c => c.enabled).length}/${clips.length} clip`;
+  const box = document.getElementById('clipList');
+  box.textContent = '';
+
+  const oyOptions = [
+    { val: 58, label: 'Khung chuẩn (Giữa–Dưới)' },
+    { val: 95, label: 'Đẩy xuống (Né chữ/mặt trên)' },
+    { val: 18, label: 'Đẩy lên (Né logo/chữ dưới)' },
+    { val: 0, label: 'Lấy sát đỉnh trên' },
+  ];
+
+  clips.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'clip-item';
+
+    const chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.checked = Boolean(c.enabled);
+    chk.addEventListener('change', () => {
+      if (isHeavyBusy()) {
+        chk.checked = Boolean(c.enabled);
+        return;
+      }
+      clips[idx].enabled = chk.checked;
+      renderClips();
+    });
+
+    const img = document.createElement('img');
+    img.src = c.thumb_url || '';
+    img.alt = '';
+
+    const meta = document.createElement('div');
+    meta.className = 'clip-meta';
+
+    const title = document.createElement('div');
+    title.className = 'clip-title';
+    title.title = c.name || '';
+    title.textContent = `#${idx + 1} · ${c.name || ''}`;
+
+    const sub = document.createElement('div');
+    sub.className = 'clip-sub';
+    sub.textContent = `${c.duration}s · ${c.width}×${c.height}`;
+
+    const sel = document.createElement('select');
+    sel.style.cssText = 'padding:4px 6px; font-size:11.5px;';
+    for (const optDef of oyOptions) {
+      const opt = document.createElement('option');
+      opt.value = String(optDef.val);
+      opt.textContent = optDef.label;
+      if (Number(c.oy_pct) === optDef.val) opt.selected = true;
+      sel.appendChild(opt);
+    }
+    sel.addEventListener('change', () => {
+      clips[idx].oy_pct = Number(sel.value);
+    });
+
+    meta.appendChild(title);
+    meta.appendChild(sub);
+    meta.appendChild(sel);
+
+    div.appendChild(chk);
+    div.appendChild(img);
+    div.appendChild(meta);
+    box.appendChild(div);
+  });
+}
+
+function toggleAllClipsSelection() {
+  if (!clips.length) return;
+  const allOn = clips.every(c => Boolean(c.enabled));
+  clips.forEach(c => { c.enabled = !allOn; });
+  renderClips();
+}
+
+async function splitCheckedClipsToNewProduct() {
+  if (isHeavyBusy()) {
+    alert('Hệ thống đang xử lý tác vụ, vui lòng đợi xong rồi tách clip nhé!');
+    return;
+  }
+  const checked = clips.filter(c => Boolean(c.enabled));
+  if (!checked.length) {
+    alert('Bạn hãy tích chọn ít nhất 1 clip muốn tách thành sản phẩm mới trước nhé!');
+    return;
+  }
+  let targetIdx = batchItems.findIndex(it => it.clip_count === 0 && it.status === 'empty' && !it.name);
+  if (targetIdx < 0 && batchItems.length >= 10) {
+    alert('Hàng đợi đã đạt tối đa 10 sản phẩm. Hãy xóa bớt 1 sản phẩm cũ trước khi tách mới nhé!');
+    return;
+  }
+  const newName = prompt(`Đặt tên cho sản phẩm mới (${checked.length} clip đã tích — bỏ trống để AI tự nhận diện):`, '');
+  if (newName === null) return;
+
+  if (targetIdx < 0) {
+    batchItems.push(newBatchItem());
+    targetIdx = batchItems.length - 1;
+  }
+  const targetItem = batchItems[targetIdx];
+  if (newName.trim()) targetItem.name = newName.trim();
+
+  try {
+    const { data } = await fetchJson('/api/split-clips', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source_session_id: sessionId,
+        target_session_id: targetItem.session_id,
+        paths: checked.map(c => c.path),
+      }),
+    }, 60000);
+    if (!data || !data.ok) {
+      alert((data && data.error) || 'Không tách được clip sang sản phẩm mới.');
+      return;
+    }
+    const moved = Array.isArray(data.moved_items) ? data.moved_items : [];
+    const remaining = Array.isArray(data.remaining_clips) ? data.remaining_clips : [];
+
+    targetItem.session_id = data.target_session_id || targetItem.session_id;
+    targetItem.clip_count = moved.length;
+    targetItem.status = 'ready';
+    targetItem.message = `Đã tách ${moved.length} clip · sẵn sàng phân tích.`;
+
+    clips = remaining;
+    renderClips();
+    document.getElementById('uploadStatus').textContent = `Còn lại ${clips.length} clip ở sản phẩm hiện tại (đã tách ${moved.length} clip sang ${targetItem.name || `Sản phẩm ${targetIdx + 1}`}).`;
+
+    const curBatchIdx = batchItems.findIndex(it => it.session_id === sessionId);
+    if (curBatchIdx >= 0) {
+      batchItems[curBatchIdx].clip_count = clips.length;
+      if (!clips.length) batchItems[curBatchIdx].status = 'empty';
+    }
+    document.getElementById('batchBox').open = true;
+    saveBatchQueue();
+    renderBatchRows();
+  } catch (err) {
+    alert('Lỗi khi tách clip: ' + (err.message || err));
+  }
+}
+
+async function clearClips() {
+  if (isHeavyBusy()) {
+    alert('Không thể xóa danh sách clip khi hệ thống đang xử lý tác vụ!');
+    return;
+  }
+  const oldSid = sessionId;
+  try {
+    const { data, status } = await fetchJson('/api/clear-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: oldSid }),
+    }, 20000);
+    if (status === 409 || (data && data.busy)) {
+      alert((data && data.error) || 'Phiên đang được sử dụng, chưa thể xóa lúc này!');
+      return;
+    }
+  } catch (e) {}
+
+  resetSessionClientState(true);
+  document.getElementById('uploadStatus').textContent = 'Đã xóa danh sách clip.';
+}
+
+function autoFillTemplate() {
+  const name = document.getElementById('productName').value.trim() || 'món bảo bối này';
+  const hint = document.getElementById('productHint').value.trim() || 'thiết kế thông minh, dùng cực kỳ tiện lợi cho cả nhà';
+  const shortUpper = name.length <= 22 ? name.toUpperCase() : name.split(/\s+/).slice(0, 4).join(' ').toUpperCase();
+  document.getElementById('dong1').value = 'ĐỪNG BỎ QUA EM NÀY NHA';
+  document.getElementById('dong2').value = `${shortUpper} XỊN XÒ!`.slice(0, 28);
+  document.getElementById('mota').value = `${name} với ưu điểm ${hint}. Dùng thực tế vừa gọn vừa ưng cái bụng, ai xài qua cũng mê. Chi tiết ở giỏ hàng góc trái nha mấy bà!`;
+  document.getElementById('scriptText').value =
+    `Thời đại nào rồi mà mấy bà chưa sắm ngay một em ${name} để sẵn trong nhà nha. ` +
+    `Lúc đầu tui cũng tính mua xài thử thôi, ai dè nhận về ưng cái bụng quá trời luôn. ` +
+    `Điểm đáng tiền nhất của em nó là ${hint}, dùng hàng ngày vừa nhanh vừa nhàn tênh. ` +
+    `Từng chi tiết làm chắc chắn, gọn gàng, mua một lần mà cả nhà ai dùng cũng hợp. ` +
+    `Bình thường mua lẻ ngoài tiệm không hề rẻ đâu, mà nay trong giỏ hàng giá đang mềm xèo. ` +
+    `Mấy bà bấm ngay giỏ hàng góc trái màn hình hốt liền kẻo hết ưu đãi nha!`;
+  updateCounts();
+  updateWordStats();
+  previewCard();
+}
+
+let previewCardPending = false;
+async function previewCard() {
+  if (previewCardPending) return;
+  previewCardPending = true;
+  try {
+    const { data } = await fetchJson('/api/preview-card', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        session_id: sessionId,
+        dong1: document.getElementById('dong1').value,
+        dong2: document.getElementById('dong2').value,
+        mota: document.getElementById('mota').value,
+        upper: document.getElementById('upperCheck').checked,
+      }),
+    }, 45000);
+    if (data && data.ok) {
+      pauseResultVideo();
+      document.getElementById('resultVideo').style.display = 'none';
+      const img = document.getElementById('previewImg');
+      img.src = data.card_url;
+      img.style.display = 'block';
+    } else {
+      alert((data && data.error) || 'Lỗi vẽ thẻ chữ');
+    }
+  } catch (err) {
+    alert('Lỗi xem trước thẻ chữ: ' + (err.message || err));
+  } finally {
+    previewCardPending = false;
+  }
+}
+
+let previewVoicePending = false;
+async function previewVoice() {
+  if (previewVoicePending) return;
+  const modeVal = document.getElementById('voiceMode').value;
+  if (modeVal === 'mute') {
+    alert('Bạn đang chọn chế độ Không tiếng — hãy chọn một giọng đọc ở ô bên trên để nghe thử nhé!');
+    return;
+  }
+  if (modeVal === 'custom') {
+    if (!customVoicePath) {
+      alert('Bạn hãy chọn file âm thanh (.mp3 / .wav) của bạn trước rồi bấm Nghe thử nhé!');
+      return;
+    }
+    const fname = customVoicePath.split(/[\\/]/).pop();
+    pauseResultVideo();
+    const player = document.getElementById('voicePlayer');
+    try { player.pause(); } catch (e) {}
+    player.src = `/proj/${encodeURIComponent(sessionId)}/${encodeURIComponent(fname)}?t=${Date.now()}`;
+    player.style.display = 'block';
+    player.play().catch(() => {});
+    return;
+  }
+
+  const vMeta = VOICE_UI_META[modeVal] || VOICE_UI_META['giong-be'];
+  const btn = document.getElementById('btnPreviewVoice');
+  previewVoicePending = true;
+  btn.disabled = true;
+  btn.textContent = `⏳ Đang tạo ${vMeta.label}...`;
+  try {
+    const { data } = await fetchJson('/api/preview-voice', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        session_id: sessionId,
+        script: document.getElementById('scriptText').value,
+        voice_mode: modeVal,
+        voice_clarity: document.getElementById('voiceClarityMode').value,
+        voice_speed: Number((document.getElementById('voiceSpeed') || {}).value) || 1.0,
+      }),
+    }, 90000);
+    if (!data || !data.ok) {
+      alert((data && data.error) || 'Lỗi tạo giọng nghe thử');
+      return;
+    }
+    pauseResultVideo();
+    const player = document.getElementById('voicePlayer');
+    try { player.pause(); } catch (e) {}
+    player.src = data.voice_url;
+    player.style.display = 'block';
+    player.play().catch(() => {});
+    document.getElementById('wordStats').textContent = `${data.words} chữ → ${data.duration}s thực tế (${data.wps} chữ/s · ${vMeta.label})`;
+  } catch (err) {
+    alert('Không thể tạo giọng nghe thử: ' + (err.message || err));
+  } finally {
+    previewVoicePending = false;
+    btn.disabled = false;
+    btn.textContent = getPreviewVoiceBtnLabel();
+  }
+}
+
+function setHeavyUiState(kind, locked) {
+  const btnR = document.getElementById('btnRender');
+  const btnA = document.getElementById('btnAnalyzeVoices');
+  const btnBR = document.getElementById('btnBatchRender');
+  if (btnBR) btnBR.disabled = locked;
+  if (kind === 'render') {
+    btnR.disabled = locked;
+    btnA.disabled = locked;
+  } else if (kind === 'analyze') {
+    btnA.disabled = locked;
+    btnR.disabled = locked;
+    btnA.textContent = locked ? '⏳ Đang nghe các clip...' : '🧠 Nghe các Clip & Soạn Kịch Bản';
+  } else {
+    btnR.disabled = false;
+    btnA.disabled = false;
+    btnA.textContent = '🧠 Nghe các Clip & Soạn Kịch Bản';
+  }
+}
+
+function startJobPolling(jobId, kind) {
+  stopPolling();
+  activePollJobId = jobId;
+  activePollKind = kind;
+  busyAction = kind;
+  setHeavyUiState(kind, true);
+  document.getElementById('progressWrap').style.display = 'flex';
+  runPollTick();
+}
+
+async function cancelActiveJob() {
+  const jobId = activePollJobId;
+  if (!jobId) return;
+  const button = document.getElementById('cancelJobBtn');
+  button.disabled = true;
+  try {
+    const { data } = await fetchJson('/api/cancel-job', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ job_id: jobId, session_id: sessionId })
+    }, 10000);
+    if (!data.ok) throw new Error(data.error || 'Không gửi được yêu cầu hủy.');
+    if (activePollJobId === jobId) button.textContent = 'Đang hủy…';
+  } catch (err) {
+    if (activePollJobId === jobId) {
+      button.disabled = false;
+      alert(err.message);
+    }
+  }
+}
+
+async function runPollTick() {
+  if (!activePollJobId) return;
+  const jobId = activePollJobId;
+  const kind = activePollKind;
+
+  try {
+    const { data: j } = await fetchJson(`/api/job/${encodeURIComponent(jobId)}`, {}, 15000);
+    if (jobId !== activePollJobId) return;
+    pollErrorStreak = 0;
+
+    const cancelButton = document.getElementById('cancelJobBtn');
+    cancelButton.style.display = j.status === 'running' ? '' : 'none';
+    cancelButton.disabled = Boolean(j.cancel_requested);
+    cancelButton.textContent = j.cancel_requested ? 'Đang hủy…' : 'Hủy tác vụ';
+    document.getElementById('stepLabel').textContent = j.cancel_requested && j.status === 'running'
+      ? 'Đang hủy tác vụ…' : (j.step || '...');
+    document.getElementById('pctLabel').textContent = `${j.progress || 0}%`;
+    document.getElementById('barFill').style.width = `${j.progress || 0}%`;
+
+    if (j.status === 'running') {
+      pollTimer = setTimeout(runPollTick, 800);
+      return;
+    }
+
+    stopPolling();
+    busyAction = '';
+    setHeavyUiState('', false);
+
+    if (j.status === 'cancelled') return;
+
+    if (kind === 'render') {
+      if (j.status === 'done') {
+        releaseAudioPlayer();
+        document.getElementById('previewImg').style.display = 'none';
+        const vid = document.getElementById('resultVideo');
+        pauseResultVideo();
+        vid.src = j.video_url + '?t=' + Date.now();
+        vid.style.display = 'block';
+        vid.play().catch(() => {});
+
+        const dl = document.getElementById('downloadLink');
+        dl.href = j.download_url;
+        document.getElementById('savedPathNote').textContent = `✅ Đã lưu sẵn trên máy: ${j.local_path} (${j.duration}s · ${j.shots_count} cảnh từ ${j.clips_used} clip)`;
+        lastCaption = j.caption || '';
+        if (j.auto_analysis) {
+          applyAnalysisResult(j.auto_analysis, true);
+        }
+        if (j.cleaned_temp) {
+          resetSessionClientState(true);
+          document.getElementById('uploadStatus').textContent = '🧹 Đã tự dọn sạch toàn bộ file tạm & voice nháp (chỉ giữ MP4 cuối).';
+        }
+        document.getElementById('resultActions').style.display = 'flex';
+      } else {
+        alert(j.step || 'Có lỗi xảy ra khi dựng video');
+      }
+    } else if (kind === 'analyze') {
+      if (j.status === 'done' && j.result) {
+        applyAnalysisResult(j.result, false);
+      } else {
+        alert(j.step || 'Lỗi khi nghe clip');
+      }
+    }
+  } catch (err) {
+    if (jobId !== activePollJobId) return;
+    pollErrorStreak += 1;
+    if (pollErrorStreak <= 8) {
+      document.getElementById('stepLabel').textContent = `Mất kết nối tạm thời, đang kết nối lại tác vụ (${pollErrorStreak}/8)...`;
+      pollTimer = setTimeout(runPollTick, Math.min(3000, 900 * pollErrorStreak));
+      return;
+    }
+    stopPolling();
+    busyAction = '';
+    setHeavyUiState('', false);
+    alert('Mất kết nối với máy chủ local khi đang theo dõi tiến độ. Bạn có thể tải lại trang (F5) để khôi phục.');
+  }
+}
+
+function buildRenderPayload(itemClips = clips, sid = sessionId, draft = null, itemName = '') {
+  const values = draft || collectEditorDraft();
+  return {
+    session_id: sid,
+    product_name: values.product_name || itemName || '',
+    gemini_api_key: document.getElementById('geminiKey').value,
+    dong1: values.dong1 || '',
+    dong2: values.dong2 || '',
+    mota: values.mota || '',
+    upper: typeof values.upper === 'boolean' ? values.upper : document.getElementById('upperCheck').checked,
+    script: values.script || '',
+    voice_mode: document.getElementById('voiceMode').value,
+    voice_clarity: document.getElementById('voiceClarityMode').value,
+    voice_speed: Number((document.getElementById('voiceSpeed') || {}).value) || 1.0,
+    custom_voice_path: customVoicePath,
+    pace: document.getElementById('paceMode').value,
+    use_bgm: document.getElementById('useBgm').checked,
+    bgm_vol: Number(document.getElementById('bgmVol').value) / 100.0,
+    bgm_start: Number(document.getElementById('bgmStart').value) || 0,
+    auto_clean_clips: document.getElementById('autoCleanClips').checked,
+    allow_product_face: document.getElementById('allowProductFace').checked,
+    clips: itemClips,
+  };
+}
+
+async function startRender() {
+  if (activePollJobId && activePollKind === 'render') return;
+  if (isHeavyBusy()) {
+    alert('Hệ thống đang xử lý một tác vụ khác, vui lòng đợi hoàn tất!');
+    return;
+  }
+  if (!clips.filter(c => c.enabled).length) {
+    alert('Bạn hãy tải lên ít nhất 1 clip nguồn ở cột bên trái trước nhé!');
+    return;
+  }
+
+  busyAction = 'render';
+  setHeavyUiState('render', true);
+  document.getElementById('progressWrap').style.display = 'flex';
+  document.getElementById('resultActions').style.display = 'none';
+
+  saveActiveReviewDraft();
+  const payload = buildRenderPayload();
+
+  try {
+    const { data, status } = await fetchJson('/api/render', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }, 30000);
+    if (!data || !data.ok) {
+      busyAction = '';
+      setHeavyUiState('', false);
+      if (status === 409 && data && data.job_id) {
+        alert(data.error || 'Hệ thống đang bận xử lý tác vụ khác.');
+      } else {
+        alert((data && data.error) || 'Lỗi khởi tạo tiến trình xuất video');
+      }
+      return;
+    }
+    startJobPolling(data.job_id, 'render');
+  } catch (err) {
+    busyAction = '';
+    setHeavyUiState('', false);
+    alert('Lỗi kết nối khi bắt đầu xuất video: ' + (err.message || err));
+  }
+}
+
+async function waitForBatchRenderJob(jobId, item, position, total) {
+  while (true) {
+    const { data: job } = await fetchJson(`/api/job/${encodeURIComponent(jobId)}`, {}, 20000);
+    const progress = job.progress || 0;
+    item.message = `🎬 Đang tạo video ${position}/${total}: ${job.step || ''} (${progress}%)`;
+    document.getElementById('stepLabel').textContent = item.message;
+    document.getElementById('pctLabel').textContent = `${progress}%`;
+    document.getElementById('barFill').style.width = `${progress}%`;
+    saveBatchQueue();
+    const curIdx = batchItems.findIndex(x => x.id === item.id);
+    if (curIdx >= 0) updateBatchRowStatus(curIdx);
+    if (job.status === 'done') return job;
+    if (job.status === 'error' || job.status === 'cancelled' || job.status === 'not_found') {
+      throw new Error(job.step || 'Không tạo được video.');
+    }
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+}
+
+async function startBatchRender() {
+  if (batchRenderRunning || isHeavyBusy()) {
+    alert('Studio đang xử lý một tác vụ khác. Hãy đợi tác vụ hiện tại hoàn tất.');
+    return;
+  }
+  saveActiveReviewDraft();
+  let pending = batchItems.map((item, idx) => ({ item, idx }))
+    .filter(x => x.item.status === 'done' && x.item.clip_count > 0);
+  let isReRender = false;
+  if (!pending.length) {
+    pending = batchItems.map((item, idx) => ({ item, idx }))
+      .filter(x => x.item.status === 'rendered' && x.item.clip_count > 0);
+    isReRender = pending.length > 0;
+  }
+  if (!pending.length) {
+    alert('Chưa có sản phẩm nào đã phân tích xong (còn clip nguồn) để tạo video hàng loạt.');
+    return;
+  }
+  const askMsg = isReRender
+    ? `Các sản phẩm đã tạo video rồi. Tạo lại lần lượt ${pending.length} video mới?`
+    : `Tạo lần lượt ${pending.length} video?`;
+  if (!confirm(askMsg)) return;
+
+  batchRenderRunning = true;
+  busyAction = 'render';
+  setHeavyUiState('render', true);
+  document.getElementById('progressWrap').style.display = 'flex';
+  const summary = document.getElementById('batchRenderSummary');
+  summary.style.display = 'block';
+  let completed = 0;
+  let failed = 0;
+
+  for (let pos = 0; pos < pending.length; pos++) {
+    const { item } = pending[pos];
+    item.status = 'rendering';
+    item.message = `🎬 Đang chuẩn bị video ${pos + 1}/${pending.length}...`;
+    summary.textContent = item.message;
+    saveBatchQueue();
+    renderBatchRows();
+    try {
+      const { data: session } = await fetchJson(`/api/session/${encodeURIComponent(item.session_id)}`, {}, 20000);
+      const itemClips = session && Array.isArray(session.clips) ? session.clips : [];
+      if (!itemClips.length) throw new Error('Không còn clip nguồn trong sản phẩm này.');
+      const draft = item.draft || (session && session.analysis_result) || { product_name: item.name };
+      const payload = buildRenderPayload(itemClips, item.session_id, draft, item.name);
+      const { data, status } = await fetchJson('/api/render', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }, 30000);
+      if (!data || !data.ok) throw new Error((data && data.error) || `Không bắt đầu được video (HTTP ${status}).`);
+      const result = await waitForBatchRenderJob(data.job_id, item, pos + 1, pending.length);
+      item.status = 'rendered';
+      item.output = { local_path: result.local_path || '', download_url: result.download_url || '' };
+      item.message = `✅ Đã tạo video: ${result.local_path || item.name}`;
+      completed += 1;
+    } catch (err) {
+      item.status = 'done';
+      item.message = `❌ Tạo video lỗi: ${err.message || err}`;
+      failed += 1;
+    }
+    saveBatchQueue();
+    renderBatchRows();
+  }
+
+  batchRenderRunning = false;
+  busyAction = '';
+  setHeavyUiState('', false);
+  summary.textContent = `✅ Hoàn tất hàng loạt: ${completed} video thành công${failed ? `, ${failed} lỗi` : ''}.`;
+  document.getElementById('stepLabel').textContent = summary.textContent;
+  document.getElementById('pctLabel').textContent = '100%';
+  document.getElementById('barFill').style.width = '100%';
+}
+
+function applyAnalysisResult(res, skipCardPreview) {
+  if (res.product_name && !document.getElementById('productName').value.trim()) {
+    document.getElementById('productName').value = res.product_name;
+  }
+  document.getElementById('dong1').value = res.dong1 || '';
+  document.getElementById('dong2').value = res.dong2 || '';
+  document.getElementById('mota').value = res.mota || '';
+  document.getElementById('scriptText').value = res.script || '';
+  lastCaption = res.caption || '';
+  updateCounts();
+  updateWordStats();
+
+  document.getElementById('analyzeReport').style.display = 'flex';
+  document.getElementById('sharedBanner').textContent = res.shared_summary || '';
+
+  currentHooks = Array.isArray(res.hooks) ? res.hooks : [];
+  const hp = document.getElementById('hooksPicker');
+  hp.textContent = '';
+  const hpHeader = document.createElement('div');
+  hpHeader.className = 'small-note';
+  hpHeader.style.cssText = 'color:#cbd5e1; font-weight:600;';
+  hpHeader.textContent = '3 Phương án câu mở (bấm để đổi câu đầu kịch bản):';
+  hp.appendChild(hpHeader);
+
+  currentHooks.forEach((h, idx) => {
+    const b = document.createElement('button');
+    b.className = 'btn btn-sec';
+    b.style.cssText = 'justify-content:flex-start; text-align:left; font-size:12px; padding:6px 9px; font-weight:500;';
+    b.textContent = `Phương án ${idx + 1}${idx === 0 && res.has_shared_hook ? ' (Lời dùng chung)' : ''}: "${h}"`;
+    b.addEventListener('click', () => swapOpeningHook(h));
+    hp.appendChild(b);
+  });
+
+  const wbox = document.getElementById('warningsBox');
+  wbox.textContent = '';
+  if (Array.isArray(res.warnings) && res.warnings.length) {
+    wbox.appendChild(document.createTextNode('⚠️ '));
+    const bTag = document.createElement('b');
+    bTag.textContent = 'Cần kiểm tra trước khi đăng:';
+    wbox.appendChild(bTag);
+    for (const w of res.warnings) {
+      wbox.appendChild(document.createElement('br'));
+      wbox.appendChild(document.createTextNode('• ' + String(w)));
+    }
+  }
+
+  const tdump = document.getElementById('transcriptsDump');
+  tdump.textContent = (res.transcripts || []).map(t => `[Clip #${t.index} - ${t.name}]\n${t.text}`).join('\n\n');
+  if (!skipCardPreview) previewCard();
+}
+
+function swapOpeningHook(newHook) {
+  let sc = document.getElementById('scriptText').value.trim();
+  for (const h of currentHooks) {
+    if (h && sc.startsWith(h)) {
+      sc = newHook + ' ' + sc.slice(h.length).trim();
+      document.getElementById('scriptText').value = sc;
+      updateWordStats();
+      return;
+    }
+  }
+  const firstDot = sc.indexOf('.');
+  if (firstDot > 0) {
+    document.getElementById('scriptText').value = newHook + ' ' + sc.slice(firstDot + 1).trim();
+    updateWordStats();
+  }
+}
+
+async function analyzeClipVoices() {
+  if (activePollJobId && activePollKind === 'analyze') return;
+  if (isHeavyBusy()) {
+    alert('Hệ thống đang xử lý một tác vụ khác, vui lòng đợi hoàn tất!');
+    return;
+  }
+  if (!clips.filter(c => c.enabled).length) {
+    alert('Bạn hãy tải lên các clip nguồn ở cột bên trái trước nhé!');
+    return;
+  }
+
+  busyAction = 'analyze';
+  setHeavyUiState('analyze', true);
+  document.getElementById('progressWrap').style.display = 'flex';
+
+  try {
+    const { data } = await fetchJson('/api/analyze-voices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        session_id: sessionId,
+        allow_product_face: document.getElementById('allowProductFace').checked,
+        clips: clips,
+        product_name: document.getElementById('productName').value,
+        gemini_api_key: document.getElementById('geminiKey').value,
+      }),
+    }, 30000);
+    if (!data || !data.ok) {
+      busyAction = '';
+      setHeavyUiState('', false);
+      alert((data && data.error) || 'Lỗi phân tích giọng');
+      return;
+    }
+    startJobPolling(data.job_id, 'analyze');
+  } catch (err) {
+    busyAction = '';
+    setHeavyUiState('', false);
+    alert('Lỗi kết nối khi phân tích giọng: ' + (err.message || err));
+  }
+}
+
+function toggleKeyEditor() {
+  const box = document.getElementById('keyEditorBox');
+  box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+}
+
+function showKeyStatus(cfg) {
+  const st = document.getElementById('keyStatus');
+  const box = document.getElementById('keyEditorBox');
+  if (cfg && cfg.has_gemini_key) {
+    st.textContent = `✅ Mặc định (${cfg.gemini_key_masked})`;
+    st.style.color = '#5eead4';
+    box.style.display = 'none';
+  } else {
+    st.textContent = 'Chưa lưu (chạy offline)';
+    st.style.color = '#94a3b8';
+    box.style.display = 'flex';
+  }
+}
+
+async function loadConfig() {
+  try {
+    const { data } = await fetchJson('/api/config', {}, 10000);
+    const currentInstance = data && data.studio_instance_id;
+    const previousInstance = localStorage.getItem('rn_studio_instance_id') || '';
+    if (currentInstance && currentInstance !== previousInstance) {
+      batchItems = [newBatchItem()];
+      saveBatchQueue();
+      renderBatchRows();
+      rotateSessionId();
+      clips = [];
+      renderClips();
+      document.getElementById('uploadStatus').textContent = 'Phiên Studio mới · dữ liệu tạm của lần trước đã được xóa.';
+    }
+    if (currentInstance) localStorage.setItem('rn_studio_instance_id', currentInstance);
+    showKeyStatus(data);
+  } catch (e) {}
+}
+
+async function restoreSessionOnLoad() {
+  let resumedBatchIdx = -1;
+  let resumedBatchJobId = '';
+
+  // 1. Dong bo trang thai tung san pham trong hang doi voi server (ke ca job dang chay truoc khi reload)
+  for (let i = 0; i < batchItems.length; i++) {
+    const item = batchItems[i];
+    if (!item || (!item.clip_count && !item.job_id && item.status === 'empty')) continue;
+    try {
+      const { data: sData } = await fetchJson(`/api/session/${encodeURIComponent(item.session_id)}`, {}, 10000);
+      if (!sData || !sData.ok) continue;
+      if (Array.isArray(sData.clips)) {
+        item.clip_count = sData.clips.length;
+      }
+      if (sData.active_job && sData.active_job.job_id && sData.active_job.kind === 'analyze') {
+        item.status = 'running';
+        item.job_id = sData.active_job.job_id;
+        item.message = `${sData.active_job.step || 'Đang phân tích...'} (${sData.active_job.progress || 0}%)`;
+        resumedBatchIdx = i;
+        resumedBatchJobId = sData.active_job.job_id;
+      } else if (sData.analysis_result && item.status !== 'rendered') {
+        if (sData.product_name && (!item.name || /^https?:\/\//i.test(item.name.trim()))) {
+          item.name = sData.product_name;
+        }
+        item.job_id = '';
+        item.status = 'done';
+        item.message = `✅ Đã phân tích xong ${item.clip_count} clip · chờ bạn duyệt.`;
+      } else if (item.status === 'running') {
+        item.job_id = '';
+        item.status = item.clip_count ? 'ready' : 'empty';
+        item.message = item.clip_count ? `Đã tải ${item.clip_count} clip · sẵn sàng phân tích.` : 'Chưa chọn clip.';
+      }
+    } catch (e) {}
+  }
+  saveBatchQueue();
+  renderBatchRows();
+
+  // 2. Khoi phuc san pham dang mo / dang chinh sua truoc khi reload
+  const savedActiveIdx = loadSavedActiveBatchIdx();
+  if (savedActiveIdx !== null && batchItems[savedActiveIdx] && (batchItems[savedActiveIdx].clip_count > 0 || batchItems[savedActiveIdx].draft)) {
+    await openBatchItem(savedActiveIdx, { force: true, skipSaveCurrent: true, silent: true, keepBatchOpen: resumedBatchIdx >= 0 });
+  } else {
+    // Khoi phuc ban nhap don le (neu khong dung hang doi)
+    try {
+      const rawDraft = localStorage.getItem(STANDALONE_DRAFT_KEY);
+      if (rawDraft && !batchItems.some(x => x.clip_count > 0)) {
+        applyEditorDraft(JSON.parse(rawDraft));
+      }
+    } catch (e) {}
+  }
+
+  // 3. Neu co san pham trong hang doi dang phan tich tren server, noi lai polling & chay tiep hang doi
+  if (resumedBatchIdx >= 0 && resumedBatchJobId) {
+    document.getElementById('batchBox').open = true;
+    processBatchQueueLoop(resumedBatchIdx, resumedBatchJobId);
+    return;
+  }
+
+  // 4. Khoi phuc phien don le (ngoai hang doi)
+  try {
+    const { data } = await fetchJson(`/api/session/${encodeURIComponent(sessionId)}`, {}, 10000);
+    if (!data || !data.ok) return;
+    if (Array.isArray(data.clips) && data.clips.length) {
+      clips = data.clips;
+      renderClips();
+      document.getElementById('uploadStatus').textContent = `Đã khôi phục ${clips.length} clip nguồn của phiên hiện tại.`;
+    }
+    if (data.custom_voice && data.custom_voice.path) {
+      customVoicePath = data.custom_voice.path;
+      document.getElementById('customVoiceInfo').textContent = `Đã tải: ${data.custom_voice.name} (${data.custom_voice.duration}s)`;
+    }
+    if (data.active_job && data.active_job.job_id && data.active_job.kind) {
+      if (data.active_job.session_id) {
+        sessionId = data.active_job.session_id;
+        try { sessionStorage.setItem('rn_session_id', sessionId); } catch (e) {}
+      }
+      document.getElementById('stepLabel').textContent = data.active_job.step || 'Đang tiếp tục xử lý...';
+      document.getElementById('pctLabel').textContent = `${data.active_job.progress || 0}%`;
+      document.getElementById('barFill').style.width = `${data.active_job.progress || 0}%`;
+      startJobPolling(data.active_job.job_id, data.active_job.kind);
+    }
+  } catch (e) {}
+}
+
+function bindEditorAutoSave() {
+  const fields = ['productName', 'dong1', 'dong2', 'mota', 'scriptText', 'upperCheck'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const evt = el.type === 'checkbox' ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+      if (id === 'productName' && activeBatchReviewIdx !== null && batchItems[activeBatchReviewIdx]) {
+        renameBatchItem(activeBatchReviewIdx, el.value, 'editor_input');
+      }
+      saveActiveReviewDraft();
+    });
+  });
+  window.addEventListener('beforeunload', () => {
+    saveActiveReviewDraft();
+    saveActiveBatchIdx();
+    saveBatchQueue();
+  });
+}
+
+async function saveGeminiKey() {
+  const k = document.getElementById('geminiKey').value.trim();
+  if (!k) { alert('Bạn dán key vào ô trước rồi bấm Lưu nhé!'); return; }
+  try {
+    const { data } = await fetchJson('/api/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ gemini_api_key: k }),
+    }, 15000);
+    if (!data || !data.ok) {
+      alert((data && data.error) || 'Không thể lưu API Key.');
+      return;
+    }
+    document.getElementById('geminiKey').value = '';
+    showKeyStatus(data);
+    alert('Đã lưu key an toàn trên Windows! Lần sau mở Studio không cần dán lại.');
+  } catch (err) {
+    alert('Lỗi khi lưu key: ' + (err.message || err));
+  }
+}
+
+async function clearGeminiKey() {
+  if (!confirm('Xóa key Gemini đã lưu trên máy?')) return;
+  try {
+    const { data } = await fetchJson('/api/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ gemini_api_key: '' }),
+    }, 15000);
+    showKeyStatus(data);
+  } catch (err) {
+    alert('Lỗi khi xóa key: ' + (err.message || err));
+  }
+}
+
+loadBatchQueue();
+bindEditorAutoSave();
+loadConfig().then(() => restoreSessionOnLoad());
+
+async function openOutputFolder() {
+  try {
+    await fetchJson('/api/open-folder', { method: 'POST' }, 10000);
+  } catch (e) {}
+}
+
+async function copyText(id, label) {
+  try {
+    await navigator.clipboard.writeText(document.getElementById(id).value);
+    alert(`Đã sao chép ${label}!`);
+  } catch (e) {
+    alert('Trình duyệt không cho phép sao chép tự động, bạn bôi đen rồi nhấn Ctrl+C nhé.');
+  }
+}
+
+async function copyCaption() {
+  try {
+    await navigator.clipboard.writeText(lastCaption);
+    alert('Đã sao chép Chú thích + Hashtag!');
+  } catch (e) {
+    alert('Không thể sao chép tự động.');
+  }
+}
+</script>
+</body>
+</html>

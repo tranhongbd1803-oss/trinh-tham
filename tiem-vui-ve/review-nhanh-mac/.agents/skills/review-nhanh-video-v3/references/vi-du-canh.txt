@@ -1,0 +1,22 @@
+# Mau canh.txt nhip cat dong (chuan 4 video mau: trung binh ~1.1-1.6s/canh)
+# Cu phap moi dong: clip  bat_dau(s)  do_dai(s)  w:h:x:y  toc_do
+# Luu y:
+#   - w:h dung ti le 1080:1230 (clip 576x1024 -> 576:656:0:OY voi OY 0..368)
+#   - toc_do >= 1.0 (khong lam cham)
+#   - lui >= 0.15s khoi diem chuyen canh goc o ca 2 dau
+
+# Mo dau 0-4s: cat nhanh cuon mat (0.9-1.4s)
+2 0.35 1.15 576:656:0:210 1.0
+5 1.20 1.10 576:656:0:260 1.0
+1 2.40 1.45 576:656:0:180 1.0
+
+# Than bai: xen ke canh tru hanh dong (1.8-2.5s) va chuoi chung minh nhanh (0.8-1.2s)
+4 0.50 2.10 576:656:0:300 1.0
+3 3.10 0.95 576:656:0:240 1.0
+6 4.20 1.05 576:656:0:320 1.1
+2 6.80 1.90 576:656:0:220 1.0
+7 1.10 1.20 490:558:43:340 1.0
+4 5.60 2.20 576:656:0:280 1.0
+
+# Chot: canh tong the san pham dep nhat (1.8-2.2s)
+1 8.50 1.95 576:656:0:200 1.0
