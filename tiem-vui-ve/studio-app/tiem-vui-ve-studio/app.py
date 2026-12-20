@@ -8,6 +8,7 @@ from contextlib import contextmanager
 import gc
 import hashlib
 import json
+import urllib.request
 import mimetypes
 import os
 import re
@@ -799,6 +800,55 @@ def run_analyze_job(job_id: str, payload: dict):
         gc.collect()
 
 
+def run_import_links_job(job_id: str, sid: str, urls: list):
+    """Tai link TikTok ve may roi nap vao phien (dung lai dung logic /api/upload qua localhost)."""
+    import tai_link
+    runtime_guard.job_context.cancel_event = JOBS[job_id]["cancel_event"]
+    stage = JOBS_TEMP_DIR / f"links_{job_id}"
+    stage.mkdir(parents=True, exist_ok=True)
+    ok_files, loi = [], []
+    try:
+        for i, u in enumerate(urls, 1):
+            update_job(job_id, status="running", progress=int(5 + 80 * (i - 1) / max(1, len(urls))), step=f"Đang tải link {i}/{len(urls)}...")
+            m = re.search(r"/video/(\d+)", u)
+            name = f"tiktok_{m.group(1)}.mp4" if m else f"tiktok_{i:02d}.mp4"
+            try:
+                ok_files.append(tai_link.tai_link(u, stage / name))
+            except Exception as e:
+                loi.append(f"Link {i}: {str(e)[:160]}")
+        if not ok_files:
+            raise ValueError("Không tải được link nào. " + "; ".join(loi[:3]))
+        update_job(job_id, progress=88, step=f"Đang nạp {len(ok_files)} video vào sản phẩm...")
+        b = "----tvv" + uuid.uuid4().hex
+        NL = "\r\n"
+        parts = [f'--{b}{NL}Content-Disposition: form-data; name="session_id"{NL}{NL}{sid}{NL}'.encode(),
+                 f'--{b}{NL}Content-Disposition: form-data; name="kind"{NL}{NL}clips{NL}'.encode()]
+        for f in ok_files:
+            parts.append(f'--{b}{NL}Content-Disposition: form-data; name="files"; filename="{f.name}"{NL}Content-Type: video/mp4{NL}{NL}'.encode())
+            parts.append(f.read_bytes()); parts.append(NL.encode())
+        parts.append(f"--{b}--{NL}".encode())
+        req = urllib.request.Request(f"http://127.0.0.1:{SERVER_PORT}/api/upload", data=b"".join(parts),
+                                     headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=900) as r:
+            res = json.loads(r.read())
+        if not res.get("ok"):
+            raise ValueError(res.get("error") or "Nạp video thất bại")
+        n = len(res.get("items") or [])
+        msg = f"Đã tải {n}/{len(urls)} video" + (f" · lỗi {len(loi)} link" if loi else "")
+        update_job(job_id, status="done", progress=100, step=msg, session_id=res.get("session_id") or sid,
+                   added=n, errors=loi)
+    except runtime_guard.JobCancelled:
+        pass
+    except Exception as e:
+        update_job(job_id, status="error", step=f"Lỗi: {e}", errors=loi)
+    finally:
+        runtime_guard.safe_rmtree(stage)
+        finish_cancelled_job(job_id)
+
+
+SERVER_PORT = 8686
+
 class StudioHandler(BaseHTTPRequestHandler):
     server_version = "TiemVuiVeStudio/1.0"
 
@@ -1164,6 +1214,19 @@ class StudioHandler(BaseHTTPRequestHandler):
                     "gemini_key_masked": security_store.mask_key(new_key),
                 })
 
+            if p == "/api/import-links":
+                body = self.read_json_body()
+                import tai_link
+                sid = security_store.sanitize_session_id(body.get("session_id")) or uuid.uuid4().hex[:10]
+                urls = tai_link.tach_link(str(body.get("text") or ""))[:20]
+                if not urls:
+                    return self.send_json({"ok": False, "error": "Không thấy link TikTok nào."}, 400)
+                runtime_guard.ensure_disk_space(TEMP_ROOT, min_free_mb=500.0)
+                job_id = uuid.uuid4().hex[:10]
+                update_job(job_id, status="running", kind="import", session_id=sid, progress=3, step=f"Chuẩn bị tải {len(urls)} link...")
+                threading.Thread(target=run_import_links_job, args=(job_id, sid, urls), daemon=True).start()
+                return self.send_json({"ok": True, "job_id": job_id, "session_id": sid, "count": len(urls)})
+
             if p == "/api/analyze-voices":
                 body = self.read_json_body()
                 sid = security_store.sanitize_session_id(body.get("session_id"))
@@ -1215,7 +1278,9 @@ class StudioHandler(BaseHTTPRequestHandler):
 
 
 def main():
+    global SERVER_PORT
     port = int(os.environ.get("RN_PORT", "8686"))
+    SERVER_PORT = port
     no_browser = "--no-browser" in sys.argv
     url = f"http://127.0.0.1:{port}"
     try:

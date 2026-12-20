@@ -255,12 +255,12 @@
   .cnt-warn { color: var(--warn); font-weight: 700; }
   .small-note { font-size: 12px; color: var(--muted); line-height: 1.45; }
   .batch-box { border:1px solid rgba(96,165,250,.35); background:rgba(30,64,175,.10); border-radius:10px; padding:9px; }
-  .batch-row { display:grid; grid-template-columns:26px minmax(90px,1fr) 74px 30px; gap:6px; align-items:center; padding:6px 0; border-bottom:1px solid rgba(148,163,184,.12); }
+  .batch-row { display:grid; grid-template-columns:26px minmax(90px,1fr) 74px 30px 30px; gap:6px; align-items:center; padding:6px 0; border-bottom:1px solid rgba(148,163,184,.12); }
   .batch-row:last-child { border-bottom:0; }
   .batch-row input[type="text"] { padding:6px 7px; font-size:11.5px; }
   .batch-file { position:relative; overflow:hidden; padding:6px 7px; font-size:11px; text-align:center; }
   .batch-file input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
-  .batch-status { grid-column:2 / 5; font-size:11px; color:var(--muted); line-height:1.3; }
+  .batch-status { grid-column:2 / 6; font-size:11px; color:var(--muted); line-height:1.3; }
   .batch-status.ready { color:#93c5fd; }
   .batch-status.running { color:#fde047; }
   .batch-status.done { color:#fda4af; }
@@ -277,8 +277,7 @@
   .review-body { padding:0 10px 10px; }
   .review-body #productEditorContent { padding-top:2px; }
 </style>
-<script>if(location.protocol==='file:'){document.addEventListener('DOMContentLoaded',()=>{document.body.innerHTML='<div style="font:18px system-ui;padding:40px;color:#fff;background:#a50e25;min-height:100vh"><h2>Mở sai cách</h2><p>Đừng mở file index.html trực tiếp.</p><p>Mở Terminal, gõ:</p><pre style="background:#0003;padding:12px">cd ~/Downloads/Tiem-Vui-Ve-Mac
-./Mo-Tiem-Vui-Ve.command</pre><p>Trình duyệt sẽ tự mở http://127.0.0.1:8686</p></div>'})}</script></head>
+<script>if(location.protocol==='file:'){document.addEventListener('DOMContentLoaded',()=>{document.body.innerHTML='<div style="font:18px system-ui;padding:40px;color:#fff;background:#a50e25;min-height:100vh"><h2>Mở sai cách</h2><p>Đừng mở file index.html trực tiếp.</p><p>Mở Terminal, gõ:</p><pre style="background:#0003;padding:12px">cd ~/Downloads/Tiem-Vui-Ve-Mac<br>./Mo-Tiem-Vui-Ve.command</pre><p>Trình duyệt sẽ tự mở http://127.0.0.1:8686</p></div>'})}</script></head>
 <body>
 <header>
   <div class="brand">
@@ -297,6 +296,14 @@
       <span>1. Tài nguyên Clip nguồn</span>
       <span id="clipCountBadge" class="badge">0 clip</span>
     </h2>
+
+    <div class="card-box" id="linkBox" style="border-color:#ca8a04;">
+      <div style="font-weight:800; font-size:14px; color:#fde047; margin-bottom:8px;">🔗 Tải &amp; Nạp Link TikTok hàng loạt (Thêm SP mới)</div>
+      <input type="text" id="linkProductName" placeholder="Tên sản phẩm mới (bỏ trống sẽ tự nhận diện)">
+      <textarea id="linkText" rows="4" placeholder="Dán 5–10 link TikTok vào đây (mỗi link 1 dòng) rồi bấm Tải..." style="margin-top:8px;"></textarea>
+      <button class="btn btn-primary" id="btnImportLinks" style="width:100%; margin-top:8px;" onclick="importLinksNew()">⬇️ Tải &amp; Thêm sản phẩm mới</button>
+      <div class="small-note" id="linkStatus" style="margin-top:6px;">Tự tạo 1 sản phẩm mới trong Hàng đợi (không gộp vào SP cũ). Muốn thêm link vào SP cũ, bấm nút 🔗 ngay trên dòng SP đó.</div>
+    </div>
 
     <details class="batch-box" id="batchBox">
       <summary style="cursor:pointer; font-weight:700; font-size:13px; color:#93c5fd;">🌙 Hàng đợi phân tích nhiều sản phẩm</summary>
@@ -773,9 +780,18 @@ function renderBatchRows() {
     remove.disabled = batchRunning || batchItems.length <= 1;
     remove.addEventListener('click', () => removeBatchItem(idx));
 
+    const lk = document.createElement('button');
+    lk.className = 'btn btn-sec';
+    lk.style.cssText = 'padding:5px 0; font-size:12px;';
+    lk.title = 'Thêm link TikTok vào sản phẩm này';
+    lk.textContent = '🔗';
+    lk.disabled = batchRunning || item.status === 'uploading';
+    lk.addEventListener('click', () => { const t = prompt('Dán link TikTok để thêm vào "' + (item.name || ('Sản phẩm ' + (idx + 1))) + '":'); if (t) importLinksInto(idx, t); });
+
     row.appendChild(num);
     row.appendChild(name);
     row.appendChild(pick);
+    row.appendChild(lk);
     row.appendChild(remove);
     row.appendChild(status);
     box.appendChild(row);
@@ -810,6 +826,51 @@ async function uploadBatchFiles(idx, files) {
   }
   saveBatchQueue();
   renderBatchRows();
+}
+
+async function importLinksInto(idx, text) {
+  const item = batchItems[idx];
+  item.status = 'uploading';
+  item.message = 'Đang gửi link...';
+  saveBatchQueue(); renderBatchRows();
+  try {
+    const { data } = await fetchJson('/api/import-links', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: item.session_id, text }) }, 30000);
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Không gửi được link');
+    item.session_id = data.session_id || item.session_id;
+    while (true) {
+      await new Promise(r => setTimeout(r, 2000));
+      const { data: j } = await fetchJson(`/api/job/${encodeURIComponent(data.job_id)}`, {}, 20000);
+      item.message = j.step || '...';
+      renderBatchRows();
+      if (j.status === 'done') { item.clip_count += (j.added || 0); item.status = item.clip_count ? 'ready' : 'error'; item.message = (j.step || '') + ' · sẵn sàng phân tích.'; break; }
+      if (j.status === 'error' || j.status === 'cancelled' || j.status === 'not_found') throw new Error(j.step || j.status);
+    }
+  } catch (err) {
+    item.status = item.clip_count ? 'ready' : 'error';
+    item.message = `Lỗi tải link: ${err.message || err}`;
+  }
+  saveBatchQueue(); renderBatchRows();
+  return item;
+}
+
+async function importLinksNew() {
+  const text = document.getElementById('linkText').value;
+  const st = document.getElementById('linkStatus');
+  if (!/tiktok\.com/i.test(text)) { st.textContent = 'Chưa thấy link TikTok nào.'; return; }
+  if (batchRunning) { st.textContent = 'Đang chạy hàng đợi, đợi xong rồi thêm.'; return; }
+  let idx = batchItems.findIndex(it => it.status === 'empty' && !it.clip_count && !it.name);
+  if (idx < 0) {
+    if (batchItems.length >= 10) { st.textContent = 'Hàng đợi đã đủ 10 sản phẩm.'; return; }
+    batchItems.push(newBatchItem()); idx = batchItems.length - 1;
+  }
+  batchItems[idx].name = document.getElementById('linkProductName').value.trim();
+  document.getElementById('batchBox').open = true;
+  const btn = document.getElementById('btnImportLinks'); btn.disabled = true;
+  st.textContent = `Đang tải vào Sản phẩm ${idx + 1}...`;
+  const it = await importLinksInto(idx, text);
+  btn.disabled = false;
+  st.textContent = `Sản phẩm ${idx + 1}: ${it.message}`;
+  if (it.status === 'ready') { document.getElementById('linkText').value = ''; document.getElementById('linkProductName').value = ''; }
 }
 
 async function waitForBatchJob(jobId, idx) {
