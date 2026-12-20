@@ -712,7 +712,12 @@ def _parse_and_validate_gemini_json(raw_txt: str) -> dict:
     clean_obj = {}
     for k in ("script", "hook1", "hook2", "hook3", "dong1", "dong2", "mota", "caption"):
         val = obj.get(k)
-        clean_obj[k] = re.sub(r"\s+", " ", str(val).strip()) if isinstance(val, str) and val.strip() else ""
+        if not (isinstance(val, str) and val.strip()):
+            clean_obj[k] = ""
+        elif k == "caption":
+            clean_obj[k] = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in val.strip().splitlines() if line.strip())
+        else:
+            clean_obj[k] = re.sub(r"\s+", " ", val.strip())
     return clean_obj
 
 
@@ -769,10 +774,12 @@ def maybe_polish_with_gemini(
         "11. hook2, hook3: 2 câu mở KHÁC KIỂU (chạm nỗi bực / nói ngược gây tò mò / kết quả trước), 8-14 chữ.\n"
         "12. dong1, dong2: tiêu đề thẻ, mỗi dòng <=26 ký tự, bám đúng lợi ích nổi bật của sản phẩm; tránh các tiêu đề khuôn như 'hot rần rần', 'xịn xò' nếu không có căn cứ.\n"
         "13. mota: 2-3 câu ngắn có thông số thật nếu có, KHÔNG chép lời đọc; câu kết và cách xưng hô phải tự nhiên, đa dạng + 1 emoji.\n"
-        "14. caption: 1 câu + 8 hashtag viết liền không dấu, luôn có #tiemvuive #xuhuong.\n"
+        "14. caption: 2-3 phương án chú thích ngắn (mỗi phương án 1 dòng, đánh số 1., 2., 3., đều nhắc bấm giỏ hàng góc trái), xuống dòng rồi 1 bộ hashtag: 3-4 thẻ rộng + 3-4 thẻ đúng sản phẩm/món + 1-2 thẻ mùa vụ, viết liền không dấu, luôn có #tiemvuive #xuhuong.\n"
         "15. HOOK (câu đầu, nghe được trong 3-5 giây): phải có một chi tiết lạ/cụ thể làm người xem tò mò, và đổi KIỂU mỗi video: câu đối/vần kiểu 'X phải có A, Y phải có B', 'Giờ thì hiểu vì sao...', kết quả nói trước, hoặc một chi tiết thật lấy từ tư liệu. Không mở bằng lời chào hay giới thiệu sản phẩm.\n"
         "16. FOMO bằng khẳng định hoặc hình ảnh cụ thể ('ai cũng ăn rồi', 'nhà người ta có rồi'), KHÔNG kết bằng câu hỏi ngược cho người xem như 'còn bạn thì sao?', 'bạn thử chưa?'. Không bịa chuyện sắp hết hàng, còn ít suất, giảm giá.\n"
-        "17. Kể như chính người mua đang kể chuyện nhà mình, dùng từ đệm thân mật vừa phải ('luôn á', 'nha'), không văn viết, không liệt kê tính năng.\n\n"
+        "17. Kể như chính người mua đang kể chuyện nhà mình, dùng từ đệm thân mật vừa phải ('luôn á', 'nha'), không văn viết, không liệt kê tính năng.\n"
+        "18. NGƯỜI NỔI TIẾNG / KOL / KOC: kiểm tra kỹ bản chép lời xem có nhắc tên người nổi tiếng, nghệ sĩ, hoa hậu, KOL, KOC, hot TikToker hay phim/show hot không. NẾU CÓ: khai thác góc đu trend theo ĐÚNG người đó ngay từ hook và lồng trong bài (người đó dùng/ăn/mặc mà rần rần, chậm tay là hết hàng). CHỈ dùng tên có thật trong bản chép lời, TUYỆT ĐỐI không tự bịa tên. Gọi đúng là KOL/KOC, không gọi 'người ta'.\n"
+        "19. MẠCH KỂ gợi ý (chọn bước phù hợp sản phẩm): hook FOMO -> cầm/mở hộp/ngửi -> dùng thử/cắn nhai -> cách kết hợp/cách dùng hay -> dịp dùng (Tết, biếu, nhậu, đi làm...) -> lợi ích chốt -> câu kêu gọi cố định.\n\n"
         "Trả về đúng JSON thuần với các khóa: script, hook1, hook2, hook3, dong1, dong2, mota, caption."
     )
 
@@ -921,7 +928,11 @@ def analyze_clips_and_generate_script(clips: list, product_name_hint: str = "", 
     rec_dur = float(visual_inv["recommended_duration"]) if visual_inv else 29.0
     max_clean_dur = float(visual_inv.get("max_clean_duration", rec_dur)) if visual_inv else 32.0
     # Can so chu theo toc do doc thuc te (~4.8 - 5.3 chu/giay) de giong doc KHONG BAO GIO vuot qua dung luong canh doc lap (0 lap canh!)
-    if max_clean_dur >= 30.8:
+    if max_clean_dur >= 34.0:
+        # Du tu lieu sach: theo cong thuc kenh 170-195 chu ~ 35-40s o toc do x1.15
+        min_script_words = 170
+        max_script_words = 195
+    elif max_clean_dur >= 30.8:
         min_script_words = max(152, min(175, int(round(rec_dur * 4.85))))
         max_script_words = min(192, max(min_script_words + 14, int(round(min(37.5, max_clean_dur * 0.94) * 5.15))))
     else:
