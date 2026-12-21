@@ -1644,3 +1644,306 @@ def plan_auto_cuts(
             f"dur={actual_total}s/{effective_target:.2f}s, clips_used={used_clip_indices}"
         )
     return final_shots
+
+
+# ============================================================================
+# KIEU TIEM VUI VE: MOI CAU MOT CANH (cat dung luc het cau, canh minh hoa dung y cau)
+# ============================================================================
+TVV_MIN_SHOT = 1.5     # khong co canh nao ngan hon 1.5s
+TVV_MAX_SHOT = 3.8     # cau dai hon -> tach 2 canh
+
+
+_TVV_FACE_CACHE: Dict[tuple, bool] = {}
+_TVV_FACE_DET = None
+
+
+def _tvv_has_person(c: dict) -> bool:
+    """Do mat nguoi bang YuNet (OpenCV DNN) tren 3 khung trong dung vung cat. Haar cu nhan nham hoa van do an thanh mat."""
+    global _TVV_FACE_DET
+    key = (c["clip_path"], round(c["seg_start"], 2), c["crop"])
+    if key in _TVV_FACE_CACHE:
+        return _TVV_FACE_CACHE[key]
+    found = bool(c.get("is_talking_head"))
+    try:
+        import cv2 as _cv2
+        model = Path(__file__).resolve().parent / "models" / "face_detection_yunet_2023mar.onnx"
+        if model.is_file():
+            if _TVV_FACE_DET is None:
+                _TVV_FACE_DET = _cv2.FaceDetectorYN.create(str(model), "", (320, 320), 0.7, 0.3, 50)
+            w, h, x, y = [int(float(v)) for v in str(c["crop"]).split(":")[:4]]
+            cap = _cv2.VideoCapture(c["clip_path"])
+            hits = 0
+            try:
+                for fr in (0.25, 0.5, 0.75):
+                    cap.set(_cv2.CAP_PROP_POS_MSEC, (c["seg_start"] + c["avail_dur"] * fr) * 1000.0)
+                    ok, f = cap.read()
+                    if not ok or f is None:
+                        continue
+                    im = f[max(0, y):y + h, max(0, x):x + w]
+                    if im.size == 0:
+                        continue
+                    _TVV_FACE_DET.setInputSize((im.shape[1], im.shape[0]))
+                    _, faces = _TVV_FACE_DET.detect(im)
+                    if faces is not None and len(faces):
+                        hits += 1
+            finally:
+                cap.release()
+            found = found or hits >= 2
+        else:
+            found = found or bool(c.get("has_face"))
+    except Exception:
+        found = found or bool(c.get("has_face"))
+    _TVV_FACE_CACHE[key] = found
+    if len(_TVV_FACE_CACHE) > 2000:
+        _TVV_FACE_CACHE.clear()
+    return found
+
+
+def _tvv_build_beats(sentence_times: list, voice_delay: float, total_dur: float) -> List[dict]:
+    """Doi moc cau trong file giong thanh cac 'nhip canh' [t0, t1] tren video."""
+    starts = []
+    for i, st in enumerate(sentence_times):
+        t = voice_delay + float(st.get("start", 0.0))
+        starts.append((0.0 if i == 0 else t, str(st.get("text", ""))))
+    beats = []
+    for i, (t0, txt) in enumerate(starts):
+        t1 = starts[i + 1][0] if i + 1 < len(starts) else total_dur
+        if t1 - t0 > 0.05:
+            beats.append({"t0": t0, "t1": t1, "text": txt})
+    # Gop nhip qua ngan vao nhip truoc (hoac nhip sau neu la nhip dau)
+    merged = []
+    for b in beats:
+        if merged and (b["t1"] - b["t0"]) < TVV_MIN_SHOT:
+            merged[-1]["t1"] = b["t1"]
+            merged[-1]["text"] += " " + b["text"]
+        else:
+            merged.append(dict(b))
+    if len(merged) >= 2 and (merged[0]["t1"] - merged[0]["t0"]) < TVV_MIN_SHOT:
+        merged[1]["t0"] = merged[0]["t0"]
+        merged[1]["text"] = merged[0]["text"] + " " + merged[1]["text"]
+        merged.pop(0)
+    # Tach nhip qua dai thanh nhieu canh deu nhau (~2.5-3.2s)
+    out = []
+    for b in merged:
+        d = b["t1"] - b["t0"]
+        n = max(1, int(math.ceil(d / 3.2))) if d > TVV_MAX_SHOT else 1
+        for k in range(n):
+            out.append({"t0": b["t0"] + d * k / n, "t1": b["t0"] + d * (k + 1) / n, "text": b["text"], "part": k})
+    return out
+
+
+def plan_cuts_theo_cau(
+    clips: list,
+    sentence_times: list,
+    total_dur: float,
+    voice_delay: float = 0.5,
+    progress_cb=None,
+    timed_transcripts: dict = None,
+    gemini_api_key: str = "",
+    product_hint: str = "",
+    precomputed_inventory: dict = None,
+) -> list:
+    """Moi cau loi doc = 1 canh (cau dai = 2 canh). Thu tu noi dung theo cong thuc kenh:
+    cau mo = canh san pham dep nhat; nua dau = canh nguoi an/ke (co mat) neu co; nua sau = can canh san pham;
+    cau chot = canh tong the. Trong moi nhom, uu tien canh ma nguoi trong clip goc dang noi dung y cua cau."""
+    global _LAST_EDITORIAL_REPORT
+    if not clips:
+        raise ValueError("Chưa có clip nguồn nào!")
+    if not sentence_times:
+        raise ValueError("Thiếu mốc thời gian câu của giọng đọc.")
+    inv = precomputed_inventory or analyze_visual_inventory(
+        clips, timed_transcripts=timed_transcripts, gemini_api_key=gemini_api_key,
+        product_hint=product_hint, progress_cb=progress_cb,
+    )
+    pool = [dict(c) for c in inv["candidates"] if c.get("usable", True) and c.get("text_group") in ("A", "B")]
+    if not pool:
+        raise ValueError("Không tìm được phân cảnh sạch hợp lệ nào từ video nguồn. Vui lòng thêm clip nguồn sạch hơn!")
+    if timed_transcripts:
+        try:
+            _attach_whisper_speech_cues_and_selling_points(pool, timed_transcripts)
+        except Exception:
+            pass
+
+    # Noi cac doan lien ke cung 1 canh quay (cung clip, cung khung cat, sat nhau) -> canh dai hon khi cau can
+    by_clip: Dict[str, list] = {}
+    for c in pool:
+        by_clip.setdefault(c["clip_path"], []).append(c)
+    nxt: Dict[str, dict] = {}
+    for lst in by_clip.values():
+        lst.sort(key=lambda z: z["seg_start"])
+        for x, y in zip(lst, lst[1:]):
+            if 0 <= y["seg_start"] - x["seg_end"] <= 0.12 and y["crop"] == x["crop"]:
+                nxt[x["uid"]] = y
+    for c in pool:
+        ext, cur, chain = c["avail_dur"], c, []
+        while cur["uid"] in nxt and ext < 4.0:
+            cur = nxt[cur["uid"]]
+            chain.append(cur)
+            ext += cur["avail_dur"] + max(0.0, cur["seg_start"] - (chain[-2]["seg_end"] if len(chain) > 1 else c["seg_end"]))
+        c["_ext_avail"] = round(min(ext, 4.0), 3)
+        c["_chain"] = chain
+
+    beats = _tvv_build_beats(sentence_times, voice_delay, total_dur)
+    n = len(beats)
+    timeline = []      # (cand, dur)
+    used = []
+    src_count: Dict[int, int] = {}
+    carry = 0.0
+
+    for c in pool:
+        c["_person"] = _tvv_has_person(c)
+    has_faces = any(c["_person"] for c in pool)
+
+    def _kind(i: int) -> str:
+        # Cong thuc kenh: san pham dep (mo) -> nguoi an/ke (giua) -> can canh chi tiet -> tong the (chot)
+        if i == 0:
+            return "mo"
+        if i == n - 1:
+            return "chot"
+        p = (beats[i]["t0"] + beats[i]["t1"]) / 2.0 / max(0.1, total_dur)
+        if p < 0.2:
+            return "mo"
+        if p < 0.62 and has_faces:
+            return "nguoi"
+        return "can"
+
+    for i, b in enumerate(beats):
+        kind = _kind(i)
+        beat_toks = _text_tokens(b["text"])
+        remaining = round(b["t1"] - b["t0"] + carry, 3)   # phan le cua cau truoc (<0.8s) nhap vao day
+        carry = 0.0
+        guard = 0
+        # Lap day DUNG khoang thoi gian cua cau nay (co the 2 canh neu canh ngan) -> diem chuyen cau khong bao gio lech
+        while remaining > 0.05 and guard < 4:
+            guard += 1
+            need = remaining
+            prev = timeline[-1][0] if timeline else None
+
+            def _score(c: dict) -> float:
+                sc = c["editorial_score"] * 0.5 + (3.0 if c["text_group"] == "A" else 0.0)
+                face = bool(c.get("_person"))
+                if kind == "mo":
+                    sc += 2.0 if c["role"] in ("hook", "overview_cta") else 0.0
+                    sc += -2.5 if face else 0.0
+                    sc += 0.8 if float(c.get("focus_motion", 0.0)) >= 2.8 else 0.0
+                elif kind == "nguoi":
+                    sc += 4.0 if face else 0.0
+                    sc += 1.0 if c["role"] == "action_demo" else 0.0
+                elif kind == "can":
+                    sc += 2.0 if not face else -2.5
+                    sc += 1.2 if c["role"] in ("detail_proof", "action_demo") else 0.0
+                else:  # chot
+                    sc += 2.0 if c["role"] == "overview_cta" else (1.0 if c["role"] == "detail_proof" else 0.0)
+                    sc += 0.5 if not face else 0.0
+                cue = _text_tokens(f"{c.get('speech_cue','')} {c.get('visual_desc','')}")
+                if beat_toks and cue:
+                    sc += 4.0 * len(beat_toks & cue) / max(1.0, math.sqrt(len(beat_toks)))
+                sc -= (0.0, 0.8, 2.2, 5.0)[min(src_count.get(c["clip_index"], 0), 3)]
+                if prev is not None and c["clip_path"] == prev["clip_path"]:
+                    sc -= 1.0
+                if min(c["_ext_avail"], need) < TVV_MIN_SHOT <= need:
+                    sc -= 3.0   # tranh canh ngan duoi 1.5s
+                left = need - c["_ext_avail"]
+                if left > 0.05:
+                    # canh ngan hon cau: phat nhe neu phan con lai du dai cho 1 canh nua, phat nang neu de lai mau vun
+                    sc -= 1.5 if left >= 1.2 else 5.0
+                return sc
+
+            used_ids = {u["uid"] for u in used}
+            free = [c for c in pool if c["uid"] not in used_ids
+                    and not any(_is_visual_duplicate(c, u, strict=False) for u in used)]
+            if not free:
+                free = [c for c in pool if c["uid"] not in used_ids]
+            if not free:
+                break
+            best = max(free, key=_score)
+            dur = round(min(best["_ext_avail"], need), 3)
+            left = round(need - dur, 3)
+            if 0.05 < left < 0.8 and i + 1 < n:
+                # khong tao canh vun: canh sau bat dau som hon mot chut (truoc khi cau moi cat len)
+                carry = left
+                left = 0.0
+            timeline.append((best, dur))
+            used.append(best)
+            # danh dau cac doan lien ke da bi canh nay "an" vao
+            span_end = best["seg_start"] + dur
+            for ch in best.get("_chain", []):
+                if ch["seg_start"] < span_end:
+                    used.append(ch)
+            src_count[best["clip_index"]] = src_count.get(best["clip_index"], 0) + 1
+            remaining = left
+        if remaining > 0.05:
+            carry += remaining
+    if carry > 0.05 and timeline:
+        # phan le cuoi cung: noi vao canh cuoi neu con du, khong thi them canh moi o duoi
+        c0, d0 = timeline[-1]
+        cap0 = c0.get("_ext_avail", c0["avail_dur"])
+        add = min(carry, max(0.0, cap0 - d0))
+        if add > 0:
+            timeline[-1] = (c0, round(d0 + add, 3))
+            carry = round(carry - add, 3)
+
+    if carry > 0.05 and timeline:
+        # Phan thieu cuoi (het canh dai): them canh doc lap con lai o cuoi, KHONG keo dai canh truoc (giu diem chuyen cau)
+        for c in pool:
+            if carry <= 0.05:
+                break
+            if c["uid"] in {u["uid"] for u in used} or any(_is_visual_duplicate(c, u, strict=False) for u in used):
+                continue
+            d = round(min(c["avail_dur"], max(TVV_MIN_SHOT, carry)), 3)
+            timeline.append((c, d))
+            used.append(c)
+            carry = round(carry - d, 3)
+
+    final_shots, report_shots = [], []
+    for idx_s, (x, dur_s) in enumerate(timeline, start=1):
+        cap = x.get("_ext_avail", x["avail_dur"])
+        dur_s = round(max(0.30, min(cap, dur_s)), 3)
+        slack_t = max(0.0, x["avail_dur"] - dur_s)
+        offset_t = round(min(0.40, slack_t * (0.15 if x["role"] in ("hook", "action_demo") else 0.30)), 3)
+        st_s = round(max(0.0, min(x["seg_start"] + offset_t, x["clip_dur"] - dur_s)), 3)
+        final_shots.append((x["clip_path"], st_s, dur_s, x["crop"], 1.0))
+        report_shots.append({
+            "shot": idx_s, "uid": x["uid"], "clip_path": x["clip_path"], "clip_index": x["clip_index"],
+            "clip_name": x["clip_name"], "start": st_s, "end": round(st_s + dur_s, 3), "duration": dur_s,
+            "avail_dur": x["avail_dur"], "seg_start": x["seg_start"], "seg_end": x["seg_end"],
+            "orig_w": x["orig_w"], "orig_h": x["orig_h"], "crop": x["crop"], "text_group": x["text_group"],
+            "zoom": x["zoom"], "oy_pct": round(x["oy_pct"], 1), "role": x["role"],
+            "visual_desc": x.get("visual_desc", ""), "selling_point": x.get("selling_point", ""),
+            "reason_kept": x.get("reason_kept", ""), "score": x["editorial_score"],
+            "subject_norm": x["subject_norm"], "core_norm": x["core_norm"], "overlay_boxes": x["overlay_boxes"],
+            "beat_text": beats[min(idx_s - 1, n - 1)]["text"][:80] if idx_s - 1 < n else "",
+        })
+    used_uids = {u["uid"] for u in used}
+    backup = sorted([c for c in pool if c["uid"] not in used_uids],
+                    key=lambda z: (0 if z["text_group"] == "A" else 1, z["zoom"], -z["editorial_score"]))
+    actual_total = round(sum(s[2] for s in final_shots), 2)
+    shortage = ""
+    if actual_total < total_dur - 0.65:
+        shortage = (f"Tư liệu sạch không dính chữ chỉ đủ {actual_total:.1f}s / {total_dur:.1f}s giọng đọc — "
+                    "nên thêm clip sạch hơn.")
+    used_idx = sorted({r["clip_index"] for r in report_shots})
+    report = {
+        "mode": "moi-cau-mot-canh",
+        "used_vision": bool(inv.get("used_vision", False)), "ocr_local": True,
+        "total_duration": actual_total, "target_requested": round(total_dur, 2),
+        "recommended_duration": inv["recommended_duration"], "max_clean_duration": inv["max_clean_duration"],
+        "shots_count": len(final_shots),
+        "group_a_shots": sum(1 for r in report_shots if r["text_group"] == "A"),
+        "group_b_shots": sum(1 for r in report_shots if r["text_group"] == "B"),
+        "clips_contributed": used_idx,
+        "clips_skipped": [i for i in range(1, len(clips) + 1) if i not in used_idx],
+        "source_usage": {k: sum(1 for r in report_shots if r["clip_index"] == k) for k in used_idx},
+        "shortage_warning": shortage, "shots": report_shots,
+        "backup_candidates": [{
+            "uid": b["uid"], "clip_path": b["clip_path"], "clip_index": b["clip_index"], "clip_name": b["clip_name"],
+            "seg_start": b["seg_start"], "seg_end": b["seg_end"], "avail_dur": b["avail_dur"], "clip_dur": b["clip_dur"],
+            "crop": b["crop"], "text_group": b["text_group"], "zoom": b["zoom"], "role": b["role"], "score": b["editorial_score"],
+        } for b in backup[:16]],
+        "rejected_notes": inv["rejected_notes"],
+    }
+    with _CACHE_LOCK:
+        _LAST_EDITORIAL_REPORT = report
+    if _rg is not None:
+        _rg.log_info(f"TVV moi-cau-mot-canh: {len(final_shots)} canh / {n} nhip, dur={actual_total}s/{total_dur:.2f}s")
+    return final_shots

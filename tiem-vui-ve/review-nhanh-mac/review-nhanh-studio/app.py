@@ -430,7 +430,7 @@ def get_or_generate_session_voice(s_dir: Path, raw_text: str, preset: str, clari
     if meta_p.is_file() and out_mp3.is_file() and out_mp3.stat().st_size > 1024:
         try:
             m = json.loads(meta_p.read_text(encoding="utf-8"))
-            if m.get("sig") == sig and float(m.get("duration") or 0) > 0.2:
+            if m.get("sig") == sig and float(m.get("duration") or 0) > 0.2 and m.get("sentence_times"):
                 m["path"] = str(out_mp3)
                 m["filename"] = out_mp3.name
                 m["cached"] = True
@@ -456,6 +456,24 @@ def validate_session_media_path(raw_path: str, proj_dir: Path) -> Path:
     if not p.is_file():
         raise FileNotFoundError(f"Không tìm thấy file tài nguyên trong phiên: {p.name} (phiên có thể đã được dọn, hãy tải clip lên lại).")
     return p
+
+
+
+def _plan_shots(edit_mode, vres, clips, target_duration, pace="nhanh", progress_cb=None, script_text="",
+                timed_transcripts=None, gemini_api_key="", product_hint="", must_cover_audio=False):
+    """Chon cach cat canh: moi cau mot canh (neu co moc cau cua giong doc) hoac cach cu."""
+    st = (vres or {}).get("sentence_times") or []
+    if edit_mode == "moi-cau" and st and hasattr(auto_cutter, "plan_cuts_theo_cau"):
+        return auto_cutter.plan_cuts_theo_cau(
+            clips, st, total_dur=float(target_duration), voice_delay=float(dung.VOICE_START_DELAY_SEC),
+            progress_cb=progress_cb, timed_transcripts=timed_transcripts,
+            gemini_api_key=gemini_api_key, product_hint=product_hint,
+        )
+    return auto_cutter.plan_auto_cuts(
+        clips, target_duration=target_duration, pace=pace, progress_cb=progress_cb, script_text=script_text,
+        timed_transcripts=timed_transcripts, gemini_api_key=gemini_api_key, product_hint=product_hint,
+        must_cover_audio=must_cover_audio,
+    )
 
 
 def run_render_job(job_id: str, payload: dict):
@@ -494,6 +512,9 @@ def run_render_job(job_id: str, payload: dict):
             bgm_vol = max(0.0, min(0.25, float(payload.get("bgm_vol", 0.12))))
             bgm_start = max(0.0, float(payload.get("bgm_start", 0.0)))
             pace = "vua" if payload.get("pace") == "vua" else "nhanh"
+            # Kieu dung: "moi-cau" = moi cau loi doc mot canh, cat dung luc het cau (kieu Tiem Vui Ve, mac dinh); "cu" = cach cu
+            edit_mode = "cu" if payload.get("edit_mode") == "cu" else "moi-cau"
+            vres = None
             raw_clips = [c for c in payload.get("clips", []) if isinstance(c, dict) and c.get("enabled", True)]
             product_name = (payload.get("product_name") or "").strip() or title1 or "review-nhanh"
 
@@ -579,7 +600,7 @@ def run_render_job(job_id: str, payload: dict):
                 update_job(job_id, progress=pct, step=f"Đang phân tích khung cảnh & kiểm tra biên cắt clip {done_i}/{total_i}...")
 
             cached_timed = auto_script.get_cached_timed_transcripts(clips, product_hint=product_name) if hasattr(auto_script, "get_cached_timed_transcripts") else {}
-            shots = auto_cutter.plan_auto_cuts(
+            shots = _plan_shots(edit_mode, vres,
                 clips,
                 target_duration=target_dur,
                 pace=pace,
@@ -617,7 +638,7 @@ def run_render_job(job_id: str, payload: dict):
                     voice_path = vres["path"]
                     voice_dur = float(vres["duration"])
                     target_dur = max(MIN_VIDEO_DURATION_SEC, round(voice_dur + 0.30, 2))
-                    shots = auto_cutter.plan_auto_cuts(
+                    shots = _plan_shots(edit_mode, vres,
                         clips,
                         target_duration=target_dur,
                         pace=pace,
@@ -650,7 +671,7 @@ def run_render_job(job_id: str, payload: dict):
                         guard_i += 1
 
             # Buoc 3: Ve the chu PNG 1080x1920 (tai su dung anh the trong phien neu khong doi)
-            update_job(job_id, progress=54, step="Đang vẽ thẻ chữ trên khung xanh bạc hà...")
+            update_job(job_id, progress=54, step="Đang vẽ thẻ chữ trên khung đỏ Tiệm Vui Vẻ...")
             the_png, _, _ = get_or_render_card(proj_dir, title1, title2, mota, upper, need_composite=False)
 
             # Buoc 4: Chon nhac nen (va nhac outro o cuoi neu giong doc het truoc 30s)

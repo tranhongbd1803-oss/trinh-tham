@@ -632,8 +632,8 @@ def build_card_and_caption(product_name: str, hook1: str, consensus_bgs: list, b
     if highlights:
         mota = ". ".join(highlights[:2]) + f". Chi tiết ở giỏ hàng góc trái nha {_audience_for_product(p_clean)}!"
     else:
-        feat = ", ".join(consensus_bgs[:4]) if consensus_bgs else "tiện lợi, dễ dùng mỗi ngày"
-        mota = f"{p_clean} nổi bật với {feat}. Có sẵn trong nhà dùng tới là thấy tiện. Chi tiết ở giỏ hàng góc trái nha {_audience_for_product(p_clean)}!"
+        # Khong ghep cum tu may nghe (de ra cau vo nghia); dung cau trung tinh, khong bia cong dung
+        mota = f"{p_clean} đang được nhiều người săn lùng. Có sẵn trong nhà là tiện ghê. Chi tiết ở giỏ hàng góc trái nha {_audience_for_product(p_clean)}!"
 
     def to_tag(s: str) -> str:
         import unicodedata

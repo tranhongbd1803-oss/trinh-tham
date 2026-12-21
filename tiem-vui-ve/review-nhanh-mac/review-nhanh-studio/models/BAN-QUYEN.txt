@@ -1,0 +1,1 @@
+face_detection_yunet_2023mar.onnx: mo hinh do mat YuNet tu OpenCV Zoo (github.com/opencv/opencv_zoo), giay phep MIT.

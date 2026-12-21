@@ -468,6 +468,11 @@
             <option value="nhanh" selected>⚡ Nhanh cuốn mắt (~1,2s/cảnh — Chuẩn mẫu)</option>
             <option value="vua">🎬 Vừa dễ nhìn (~1,8s/cảnh)</option>
           </select>
+          <label style="margin-top:8px;">Kiểu dựng</label>
+          <select id="editMode">
+            <option value="moi-cau" selected>🎬 Mỗi câu một cảnh — chuyển cảnh đúng lúc hết câu (kiểu Tiệm Vui Vẻ)</option>
+            <option value="cu">Kiểu cũ — cắt theo ngân sách giây</option>
+          </select>
         </div>
       </div>
 
@@ -1919,6 +1924,7 @@ function buildRenderPayload(itemClips = clips, sid = sessionId, draft = null, it
     voice_speed: Number((document.getElementById('voiceSpeed') || {}).value) || 1.0,
     custom_voice_path: customVoicePath,
     pace: document.getElementById('paceMode').value,
+    edit_mode: (document.getElementById('editMode') || {}).value || 'moi-cau',
     use_bgm: document.getElementById('useBgm').checked,
     bgm_vol: Number(document.getElementById('bgmVol').value) / 100.0,
     bgm_start: Number(document.getElementById('bgmStart').value) || 0,

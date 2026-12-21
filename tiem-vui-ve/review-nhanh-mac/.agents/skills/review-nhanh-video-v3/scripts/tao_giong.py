@@ -600,6 +600,8 @@ def generate_voice(raw_text: str, out_mp3: str, preset: str = "giong-be", normal
     try:
         concat_items = []
         forced_fallback = ""
+        sentence_times = []   # moc thoi gian tung cum loi trong file giong cuoi (de cat canh dung luc het cau)
+        cur_t = 0.0
         for idx, segment in enumerate(segments):
             raw_part = work_dir / f"raw_{idx:03d}.mp3"
             wav_part = work_dir / f"voice_{idx:03d}.wav"
@@ -620,6 +622,12 @@ def generate_voice(raw_text: str, out_mp3: str, preset: str = "giong-be", normal
                 timeout=45.0,
             )
             concat_items.append(wav_part)
+            try:
+                seg_d = probe_duration(str(wav_part))
+            except Exception:
+                seg_d = 0.0
+            sentence_times.append({"text": segment["text"], "start": round(cur_t, 3), "end": round(cur_t + seg_d, 3)})
+            cur_t += seg_d + int(segment["pause_ms"]) / 1000.0
             pause_ms = int(segment["pause_ms"])
             if pause_ms > 0:
                 silence_part = work_dir / f"pause_{idx:03d}.wav"
@@ -655,6 +663,7 @@ def generate_voice(raw_text: str, out_mp3: str, preset: str = "giong-be", normal
         "engine": engine_used,
         "expressive": True,
         "segments": len(segments),
+        "sentence_times": sentence_times,
     }
 
 

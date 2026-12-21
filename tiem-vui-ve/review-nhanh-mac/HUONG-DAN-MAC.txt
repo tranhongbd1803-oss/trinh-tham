@@ -24,3 +24,11 @@ LUU Y
 - Key moi duoc luu trong macOS Keychain.
 - Giong be dung Edge TTS, can Internet khi tao giong.
 - Lan phan tich video dau tien co the tai model Whisper va mat vai phut.
+
+=== CAP NHAT 21/12 (kieu dung Tiem Vui Ve) ===
+- O "Kieu dung" mac dinh: "Moi cau mot canh" = chuyen canh dung luc het cau (hoac som hon toi da 0,8s),
+  thu tu canh: san pham dep -> nguoi an/ke (giua video) -> can chi tiet -> tong the o cau chot. Khong lap canh.
+  Muon cach cu thi chon "Kieu cu".
+- Do mat nguoi bang mo hinh YuNet (review-nhanh-studio/models), khong con nhan nham do an thanh mat.
+- Giong "truc-ly-thanh" gio la VieNeu Truc Ly that (chay Cai-giong-Truc-Ly.command). Chua cai thi tu dung Edge HoaiMy.
+- Clip nguon cang nhieu doan sach dai (>2s) thi cang it canh ngan. Nen nap 8-10 clip/san pham.
